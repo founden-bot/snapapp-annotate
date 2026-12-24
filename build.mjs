@@ -1,0 +1,14 @@
+// Builds dist/: three ES modules that share their code, one script for a <script> tag, and the types.
+import { execFileSync } from "node:child_process";
+import { rmSync, statSync, readFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+import { build } from "esbuild";
+
+rmSync("dist", { recursive: true, force: true });
+const { version } = JSON.parse(readFileSync("package.json", "utf8"));
+const banner = { js: `/*! SnapApp Annotate ${version} | https://snapapp.im/annotate | free with its mark, licence: LICENSE.md */` };
+const common = { bundle: true, minify: true, target: ["es2020", "safari15", "chrome100", "firefox100"], legalComments: "none", banner, logLevel: "warning" };
+await build({ ...common, entryPoints: ["src/index.ts", "src/element.ts", "src/react.tsx"], outdir: "dist", format: "esm", splitting: true, chunkNames: "shared-[hash]", external: ["react", "react/jsx-runtime"], jsx: "automatic" });
+await build({ ...common, entryPoints: ["src/global.ts"], outfile: "dist/snapapp-annotate.global.js", format: "iife", globalName: "SnapAppAnnotate" });
+execFileSync("npx", ["tsc", "-p", "tsconfig.build.json"], { stdio: "inherit" });
+for (const file of ["index.js", "react.js", "element.js", "snapapp-annotate.global.js"]) console.log(file, `${(gzipSync(readFileSync(`dist/${file}`)).length / 1024).toFixed(1)} KB gzipped`, statSync(`dist/${file}`).size);

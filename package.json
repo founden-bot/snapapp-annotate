@@ -1,0 +1,29 @@
+{
+  "name": "snapapp-annotate",
+  "version": "1.0.1",
+  "description": "Screenshot and image annotation for web apps: arrows, boxes, text, numbered steps, crop, and redaction that cannot be worked back. JavaScript, React and web component, no dependencies.",
+  "keywords": ["screenshot", "annotation", "annotate", "image annotation", "screenshot annotation", "image editor", "markup", "image markup", "redact", "redaction", "blur", "pixelate", "crop", "arrow", "bug report", "feedback widget", "react", "web component", "canvas", "typescript"],
+  "homepage": "https://snapapp.im/annotate",
+  "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/founden-bot/snapapp-annotate.git" },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "author": "SnapApp (https://snapapp.im)",
+  "type": "module",
+  "sideEffects": ["./dist/element.js", "./dist/snapapp-annotate.global.js"],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/snapapp-annotate.global.js",
+  "jsdelivr": "./dist/snapapp-annotate.global.js",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
+    "./element": { "types": "./dist/element.d.ts", "default": "./dist/element.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "LICENSE.md", "README.md", "AGENTS.md", "CHANGELOG.md"],
+  "scripts": { "build": "node build.mjs", "test": "node test/run.mjs" },
+  "peerDependencies": { "react": ">=17" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "devDependencies": { "@types/react": "^19.0.0", "esbuild": "^0.28.2", "playwright": "^1.66.1", "react": "^19.3.1", "react-dom": "^19.3.1", "typescript": "^7.1.2" }
+}

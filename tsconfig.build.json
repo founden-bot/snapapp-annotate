@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2020", "module": "ESNext", "moduleResolution": "bundler", "lib": ["DOM", "DOM.Iterable", "ES2022"], "jsx": "react-jsx",
+    "strict": true, "noUnusedLocals": true, "noUnusedParameters": true, "isolatedModules": true, "skipLibCheck": true, "types": ["react"],
+    "declaration": true, "emitDeclarationOnly": true, "stripInternal": true, "rootDir": "src", "outDir": "dist"
+  },
+  "include": ["src"]
+}

@@ -1,0 +1,236 @@
+# SnapApp Annotate
+
+A screenshot and image editor for your own web app. Your users mark up a picture inside your product with arrows, boxes, text and numbered steps, crop it, and cover what nobody should see. You get the finished file.
+
+![The editor: a payment page with an arrow, two numbered steps, a covered card number and a short note](https://raw.githubusercontent.com/founden-bot/snapapp-annotate/main/docs/editor.png)
+
+- **One package, no dependencies.** 22 KB gzipped, everything included.
+- **Redaction that cannot be worked back.** A covered card number is not in the finished picture in any form. [How that works](#redaction)
+- **Nothing leaves the browser.** The editor makes no network requests, and runs under the strictest Content-Security-Policy.
+- **For everyone who uses your product.** Mouse, touch, pen and keyboard, light and dark, 23 languages including Arabic and Hebrew.
+- **JavaScript, React, or a web component** for Vue, Svelte, Angular and plain HTML. TypeScript types included.
+
+[Try it](https://snapapp.im/annotate) · [Documentation](https://snapapp.im/annotate/docs) · [License](https://snapapp.im/annotate#license)
+
+Free in any product, commercial ones too, with a small SnapApp mark in the corner of the editor (never on the finished picture). A license removes the mark: from $199, paid once.
+
+## Install
+
+```sh
+npm install snapapp-annotate
+```
+
+Or without a build step:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/snapapp-annotate@1"></script>
+<script>
+  // window.SnapAppAnnotate has everything below, and <snapapp-annotate> is defined
+</script>
+```
+
+## Open a picture
+
+`annotate` opens the editor over the page and answers when your user presses Done. It answers `null` when they cancel.
+
+```js
+import { annotate } from "snapapp-annotate";
+
+const result = await annotate(file);
+
+if (result) {
+  const form = new FormData();
+  form.append("screenshot", result.blob, "screenshot.png");
+  await fetch("/api/upload", { method: "POST", body: form });
+}
+```
+
+The picture can be a `File` or `Blob`, an address, a data URL, or an image, canvas or video element on your page. A picture from another site needs that site's permission to be read (CORS), as for any canvas.
+
+## A "Report a problem" button
+
+`annotateScreen` asks the browser for a picture of the tab, a window or the screen, and opens it in the editor. Call it from a click. On a phone, where a page cannot take a picture of the screen, it asks for a photo or a screenshot instead.
+
+```js
+import { annotateScreen } from "snapapp-annotate";
+
+button.addEventListener("click", async () => {
+  const report = await annotateScreen({ tool: "arrow" });
+  if (report) await sendReport(report.blob);
+});
+```
+
+## Take a pasted or dropped picture
+
+```js
+import { annotate, imageFrom } from "snapapp-annotate";
+
+textarea.addEventListener("paste", async (event) => {
+  const picture = imageFrom(event);
+  if (!picture) return;
+  event.preventDefault();
+  const result = await annotate(picture);
+  if (result) attach(result.blob);
+});
+```
+
+## Put the editor in your page
+
+Give the element a height; the editor fills it.
+
+```js
+import { createAnnotator } from "snapapp-annotate";
+
+const editor = createAnnotator(document.querySelector("#editor"), "/photos/roof-12.jpg", {
+  tools: ["arrow", "box", "text", "redact"],
+  cancelButton: false,
+  onSave: ({ blob, state }) => save(blob, state),
+});
+```
+
+## React
+
+```jsx
+import { Annotator } from "snapapp-annotate/react";
+
+export function Editor({ photo, onSaved }) {
+  return (
+    <Annotator
+      image={photo}
+      style={{ height: 600 }}
+      onSave={({ blob, state }) => onSaved(blob, state)}
+    />
+  );
+}
+```
+
+Every option below is a prop. The ref holds the editor (`ref.current.toBlob()`, `ref.current.undo()`). `annotate` and `annotateScreen` work in React too, from any click handler. The package can be imported on the server; the editor itself starts in the browser.
+
+## Vue, Svelte, Angular, plain HTML
+
+```html
+<script type="module">
+  import "snapapp-annotate/element";
+</script>
+
+<snapapp-annotate src="/photo.png" tools="arrow,text,redact" language="de" style="height: 600px"></snapapp-annotate>
+```
+
+It sends the events `save` (`event.detail` is the result), `cancel`, `change` and `error`. Attributes: `src`, `tools`, `language`, `theme`, `redact-style`, `license-key`, `cancel-button`. In code: `element.load(file)`, and `element.editor` is the editor itself.
+
+## Options
+
+| Option | What it does | Default |
+| --- | --- | --- |
+| `tools` | The tools to offer, in this order: `select`, `arrow`, `line`, `box`, `ellipse`, `pen`, `highlight`, `text`, `step`, `redact`, `spotlight`, `crop` | all of them |
+| `tool` | The tool that is ready at the start | the first drawing tool |
+| `colors`, `color` | The colors to offer, and the one that is ready | eight colors, red |
+| `size` | Line and letter size at the start, 1 to 4 | `2` |
+| `redactStyle` | `"solid"`, `"mosaic"` or `"blur"`. All three are equally safe | `"solid"` |
+| `state` | Drawings to open with, from an earlier result | none |
+| `language` | `"de"`, `"pt-BR"`, `"zh-Hant"` and so on | the page's `lang` |
+| `strings` | Your own words for any label, such as `{ done: "Send" }` | |
+| `theme` | `"light"`, `"dark"` or `"auto"` | `"auto"` |
+| `cancelButton`, `doneButton` | Whether the editor shows them | `true` |
+| `output` | `{ type, quality, maxWidth, maxHeight }` of the finished picture | PNG, full size |
+| `licenseKey` | Removes the SnapApp mark | |
+| `onSave`, `onCancel`, `onChange`, `onError` | Called with the result, nothing, the drawings, an `Error` | |
+
+## The result
+
+`onSave` and `annotate` give `{ blob, width, height, state }`.
+
+`blob` is a new picture file. The hidden details of the original (where a photo was taken, with which phone) are not in it.
+
+`state` is what was drawn, as plain JSON, without the picture. Keep it beside the original to let someone change their marks later:
+
+```js
+await annotate(original, { state: saved });
+```
+
+Someone who may not see what was covered should get `blob`, never the original with `state`.
+
+## The editor in code
+
+`createAnnotator`, the React ref and `element.editor` give the same object:
+
+| Method | What it does |
+| --- | --- |
+| `load(image, state?)` | Opens another picture |
+| `result(options?)` | The finished picture and its drawings |
+| `toBlob(options?)`, `toCanvas(options?)` | The finished picture |
+| `getState()`, `setState(state)` | The drawings |
+| `undo()`, `redo()`, `remove()`, `clear()` | |
+| `setTool(tool)`, `fit()`, `focus()` | |
+| `changed` | Whether anything was drawn |
+| `destroy()` | Takes the editor off the page |
+
+## Redaction
+
+An ordinary blur or mosaic is worked out from the pixels under it. For short text, such as a card number or a password, someone can blur every possible number the same way and see which one matches.
+
+Here a covered area is painted new. The editor reads two colors from it, the background and the text, rounds both, and fills the area with random squares between the two. The random numbers come from the browser's cryptographic source and are kept nowhere. Every pixel of the area is replaced, up to its edge.
+
+This is tested with every release: with the random numbers held still, two different card numbers covered the same way give the same pixels.
+
+What stays visible is that something is covered there, how large it is, and its two colors.
+
+## Your look
+
+Set these on the element, or on any element around it:
+
+```css
+.my-editor {
+  --annotate-accent: #7c3aed;
+  --annotate-background: #f4f4f5;
+  --annotate-panel: #ffffff;
+  --annotate-text: #18181b;
+  --annotate-radius: 6px;
+  --annotate-font: Inter, sans-serif;
+}
+```
+
+## Keyboard
+
+Every tool has a letter: `V` select, `A` arrow, `L` line, `R` box, `O` ellipse, `P` pen, `H` highlight, `T` text, `N` step number, `B` redact, `S` spotlight, `C` crop.
+
+Without a mouse: `Enter` puts the shape in the middle of the picture, the arrow keys move it, `Alt` with the arrow keys changes its size, `[` and `]` go to the previous and next drawing, `Delete` removes it. `Shift` keeps lines straight and boxes square. `Ctrl` or `⌘` with `Z` is undo, with `D` duplicate, with `Enter` done.
+
+## Security policy
+
+The editor needs no inline styles, no inline scripts, no `eval`, and works with Trusted Types. Pictures are read as `blob:` addresses, so a policy with `img-src` needs `blob:` in it.
+
+## Browsers
+
+Chrome and Edge 100, Safari 15.4, Firefox 100, and later, on computers, phones and tablets. Each release is tested in the engines of all three.
+
+## License
+
+Free in any product, commercial ones too, as long as the SnapApp mark in the editor stays as it is. A license key removes it:
+
+| License | Covers | Price |
+| --- | --- | --- |
+| One product | One website or app | $199 once |
+| All your products | Every website and app your company makes, client work included | $499 once |
+| Tools for developers | Inside something other developers build with | $1,490 once |
+
+Every later version is included, and you get your money back within 30 days if you ask. [Get a license](https://snapapp.im/annotate#license)
+
+```js
+annotate(picture, { licenseKey: "SA1…" });
+```
+
+The key is checked in the browser, against a public key inside the package. Nothing is sent anywhere, so it is fine that the key is visible in your JavaScript.
+
+The full text is in LICENSE.md. Questions: hello@snapapp.im
+
+## Build and test
+
+```sh
+npm install
+npm run build
+npx playwright install chromium firefox webkit
+npm test
+```
+
+`node research/read-back.mjs` tries to read a covered card number back, from an ordinary mosaic, an ordinary blur and this editor.

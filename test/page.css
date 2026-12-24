@@ -1,0 +1,3 @@
+html,body{margin:0;font-family:system-ui}
+#box,#react{height:620px}
+#react:empty{display:none}

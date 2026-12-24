@@ -1,0 +1,19 @@
+# For coding agents: how to use snapapp-annotate
+
+What it is: an image and screenshot editor for the browser (arrows, boxes, text, numbered steps, redaction, crop). No dependencies, no server part, no network requests. Types are in the package.
+
+Pick one entry point:
+
+1. A dialog that returns the finished picture (most apps): `import { annotate } from "snapapp-annotate"`, then `const result = await annotate(fileOrUrlOrCanvas)`. `result` is `null` on cancel, else `{ blob, width, height, state }`. Upload `result.blob`.
+2. A bug report button: `annotateScreen()` from the same import, called inside a click handler. It takes a picture of the tab first.
+3. In the page: React `import { Annotator } from "snapapp-annotate/react"` with `image`, `onSave` and a height in `style`; other frameworks `import "snapapp-annotate/element"` and `<snapapp-annotate src="…" style="height:600px">` with the `save` event (`event.detail.blob`); plain code `createAnnotator(element, image, options)`.
+
+Rules that matter:
+
+- The element or component needs a height. Without one it is 260 px high.
+- Call `annotateScreen` and `captureScreen` only from a user's click. They need https or localhost.
+- Never send the original picture together with `state` to someone who may not see what was redacted. Send `blob`.
+- A picture from another origin needs CORS headers there; else fetch it on your server and pass the `Blob`.
+- The free edition shows a small SnapApp mark in the editor. Do not hide it with code or CSS; `licenseKey` removes it (https://snapapp.im/annotate#license).
+
+Full documentation: README.md, or https://snapapp.im/annotate/docs
