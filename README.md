@@ -152,9 +152,10 @@ For Vue 3. `options` takes every option below; the events are `save`, `cancel`, 
 
 It sends the events `save` (`event.detail` is the result), `cancel`, `change` and `error`. Attributes: `src`, `tools`, `language`, `theme`, `redact-style`, `crop-ratio`, `license-key`, `cancel-button`. In code: `element.load(file)`, and `element.editor` is the editor itself.
 
-## Tiptap and GrapesJS
+## Tiptap, Quill and GrapesJS
 
 - [tiptap-image-editor](https://snapapp.im/annotate/tiptap) opens this editor on the pictures in a Tiptap text editor: `npm install tiptap-image-editor`.
+- [quill-image-editor](https://snapapp.im/annotate/quill) does the same in a Quill text: `npm install quill-image-editor`.
 - [grapesjs-image-editor](https://snapapp.im/annotate/grapesjs) opens it on the pictures of a GrapesJS page or newsletter builder: `npm install grapesjs-image-editor`.
 
 ## Options
@@ -291,4 +292,4 @@ npm test
 
 `node research/read-back.mjs` tries to read a covered card number back, from an ordinary mosaic, an ordinary blur and this editor.
 
-The extension for Tiptap is in [tiptap/](tiptap) and the plugin for GrapesJS in [grapesjs/](grapesjs). Each builds and tests the same way in its own folder.
+The extension for Tiptap is in [tiptap/](tiptap), the module for Quill in [quill/](quill) and the plugin for GrapesJS in [grapesjs/](grapesjs). Each builds and tests the same way in its own folder.

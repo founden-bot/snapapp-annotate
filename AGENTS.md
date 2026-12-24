@@ -11,6 +11,7 @@ Pick one entry point:
 4. A profile picture or another fixed shape: `annotate(file, { tools: ["crop"], cropRatio: "1:1", output: { maxWidth: 512 } })`.
 5. In a GrapesJS builder: `npm install grapesjs-image-editor`, then `plugins: [imageEditor]`.
 6. In a Tiptap document: `npm install tiptap-image-editor`, then `ImageEditor.configure({ upload })` beside the Image extension.
+7. In a Quill text: `npm install quill-image-editor`, then `Quill.register("modules/imageEditor", ImageEditor)` and `modules: { imageEditor: { upload } }`.
 
 Rules that matter:
 
