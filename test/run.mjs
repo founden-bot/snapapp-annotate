@@ -11,15 +11,16 @@ const here = join(dirname(fileURLToPath(import.meta.url)), ".."), shots = proces
 if (shots) mkdirSync(shots, { recursive: true });
 
 // Node opens both modules without a browser, as a server that renders the page first does.
-for (const file of ["index.js", "element.js"]) await import(join(here, "dist", file));
+for (const file of ["index.js", "element.js", "vue.js"]) await import(join(here, "dist", file));
 
-const react = (await build({ stdin: { contents: readFileSync(join(here, "test/react.jsx"), "utf8"), resolveDir: here, loader: "jsx" }, bundle: true, format: "esm", write: false, jsx: "automatic", define: { "process.env.NODE_ENV": '"development"' }, alias: { "snapapp-annotate/react": join(here, "dist/react.js") } })).outputFiles[0].text;
+const bundled = async (file, name, loader) => (await build({ stdin: { contents: readFileSync(join(here, "test", file), "utf8"), resolveDir: here, loader }, bundle: true, format: "esm", write: false, jsx: "automatic", define: { "process.env.NODE_ENV": '"development"', __VUE_OPTIONS_API__: "true", __VUE_PROD_DEVTOOLS__: "false", __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: "false" }, alias: { [`snapapp-annotate/${name}`]: join(here, `dist/${name}.js`) } })).outputFiles[0].text;
+const components = { "/react.js": await bundled("react.jsx", "react", "jsx"), "/vue.js": await bundled("vue.js", "vue", "js") };
 const kinds = { ".js": "text/javascript", ".html": "text/html", ".css": "text/css" };
 // The strictest policy a page can have: no inline style, no inline script, no eval, no HTML from text, nothing from elsewhere.
 const policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src blob: data:; connect-src 'none'; require-trusted-types-for 'script'";
 const server = createServer((request, response) => {
   const path = new URL(request.url, "http://x").pathname, file = join(here, path === "/" ? "test/page.html" : path);
-  if (path === "/react.js") { response.writeHead(200, { "content-type": "text/javascript" }); response.end(react); return; }
+  if (components[path]) { response.writeHead(200, { "content-type": "text/javascript" }); response.end(components[path]); return; }
   if (path.includes("..") || !existsSync(file)) { response.writeHead(404); response.end(); return; }
   response.writeHead(200, { "content-type": kinds[extname(file)] ?? "application/octet-stream", ...(path === "/" ? { "content-security-policy": policy } : {}) });
   response.end(readFileSync(file));
@@ -239,6 +240,23 @@ async function engineRun(name) {
         return { kept, word, saved: window.reactSaved, held: window.held.current };
       });
       assert.deepEqual(seen, { kept: 1, word: "Listo", saved: 1200, held: null });
+    }],
+    ["the Vue component", async (page) => {
+      await page.evaluate(() => import("/vue.js"));
+      await page.waitForFunction(() => window.vueReady);
+      const seen = await page.evaluate(async () => {
+        const wait = () => new Promise((resolve) => setTimeout(resolve, 250));
+        const shown = window.vueShown, root = () => document.querySelector("#vue > div").shadowRoot;
+        shown.options = { language: "en", state: { version: 1, width: 1200, height: 760, crop: null, shapes: [{ id: "a", kind: "step", color: "red", size: 20, x: 100, y: 100 }] } }; shown.on = true; await wait();
+        const opened = window.vueHeld.value.editor.getState().shapes.length;
+        window.vueHeld.value.editor.setState({ version: 1, width: 1200, height: 760, crop: null, shapes: ["a", "b"].map((id, i) => ({ id, kind: "step", color: "red", size: 20, x: 100 + i * 90, y: 100 })) });
+        shown.options = { ...shown.options, language: "es" }; await wait();
+        const kept = window.vueHeld.value.editor.getState().shapes.length, word = root().querySelector("button.done").textContent;
+        root().querySelector("button.done").click(); await wait();
+        shown.on = false; await wait();
+        return { opened, kept, word, saved: window.vueSaved, held: window.vueHeld.value };
+      });
+      assert.deepEqual(seen, { opened: 1, kept: 2, word: "Listo", saved: 1200, held: null });
     }],
     ["the mark and the license", async (page) => {
       await open(page); assert.equal(await page.locator("#box a.mark").count(), 1);

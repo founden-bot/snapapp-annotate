@@ -1,7 +1,8 @@
 # Changes
 
-## 1.0.1
+## 1.1.0
 
+- A Vue 3 component: `import { Annotator } from "snapapp-annotate/vue"`.
 - The editor keeps the random numbers of at most 400 covered areas in memory.
 
 ## 1.0.0

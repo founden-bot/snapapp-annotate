@@ -1,8 +1,8 @@
 {
   "name": "snapapp-annotate",
-  "version": "1.0.1",
-  "description": "Screenshot and image annotation for web apps: arrows, boxes, text, numbered steps, crop, and redaction that cannot be worked back. JavaScript, React and web component, no dependencies.",
-  "keywords": ["screenshot", "annotation", "annotate", "image annotation", "screenshot annotation", "image editor", "markup", "image markup", "redact", "redaction", "blur", "pixelate", "crop", "arrow", "bug report", "feedback widget", "react", "web component", "canvas", "typescript"],
+  "version": "1.1.0",
+  "description": "Screenshot and image annotation for web apps: arrows, boxes, text, numbered steps, crop, and redaction that cannot be worked back. JavaScript, React, Vue and web component, no dependencies.",
+  "keywords": ["screenshot", "annotation", "annotate", "image annotation", "screenshot annotation", "image editor", "markup", "image markup", "redact", "redaction", "blur", "pixelate", "crop", "arrow", "bug report", "feedback widget", "react", "vue", "web component", "canvas", "typescript"],
   "homepage": "https://snapapp.im/annotate",
   "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
   "repository": { "type": "git", "url": "git+https://github.com/founden-bot/snapapp-annotate.git" },
@@ -18,12 +18,13 @@
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
     "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
+    "./vue": { "types": "./dist/vue.d.ts", "default": "./dist/vue.js" },
     "./element": { "types": "./dist/element.d.ts", "default": "./dist/element.js" },
     "./package.json": "./package.json"
   },
   "files": ["dist", "LICENSE.md", "README.md", "AGENTS.md", "CHANGELOG.md"],
   "scripts": { "build": "node build.mjs", "test": "node test/run.mjs" },
-  "peerDependencies": { "react": ">=17" },
-  "peerDependenciesMeta": { "react": { "optional": true } },
-  "devDependencies": { "@types/react": "^19.0.0", "esbuild": "^0.28.2", "playwright": "^1.66.1", "react": "^19.3.1", "react-dom": "^19.3.1", "typescript": "^7.1.2" }
+  "peerDependencies": { "react": ">=17", "vue": ">=3.3" },
+  "peerDependenciesMeta": { "react": { "optional": true }, "vue": { "optional": true } },
+  "devDependencies": { "@types/react": "^19.0.0", "esbuild": "^0.28.2", "playwright": "^1.66.1", "react": "^19.3.1", "react-dom": "^19.3.1", "typescript": "^7.1.2", "vue": "^3.5.48" }
 }

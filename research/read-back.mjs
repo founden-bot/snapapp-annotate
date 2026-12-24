@@ -3,6 +3,7 @@
 // Random card numbers are drawn as an app would show them, covered, and then worked back: for every place, each digit is
 // drawn, covered the same way and compared with the covered picture. The attacker is taken to know the font and its size
 // (the rest of a screenshot shows both) and to find the place within 3 pixels each way, and never sees the number.
+// What came out on 24 December 2026, and what it means: https://snapapp.im/blog/read-back-a-pixelated-card-number
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

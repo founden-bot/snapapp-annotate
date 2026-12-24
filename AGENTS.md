@@ -6,7 +6,7 @@ Pick one entry point:
 
 1. A dialog that returns the finished picture (most apps): `import { annotate } from "snapapp-annotate"`, then `const result = await annotate(fileOrUrlOrCanvas)`. `result` is `null` on cancel, else `{ blob, width, height, state }`. Upload `result.blob`.
 2. A bug report button: `annotateScreen()` from the same import, called inside a click handler. It takes a picture of the tab first.
-3. In the page: React `import { Annotator } from "snapapp-annotate/react"` with `image`, `onSave` and a height in `style`; other frameworks `import "snapapp-annotate/element"` and `<snapapp-annotate src="…" style="height:600px">` with the `save` event (`event.detail.blob`); plain code `createAnnotator(element, image, options)`.
+3. In the page: React `import { Annotator } from "snapapp-annotate/react"` with `image`, `onSave` and a height in `style`; Vue 3 `import { Annotator } from "snapapp-annotate/vue"` with `:image`, `@save` and a height in `style` (every other option goes in `:options`); other frameworks `import "snapapp-annotate/element"` and `<snapapp-annotate src="…" style="height:600px">` with the `save` event (`event.detail.blob`); plain code `createAnnotator(element, image, options)`.
 
 Rules that matter:
 

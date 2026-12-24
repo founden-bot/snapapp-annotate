@@ -8,7 +8,7 @@ A screenshot and image editor for your own web app. Your users mark up a picture
 - **Redaction that cannot be worked back.** A covered card number is not in the finished picture in any form. [How that works](#redaction)
 - **Nothing leaves the browser.** The editor makes no network requests, and runs under the strictest Content-Security-Policy.
 - **For everyone who uses your product.** Mouse, touch, pen and keyboard, light and dark, 23 languages including Arabic and Hebrew.
-- **JavaScript, React, or a web component** for Vue, Svelte, Angular and plain HTML. TypeScript types included.
+- **JavaScript, React, Vue, or a web component** for Svelte, Angular and plain HTML. TypeScript types included.
 
 [Try it](https://snapapp.im/annotate) · [Documentation](https://snapapp.im/annotate/docs) · [License](https://snapapp.im/annotate#license)
 
@@ -106,7 +106,29 @@ export function Editor({ photo, onSaved }) {
 
 Every option below is a prop. The ref holds the editor (`ref.current.toBlob()`, `ref.current.undo()`). `annotate` and `annotateScreen` work in React too, from any click handler. The package can be imported on the server; the editor itself starts in the browser.
 
-## Vue, Svelte, Angular, plain HTML
+## Vue
+
+```vue
+<script setup>
+import { ref } from "vue";
+import { Annotator } from "snapapp-annotate/vue";
+
+defineProps({ file: File });
+const annotator = ref(null);
+
+async function upload({ blob }) {
+  await fetch("/api/screenshots", { method: "POST", body: blob });
+}
+</script>
+
+<template>
+  <Annotator ref="annotator" :image="file" :options="{ fileName: 'report' }" style="height: 640px" @save="upload" />
+</template>
+```
+
+For Vue 3. `options` takes every option below; the events are `save`, `cancel`, `change` and `error`. The template ref holds the editor (`annotator.value.editor.toBlob()`).
+
+## Svelte, Angular, plain HTML
 
 ```html
 <script type="module">
@@ -167,7 +189,7 @@ Someone who may not see what was covered should get `blob`, never the original w
 
 ## Redaction
 
-An ordinary blur or mosaic is worked out from the pixels under it. For short text, such as a card number or a password, someone can blur every possible number the same way and see which one matches.
+An ordinary blur or mosaic is worked out from the pixels under it, so a program can try each digit, cover it the same way and see which one matches. [We measured it](https://snapapp.im/blog/read-back-a-pixelated-card-number): in PNG pictures it read the whole card number from an ordinary mosaic in 89 of 90 tries, from an ordinary blur in 60 of 60, and from the covers of this editor in 0 of 60. The test is `research/read-back.mjs` in the source.
 
 Here a covered area is painted new. The editor reads two colors from it, the background and the text, rounds both, and fills the area with random squares between the two. The random numbers come from the browser's cryptographic source and are kept nowhere. Every pixel of the area is replaced, up to its edge.
 
