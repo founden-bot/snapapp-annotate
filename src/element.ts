@@ -41,7 +41,7 @@ export class SnapAppAnnotateElement extends Base {
       ...(this.hasAttribute("crop-ratio") ? { cropRatio: this.getAttribute("crop-ratio")! } : {}),
       ...(this.hasAttribute("redact-style") ? { redactStyle: this.getAttribute("redact-style") as RedactStyle } : {}),
       cancelButton: this.options.cancelButton ?? this.hasAttribute("cancel-button"),
-      onSave: (result) => { this.options.onSave?.(result); tell("save", result); },
+      onSave: (result) => { const saved = this.options.onSave?.(result); tell("save", result); return saved; },
       onCancel: () => { this.options.onCancel?.(); tell("cancel"); },
       onChange: (drawings) => { this.options.onChange?.(drawings); tell("change", drawings); },
       onError: (error) => { this.options.onError?.(error); tell("error", error); },

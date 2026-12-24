@@ -48,6 +48,7 @@ export class Annotator {
   private readonly canvas = el("canvas");
   private readonly typing = el("textarea");
   private readonly say = el("div", "say");
+  private readonly note = el("div", "note");
   private readonly options = el("div", "options");
   private readonly buttons = new Map<string, HTMLButtonElement>();
   private readonly watch: ResizeObserver;
@@ -149,6 +150,9 @@ export class Annotator {
     else void verifyLicense(this.o.licenseKey).then((license) => { if (!license && !this.gone) { this.mark(); console.warn("SnapApp Annotate: this license key is not valid. https://snapapp.im/annotate#license"); } });
 
     this.say.setAttribute("aria-live", "polite");
+    this.note.setAttribute("role", "alert");
+    this.tell("");
+    this.stage.append(this.note);
     this.root.append(left, tools, right, this.stage, this.options, this.say);
 
     this.stage.addEventListener("pointerdown", this.down);
@@ -264,10 +268,11 @@ export class Annotator {
     const turn = (this.loading += 1);
     let image: HTMLCanvasElement;
     try { image = await decode(source, this.o.crossOrigin); } catch (error) {
-      if (turn === this.loading) this.o.onError?.(error as Error);
+      if (turn === this.loading) { this.tell(this.t.openError); this.o.onError?.(error as Error); }
       throw error;
     }
     if (turn !== this.loading || this.gone) return;
+    this.tell("");
     this.write();
     this.source = this.image = image;
     this.unit = clamp(Math.max(image.width, image.height) / 1500, 0.6, 5);
@@ -393,11 +398,19 @@ export class Annotator {
     return { blob, width: canvas.width, height: canvas.height, state };
   }
 
+  /** Something the user has to know, over the picture. Empty takes it away. */
+  private tell(words: string) { this.note.textContent = words; this.note.hidden = !words; }
+
   private async done() {
     const button = this.buttons.get("done");
     if (!this.image || button?.disabled) return;
     if (button) button.disabled = true;
-    try { this.o.onSave?.(await this.result()); } catch (error) { this.o.onError?.(error as Error); } finally { if (button) button.disabled = false; }
+    this.tell("");
+    this.root.setAttribute("aria-busy", "true");
+    try { await this.o.onSave?.(await this.result()); } catch (error) {
+      this.tell(this.t.saveError);
+      this.o.onError?.(error as Error);
+    } finally { this.root.removeAttribute("aria-busy"); if (button) button.disabled = false; }
   }
 
   // Undo -----------------------------------------------------------------------------------------------------------
@@ -406,6 +419,7 @@ export class Annotator {
   private commit() {
     const now = this.snapshot();
     if (now !== this.settled) {
+      this.tell("");
       this.past.push(this.settled);
       if (this.past.length > 100) this.past.shift();
       this.future = [];

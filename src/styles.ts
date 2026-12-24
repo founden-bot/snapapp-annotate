@@ -42,6 +42,8 @@ textarea[hidden]{display:none}
 .mark{position:absolute;inset-block-end:8px;inset-inline-end:8px;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 6px;border-radius:12px;background:#fff;color:#334155;font-size:11px;font-weight:600;text-decoration:none;box-shadow:0 0 0 1px rgba(15,23,42,.1),0 2px 6px rgba(15,23,42,.12)}
 .mark:hover{color:#0075de}
 .mark svg{width:14px;height:14px}
+.note{position:absolute;inset-block-start:10px;inset-inline:0;width:fit-content;max-width:calc(100% - 20px);margin:0 auto;padding:9px 14px;border-radius:var(--round);background:#b42318;color:#fff;box-shadow:0 4px 14px rgba(8,12,22,.25);pointer-events:none}
+.note[hidden]{display:none}
 .say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .narrow{grid-template:"left right" auto "stage stage" minmax(0,1fr) "options options" auto "tools tools" auto/auto 1fr}
 .narrow .left,.narrow .right{padding:6px 8px}

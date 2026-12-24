@@ -4,7 +4,7 @@ A screenshot and image editor for your own web app. Your users mark up a picture
 
 ![The editor: a payment page with an arrow, two numbered steps, a covered card number and a short note](https://raw.githubusercontent.com/founden-bot/snapapp-annotate/main/docs/editor.png)
 
-- **One package, no dependencies.** 22 KB gzipped, everything included.
+- **One package, no dependencies.** 24 KB gzipped, everything included.
 - **Redaction that cannot be worked back.** A covered card number is not in the finished picture in any form. [How that works](#redaction)
 - **Nothing leaves the browser.** The editor makes no network requests, and runs under the strictest Content-Security-Policy.
 - **For everyone who uses your product.** Mouse, touch, pen and keyboard, light and dark, 24 languages including Arabic and Hebrew.
@@ -45,7 +45,7 @@ if (result) {
 }
 ```
 
-The picture can be a `File` or `Blob`, an address, a data URL, or an image, canvas or video element on your page. A picture from another site needs that site's permission to be read (CORS), as for any canvas.
+The picture can be a `File` or `Blob`, an address, a data URL, or an image, canvas or video element on your page. A picture from another site needs that site's permission to be read (CORS), as for any canvas. When a picture cannot be opened, the editor says so, and `annotate()` rejects once the user has closed it.
 
 ## A "Report a problem" button
 
@@ -152,9 +152,10 @@ For Vue 3. `options` takes every option below; the events are `save`, `cancel`, 
 
 It sends the events `save` (`event.detail` is the result), `cancel`, `change` and `error`. Attributes: `src`, `tools`, `language`, `theme`, `redact-style`, `crop-ratio`, `license-key`, `cancel-button`. In code: `element.load(file)`, and `element.editor` is the editor itself.
 
-## GrapesJS
+## Tiptap and GrapesJS
 
-[grapesjs-image-editor](https://www.npmjs.com/package/grapesjs-image-editor) puts this editor on the pictures of a GrapesJS page or newsletter builder.
+- [tiptap-image-editor](https://snapapp.im/annotate/tiptap) opens this editor on the pictures in a Tiptap text editor: `npm install tiptap-image-editor`.
+- [grapesjs-image-editor](https://snapapp.im/annotate/grapesjs) opens it on the pictures of a GrapesJS page or newsletter builder: `npm install grapesjs-image-editor`.
 
 ## Options
 
@@ -175,6 +176,19 @@ It sends the events `save` (`event.detail` is the result), `cancel`, `change` an
 | `output` | `{ type, quality, maxWidth, maxHeight }` of the finished picture | PNG, full size |
 | `licenseKey` | Removes the SnapApp mark | |
 | `onSave`, `onCancel`, `onChange`, `onError` | Called with the result, nothing, the drawings, an `Error` | |
+
+## Uploading
+
+Return a promise from `onSave` and the editor waits for it, with Done switched off. When the upload fails, the editor stays open with everything in it, tells the user in their language, and Done can be pressed again. `annotate()` closes only after the picture is saved.
+
+```js
+await annotate(file, {
+  onSave: async ({ blob }) => {
+    const answer = await fetch("/upload", { method: "POST", body: blob });
+    if (!answer.ok) throw new Error(`Upload failed: ${answer.status}`);
+  },
+});
+```
 
 ## The result
 
@@ -276,3 +290,5 @@ npm test
 ```
 
 `node research/read-back.mjs` tries to read a covered card number back, from an ordinary mosaic, an ordinary blur and this editor.
+
+The extension for Tiptap is in [tiptap/](tiptap) and the plugin for GrapesJS in [grapesjs/](grapesjs). Each builds and tests the same way in its own folder.

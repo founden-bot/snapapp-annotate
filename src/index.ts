@@ -22,7 +22,7 @@ export function createAnnotator(element: HTMLElement, image?: ImageSource | null
 
 /**
  * Opens a picture in the editor, over the page, and answers with the finished one when the visitor presses Done.
- * Null when they cancel.
+ * Null when they cancel. A picture that cannot be opened says so to them, and rejects with the reason once they close it.
  */
 export async function annotate(image: ImageSource, options: AnnotatorOptions = {}): Promise<AnnotateResult | null> {
   const host = document.createElement("div"), shadow = host.attachShadow({ mode: "open" }), dialog = document.createElement("dialog"), inner = document.createElement("div");
@@ -31,7 +31,7 @@ export async function annotate(image: ImageSource, options: AnnotatorOptions = {
   inner.style.height = "100%";
   dialog.append(inner);
   shadow.append(dialog);
-  let editor: Annotator | undefined;
+  let editor: Annotator | undefined, failed: Error | undefined;
   const close = () => {
     editor?.destroy();
     if (dialog.open) dialog.close();
@@ -41,18 +41,19 @@ export async function annotate(image: ImageSource, options: AnnotatorOptions = {
   };
   try {
     return await new Promise<AnnotateResult | null>((resolve, reject) => {
+      const leave = () => { if (failed) return reject(failed); options.onCancel?.(); resolve(null); };
       editor = new Annotator(inner, {
         ...options,
-        onSave: (result) => { options.onSave?.(result); resolve(result); },
-        onCancel: () => { options.onCancel?.(); resolve(null); },
+        onSave: async (result) => { await options.onSave?.(result); resolve(result); },
+        onCancel: leave,
       });
       // Escape closes an untouched picture. Once something is drawn only the button does, so no work is lost to one key.
-      dialog.addEventListener("cancel", (event) => { event.preventDefault(); if (!editor?.changed && options.cancelButton !== false) { options.onCancel?.(); resolve(null); } });
+      dialog.addEventListener("cancel", (event) => { event.preventDefault(); if (!editor?.changed && options.cancelButton !== false) leave(); });
       dialog.setAttribute("aria-label", options.strings?.picture ?? "SnapApp Annotate");
       document.body.append(host);
       dialog.showModal();
       page.style.overflow = "hidden";
-      editor.load(image).then(() => editor?.focus(), reject);
+      editor.load(image).then(() => editor?.focus(), (error: Error) => { failed = error; if (options.cancelButton === false) reject(error); });
     });
   } finally { close(); }
 }

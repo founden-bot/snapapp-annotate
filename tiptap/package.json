@@ -1,0 +1,25 @@
+{
+  "name": "tiptap-image-editor",
+  "version": "1.0.0",
+  "description": "Tiptap extension to edit images in the document: crop, rotate, arrows, text, numbered steps and real redaction for pasted screenshots. Opens on a double-click or with editor.commands.editImage().",
+  "keywords": ["tiptap", "tiptap-extension", "tiptap image", "tiptap image editor", "tiptap image crop", "image editor", "crop", "annotate", "screenshot", "redact", "prosemirror", "rich text editor"],
+  "homepage": "https://snapapp.im/annotate/tiptap",
+  "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/founden-bot/snapapp-annotate.git", "directory": "tiptap" },
+  "license": "MIT",
+  "author": "SnapApp (https://snapapp.im)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "LICENSE.md", "README.md", "CHANGELOG.md"],
+  "sideEffects": false,
+  "scripts": { "build": "node build.mjs", "test": "node test/run.mjs" },
+  "dependencies": { "snapapp-annotate": "^1.4.0" },
+  "peerDependencies": { "@tiptap/core": ">=2.0.0", "@tiptap/pm": ">=2.0.0" },
+  "devDependencies": { "@tiptap/core": "^3.35.3", "@tiptap/extension-image": "^3.35.3", "@tiptap/pm": "^3.35.3", "@tiptap/starter-kit": "^3.35.3", "esbuild": "^0.28.2", "playwright": "^1.66.1", "tiptap-extension-resize-image": "^1.5.1", "typescript": "^7.1.2" }
+}

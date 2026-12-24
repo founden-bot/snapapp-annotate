@@ -258,6 +258,18 @@ async function engineRun(name) {
       assert.equal(await page.evaluate(() => window.answer), null);
       assert.equal(await page.evaluate(() => document.documentElement.style.overflow + document.querySelectorAll("dialog").length), "0");
     }],
+    ["it waits for an upload, and keeps everything when one fails", async (page, { shot }) => {
+      await page.evaluate(() => {
+        window.tries = 0; window.answer = undefined; window.said = [];
+        kit.annotate(picture(), { language: "nl", onError: (error) => said.push(error.message), onSave: () => new Promise((done, fail) => setTimeout(() => (window.tries += 1) === 1 ? fail(new Error("no network")) : done(), 200)) }).then((result) => { window.answer = result?.state.shapes.length ?? null; });
+      });
+      await page.waitForTimeout(150); await page.mouse.move(400, 300); await page.mouse.down(); await page.mouse.move(600, 420, { steps: 4 }); await page.mouse.up();
+      const done = page.getByRole("button", { name: "Gereed" }), note = page.getByRole("alert");
+      await done.click(); assert.ok(await done.isDisabled(), "Done can be pressed twice");
+      await note.getByText("niet opgeslagen").waitFor(); await shot("not-saved"); assert.ok(await done.isEnabled());
+      assert.deepEqual(await page.evaluate(() => [window.answer, said]), [undefined, ["no network"]]);
+      await done.click(); await page.waitForFunction(() => window.answer !== undefined); assert.deepEqual(await page.evaluate(() => [answer, tries, document.querySelectorAll("dialog").length]), [1, 2, 0]);
+    }],
     ["without a mouse", async (page) => {
       await open(page);
       await page.evaluate(() => editor.focus());
@@ -357,8 +369,12 @@ async function engineRun(name) {
       assert.ok(await page.evaluate(() => editor.root.classList.contains("dark")));
     }],
     ["a file that is no picture, and one from elsewhere", async (page) => {
-      const words = await page.evaluate(async () => { const said = []; const e = new kit.Annotator(document.querySelector("#box"), { onError: (error) => said.push(error.message) }); await e.load(new Blob(["no picture"], { type: "image/png" })).catch(() => {}); const threw = await kit.annotate(new Blob(["x"])).then(() => "no", (error) => error.message); return [said, threw, document.querySelectorAll("dialog").length, document.body.children.length]; });
-      assert.match(words[0][0], /not a picture/); assert.match(words[1], /not a picture/);
+      const words = await page.evaluate(async () => { const said = []; const e = new kit.Annotator(document.querySelector("#box"), { onError: (error) => said.push(error.message) }); await e.load(new Blob(["no picture"], { type: "image/png" })).catch(() => {}); const note = e.root.querySelector(".note"), shown = note.hidden ? "" : note.textContent; await e.load(picture()); const threw = await kit.annotate(new Blob(["x"]), { cancelButton: false }).then(() => "no", (error) => error.message); return [said, threw, shown, note.hidden]; });
+      assert.match(words[0][0], /not a picture/); assert.match(words[1], /not a picture/); assert.deepEqual(words.slice(2), ["This picture cannot be opened.", true]);
+      // Over the page it says so until the user closes it, then the promise rejects.
+      await page.evaluate(() => { window.answer = undefined; kit.annotate(new Blob(["x"])).then(() => { window.answer = "no"; }, (error) => { window.answer = error.message; }); });
+      await page.getByRole("dialog").getByRole("alert").getByText("cannot be opened").waitFor(); assert.equal(await page.evaluate(() => window.answer), undefined);
+      await page.keyboard.press("Escape"); await page.waitForFunction(() => window.answer); assert.match(await page.evaluate(() => answer), /not a picture/); assert.equal(await page.evaluate(() => document.querySelectorAll("dialog").length), 0);
     }],
   ];
   // A few at a time: every test has a page of its own.

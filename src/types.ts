@@ -73,7 +73,11 @@ export interface AnnotatorOptions {
   licenseKey?: string;
   /** Added to `crossorigin` requests for a picture given as an address. Default: "anonymous". */
   crossOrigin?: "anonymous" | "use-credentials";
-  onSave?: (result: AnnotateResult) => void;
+  /**
+   * Called when the user presses Done. Return a promise, such as an upload, and the editor waits for it with Done switched
+   * off. When it fails, the editor stays open, tells the user, calls `onError`, and Done can be pressed again.
+   */
+  onSave?: (result: AnnotateResult) => unknown;
   onCancel?: () => void;
   onChange?: (state: AnnotationState) => void;
   onError?: (error: Error) => void;
@@ -82,5 +86,5 @@ export interface AnnotatorOptions {
 export interface Strings {
   select: string; arrow: string; line: string; box: string; ellipse: string; pen: string; highlight: string; text: string; step: string;
   redact: string; spotlight: string; crop: string; undo: string; redo: string; remove: string; duplicate: string; done: string; cancel: string;
-  color: string; size: string; solid: string; mosaic: string; blur: string; filled: string; zoomIn: string; zoomOut: string; fit: string; picture: string; rotate: string; flip: string;
+  color: string; size: string; solid: string; mosaic: string; blur: string; filled: string; zoomIn: string; zoomOut: string; fit: string; picture: string; rotate: string; flip: string; saveError: string; openError: string;
 }

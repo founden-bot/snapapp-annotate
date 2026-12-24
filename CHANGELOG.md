@@ -1,5 +1,11 @@
 # Changes
 
+## 1.4.0
+
+- `onSave` can return a promise, such as an upload. The editor waits for it with Done switched off. When it fails, the editor stays open with everything in it and says that the picture was not saved, in the user's language. `annotate()` closes only after the picture is saved.
+- A picture that cannot be opened says so in the editor. `annotate()` rejects with the reason once the user has closed it, instead of closing at once.
+- New labels for your own words: `strings.saveError` and `strings.openError`.
+
 ## 1.3.0
 
 - Crop to a shape: 1:1, 4:3 and 16:9 beside Crop. `cropRatios` sets which ones are offered.

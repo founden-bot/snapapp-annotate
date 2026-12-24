@@ -1,0 +1,26 @@
+{
+  "name": "grapesjs-image-editor",
+  "version": "1.1.1",
+  "description": "GrapesJS image editor plugin: crop, rotate, flip, draw on and redact the images on the canvas. A maintained replacement for grapesjs-tui-image-editor, with nothing loaded from other servers.",
+  "keywords": ["grapesjs", "grapesjs-plugin", "image editor", "grapesjs image editor", "crop", "rotate", "flip", "annotate", "redact", "page builder", "newsletter builder", "asset manager"],
+  "homepage": "https://snapapp.im/annotate/grapesjs",
+  "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/founden-bot/snapapp-annotate.git", "directory": "grapesjs" },
+  "license": "MIT",
+  "author": "SnapApp (https://snapapp.im)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/grapesjs-image-editor.min.js",
+  "jsdelivr": "./dist/grapesjs-image-editor.min.js",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "LICENSE.md", "README.md", "CHANGELOG.md"],
+  "scripts": { "build": "node build.mjs", "test": "node test/run.mjs" },
+  "dependencies": { "snapapp-annotate": "^1.4.0" },
+  "peerDependencies": { "grapesjs": ">=0.21.0" },
+  "devDependencies": { "esbuild": "^0.28.2", "grapesjs": "^0.23.9", "playwright": "^1.66.1", "typescript": "^7.1.2" }
+}
