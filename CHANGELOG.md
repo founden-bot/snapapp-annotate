@@ -1,5 +1,10 @@
 # Changes
 
+## 1.3.0
+
+- Crop to a shape: 1:1, 4:3 and 16:9 beside Crop. `cropRatios` sets which ones are offered.
+- `cropRatio` gives every finished picture one shape, such as `"1:1"` for a profile picture. The element takes it as `crop-ratio`.
+
 ## 1.2.0
 
 - Rotate a quarter turn, and flip left to right: two buttons that appear once Crop is chosen, and `rotate()` and `flip()` in code. What is drawn turns with the picture, and `state` remembers how it was turned.

@@ -8,6 +8,9 @@ import type { AnnotateResult, AnnotationState, AnnotatorOptions, ExportOptions, 
 
 export const TOOLS: Tool[] = ["select", "arrow", "line", "box", "ellipse", "pen", "highlight", "text", "step", "redact", "spotlight", "crop"];
 export const COLORS = ["#e5322d", "#f59e0b", "#facc15", "#16a34a", "#0075de", "#7c3aed", "#111827", "#ffffff"];
+const RATIOS = ["1:1", "4:3", "16:9"];
+/** "16:9" as width over height; 0 for anything that is not a shape. */
+const ratioOf = (name?: string | null): number => { const [w, h] = (name ?? "").split(":").map(Number); return w > 0 && h > 0 ? w / h : 0; };
 const KEYS: Record<string, Tool> = { v: "select", a: "arrow", l: "line", r: "box", o: "ellipse", p: "pen", h: "highlight", t: "text", n: "step", b: "redact", s: "spotlight", c: "crop" };
 const KEY_OF = Object.fromEntries(Object.entries(KEYS).map(([key, tool]) => [tool, key.toUpperCase()])) as Record<Tool, string>;
 const STYLES: RedactStyle[] = ["solid", "mosaic", "blur"];
@@ -57,6 +60,10 @@ export class Annotator {
   private flipped = false;
   private shapes: Shape[] = [];
   private crop: Rect | null = null;
+  /** Width over height a crop is held to; 0 is any shape. */
+  private ratio = 0;
+  /** A crop made by choosing a shape, and the one it was made from: the next shape starts from there, so crops do not shrink. */
+  private shaped: { from: Rect | null; to: Rect } | null = null;
   private unit = 1;
   private past: string[] = [];
   private future: string[] = [];
@@ -91,6 +98,7 @@ export class Annotator {
     this.color = options.color ?? this.colors[0];
     this.level = clamp(Math.round(options.size ?? 2), 1, 4);
     this.redactStyle = options.redactStyle && STYLES.includes(options.redactStyle) ? options.redactStyle : "solid";
+    this.ratio = ratioOf(options.cropRatio);
     this.tool = options.tool && this.tools.includes(options.tool) ? options.tool : this.tools.find((tool) => tool !== "select") ?? this.tools[0];
 
     this.shadow = host.shadowRoot ?? host.attachShadow({ mode: "open" });
@@ -206,7 +214,12 @@ export class Annotator {
       node.setAttribute("aria-pressed", String(on));
       parts.push(el("div", "gap"), node);
     }
-    if (kind === "crop") parts.push(this.button("rotate", t.rotate, "rotate", () => this.rotate()), this.button("flip", t.flip, "flip", () => this.flip()), el("div", "gap"), this.button("cropped", t.crop, t.crop, () => this.leaveCrop(), "word style"));
+    if (kind === "crop") parts.push(this.button("rotate", t.rotate, "rotate", () => this.rotate()), this.button("flip", t.flip, "flip", () => this.flip()), ...(this.o.cropRatio ? [] : this.o.cropRatios ?? RATIOS).filter(ratioOf).map((name) => {
+      const on = Math.abs(ratioOf(name) - this.ratio) < 0.001, node = this.button(`ratio:${name}`, `${t.crop} ${name}`, name, () => this.shapeCrop(on ? null : name), "word ratio");
+      node.setAttribute("aria-label", `${t.crop} ${name}`);
+      node.setAttribute("aria-pressed", String(on));
+      return node;
+    }), el("div", "gap"), this.button("cropped", t.crop, t.crop, () => this.leaveCrop(), "word style"));
     if (shape) parts.push(el("div", "gap"), this.button("duplicate", t.duplicate, "duplicate", () => this.duplicate(), "", mac() ? "⌘D" : "Ctrl+D"), this.button("remove", t.remove, "remove", () => this.remove(), "", "⌫"));
     const zooms = el("div", "group zooms", this.button("zoomOut", t.zoomOut, "zoomOut", () => this.zoom(1 / 1.25), "", "-"), this.button("fit", t.fit, "100%", () => this.fit(), "word zoom", "0"), this.button("zoomIn", t.zoomIn, "zoomIn", () => this.zoom(1.25), "", "+"));
     // A choice pressed with the keyboard keeps the focus although the row is made anew.
@@ -269,8 +282,13 @@ export class Annotator {
 
   private restore(state?: AnnotationState | null) {
     this.shapes = [];
-    this.crop = null;
+    this.crop = this.shaped = null;
+    if (!this.o.cropRatio) this.ratio = 0;
     this.orient(state?.turned ?? 0, Boolean(state?.flipped));
+    this.restoreShapes(state);
+    this.hold();
+  }
+  private restoreShapes(state?: AnnotationState | null) {
     if (!state || !this.image) return;
     // A picture that came back at another size keeps its drawings in the same places.
     const sx = this.image.width / (state.width || this.image.width), sy = this.image.height / (state.height || this.image.height), s = Math.sqrt(sx * sy);
@@ -326,6 +344,7 @@ export class Annotator {
     this.crop = this.crop && turnedRect(this.crop, how, width, height);
     // A turn after a mirror is the mirror of a turn the other way.
     this.orient(how === "rotate" ? this.turns + (this.flipped ? 3 : 1) : this.turns, how === "flip" ? !this.flipped : this.flipped);
+    this.hold();
     this.commit();
     this.fit();
   }
@@ -406,6 +425,8 @@ export class Annotator {
     this.crop = crop;
     this.shapes = shapes;
     if (!this.current()) this.selected = null;
+    const { w, h } = this.kept();
+    if (!this.o.cropRatio && Math.abs(w - h * this.ratio) > 2) this.ratio = 0;
     if (cropped) this.fit();
     this.o.onChange?.(this.getState());
     this.refresh();
@@ -426,6 +447,30 @@ export class Annotator {
     this.selected = null;
     if (crops) this.fit();
     this.refresh();
+  }
+
+  /** Crops to a shape such as "16:9", the largest that fits what is kept now. `null` lets go of the shape and leaves the crop. It can be undone. */
+  shapeCrop(name: string | null): void {
+    if (!this.image) return;
+    this.ratio = ratioOf(name ?? this.o.cropRatio);
+    this.hold();
+    this.commit();
+    this.fit();
+  }
+  /** Brings the crop into the shape it is held to. */
+  private hold() {
+    if (!this.ratio || !this.image) return;
+    const from = this.shaped && JSON.stringify(this.shaped.to) === JSON.stringify(this.crop) ? this.shaped.from : this.crop, r = from ?? { x: 0, y: 0, w: this.image.width, h: this.image.height };
+    const w = Math.min(r.w, r.h * this.ratio), h = w / this.ratio;
+    this.crop = { x: r.x + (r.w - w) / 2, y: r.y + (r.h - h) / 2, w, h };
+    this.shaped = { from, to: copy(this.crop) };
+  }
+  /** The crop from one corner towards a point, in the shape it is held to and inside the picture. */
+  private cropTo(from: Point, to: Point): Rect {
+    const { width, height } = this.image!, a = { x: clamp(from.x, 0, width), y: clamp(from.y, 0, height) }, b = { x: clamp(to.x, 0, width), y: clamp(to.y, 0, height) };
+    if (!this.ratio) return upright({ x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y });
+    const left = b.x < a.x, up = b.y < a.y, w = Math.min(Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y) * this.ratio), left ? a.x : width - a.x, (up ? a.y : height - a.y) * this.ratio), h = w / this.ratio;
+    return { x: left ? a.x - w : a.x, y: up ? a.y - h : a.y, w, h };
   }
 
   private leaveCrop() { this.setTool(this.tools.find((tool) => tool !== "crop") ?? "crop"); this.stage.focus({ preventScroll: true }); }
@@ -485,6 +530,8 @@ export class Annotator {
     this.shapes = [];
     this.crop = null;
     this.orient(0, false);
+    if (!this.o.cropRatio) this.ratio = 0;
+    this.hold();
     this.selected = null;
     this.commit();
     this.fit();
@@ -554,7 +601,8 @@ export class Annotator {
     const out: Handle[] = [], { width, height } = this.image!;
     for (const ax of [0, 0.5, 1]) for (const ay of [0, 0.5, 1]) {
       if (ax === 0.5 && ay === 0.5) continue;
-      // The middles of the sides are offered only where they do not crowd the corners.
+      // The middles of the sides are offered only where they do not crowd the corners, and not for a crop held to a shape.
+      if (inside && this.ratio && (ax === 0.5 || ay === 0.5)) continue;
       const wide = r.w * this.view.scale, high = r.h * this.view.scale;
       if ((ax === 0.5 && (wide < 56 || high < 26)) || (ay === 0.5 && (high < 56 || wide < 26))) continue;
       out.push({
@@ -562,6 +610,7 @@ export class Annotator {
         move: (to, square) => {
           const p = inside ? { x: clamp(to.x, 0, width), y: clamp(to.y, 0, height) } : to;
           const from = { x: ax === 0 ? r.x + r.w : r.x, y: ay === 0 ? r.y + r.h : r.y };
+          if (inside && this.ratio) { const next = this.cropTo(from, p); if (next.w >= 8 && next.h >= 8) set(next); return; }
           let w = ax === 0.5 ? r.w : p.x - from.x, h = ay === 0.5 ? r.h : p.y - from.y;
           if (square && ax !== 0.5 && ay !== 0.5) { const side = Math.max(Math.abs(w), Math.abs(h)); w = Math.sign(w || 1) * side; h = Math.sign(h || 1) * side; }
           const next = upright({ x: from.x, y: from.y, w, h });
@@ -657,7 +706,7 @@ export class Annotator {
     if (drag.kind === "crop") {
       const { width, height } = this.image!;
       if (drag.fresh) {
-        const a = { x: clamp(drag.from.x, 0, width), y: clamp(drag.from.y, 0, height) }, b = { x: clamp(p.x, 0, width), y: clamp(p.y, 0, height) }, r = upright({ x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y });
+        const r = this.cropTo(drag.from, p);
         if (r.w >= 8 && r.h >= 8) this.crop = r;
       } else this.crop = { ...drag.was, x: clamp(drag.was.x + p.x - drag.from.x, 0, width - drag.was.w), y: clamp(drag.was.y + p.y - drag.from.y, 0, height - drag.was.h) };
     }
@@ -837,7 +886,7 @@ export class Annotator {
       const far = (event.shiftKey ? 10 : 1) * Math.max(1, this.unit), dx = key === "ArrowLeft" ? -far : key === "ArrowRight" ? far : 0, dy = key === "ArrowUp" ? -far : key === "ArrowDown" ? far : 0;
       if (!shape) {
         const r = this.kept(), { width, height } = this.image;
-        this.crop = event.altKey ? { ...r, w: clamp(r.w + dx, 8, width - r.x), h: clamp(r.h + dy, 8, height - r.y) } : { ...r, x: clamp(r.x + dx, 0, width - r.w), y: clamp(r.y + dy, 0, height - r.h) };
+        this.crop = event.altKey ? this.ratio ? this.cropTo(r, { x: r.x + Math.max(8, r.w + dx + dy * this.ratio), y: r.y }) : { ...r, w: clamp(r.w + dx, 8, width - r.x), h: clamp(r.h + dy, 8, height - r.y) } : { ...r, x: clamp(r.x + dx, 0, width - r.w), y: clamp(r.y + dy, 0, height - r.h) };
       } else if (!event.altKey) this.change(moved(shape, dx, dy));
       else if (isLine(shape)) this.change({ ...shape, x2: shape.x2 + dx, y2: shape.y2 + dy });
       else if ("w" in shape) this.change({ ...shape, w: Math.max(4, shape.w + dx), h: Math.max(4, shape.h + dy) } as Shape);

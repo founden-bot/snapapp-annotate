@@ -9,7 +9,7 @@ import type { AnnotationState, AnnotatorOptions, ImageSource, RedactStyle, Tool 
 const Base = (typeof HTMLElement === "undefined" ? class {} : HTMLElement) as typeof HTMLElement;
 
 export class SnapAppAnnotateElement extends Base {
-  static observedAttributes = ["src", "tools", "language", "theme", "license-key"];
+  static observedAttributes = ["src", "tools", "language", "theme", "license-key", "crop-ratio"];
   /** The editor inside, once the element is on the page. */
   editor: Annotator | null = null;
   /** Options that do not fit in an attribute. Set them before the element is put on the page. */
@@ -38,6 +38,7 @@ export class SnapAppAnnotateElement extends Base {
       ...(this.hasAttribute("language") ? { language: this.getAttribute("language")! } : {}),
       ...(this.hasAttribute("theme") ? { theme: this.getAttribute("theme") as "light" | "dark" | "auto" } : {}),
       ...(this.hasAttribute("license-key") ? { licenseKey: this.getAttribute("license-key")! } : {}),
+      ...(this.hasAttribute("crop-ratio") ? { cropRatio: this.getAttribute("crop-ratio")! } : {}),
       ...(this.hasAttribute("redact-style") ? { redactStyle: this.getAttribute("redact-style") as RedactStyle } : {}),
       cancelButton: this.options.cancelButton ?? this.hasAttribute("cancel-button"),
       onSave: (result) => { this.options.onSave?.(result); tell("save", result); },

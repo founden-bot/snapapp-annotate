@@ -52,6 +52,10 @@ export interface AnnotatorOptions {
   size?: 1 | 2 | 3 | 4;
   /** How a redaction looks at first. Each style is equally safe. */
   redactStyle?: RedactStyle;
+  /** The shapes offered while cropping, as width:height. Default: "1:1", "4:3" and "16:9". An empty list offers none. */
+  cropRatios?: string[];
+  /** Every finished picture gets this shape, such as "1:1" for a profile picture: it opens cropped to it, and the user moves or resizes the crop. */
+  cropRatio?: string;
   /** Drawings to open with, from an earlier result's `state`. */
   state?: AnnotationState | null;
   /** The editor's language (BCP-47, "de", "pt-BR"). The page's, else the browser's, when left out. */

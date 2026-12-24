@@ -46,7 +46,7 @@ async function engineRun(name) {
       await work(page, { shot: (label) => shots && page.screenshot({ path: join(shots, `${name}-${label}.png`) }), asked });
       assert.deepEqual(wrong, [], "the page reported an error");
       lines.push(`  ok   ${title} (${Date.now() - started} ms)`);
-    } catch (error) { failed += 1; lines.push(`  FAIL ${title}\n       ${String(error.message ?? error).split("\n").slice(0, 8).join("\n       ")}${wrong.length ? `\n       page: ${wrong.slice(0, 3).join(" | ")}` : ""}`); }
+    } catch (error) { failed += 1; lines.push(`  FAIL ${title}\n       ${String(error.message ?? error).split("\n").slice(0, 8).join("\n       ")} (line ${/run\.mjs:(\d+)(?!.*run\.mjs:\1)/.exec(String(error.stack).split("\n").filter((l) => l.includes("run.mjs")).at(-2) ?? "")?.[1] ?? "?"})${wrong.length ? `\n       page: ${wrong.slice(0, 3).join(" | ")}` : ""}`); }
     await page.close();
   };
   const open = (page, options = {}, secret) => page.evaluate(async ([options, secret]) => { window.editor?.destroy(); window.saved = null; window.editor = new kit.Annotator(document.querySelector("#box"), { ...options, onSave: (result) => { window.saved = result; } }); await editor.load(picture(secret)); }, [options, secret]);
@@ -159,6 +159,33 @@ async function engineRun(name) {
       const sizes = await page.evaluate(async () => { const all = []; for (const o of [{}, { maxWidth: 300 }, { type: "image/jpeg", quality: 0.8 }]) { const { width, height, blob } = await editor.result(o); const p = await read(blob); all.push([width === p.width && height === p.height, width, blob.type]); } return all; });
       assert.ok(sizes.every(([same]) => same)); assert.equal(sizes[1][1], 300); assert.equal(sizes[2][2], "image/jpeg");
       await page.evaluate(() => editor.undo()); assert.equal((await state(page)).crop, null);
+    }],
+    ["crop to a shape", async (page, { shot }) => {
+      const near = (r, x, y, w, h) => assert.ok(r && Math.abs(r.x - x) < 5 && Math.abs(r.y - y) < 5 && Math.abs(r.w - w) < 5 && Math.abs(r.h - h) < 5, JSON.stringify(r)), crop = async () => (await state(page)).crop;
+      await open(page); await tool(page, "Crop");
+      await tool(page, "Crop 1:1"); near(await crop(), 220, 0, 760, 760);
+      await tool(page, "Crop 16:9"); near(await crop(), 0, 42.5, 1200, 675); await shot("shape");
+      // The next shape starts from what was there before the first, so crops do not shrink.
+      await tool(page, "Crop 1:1"); near(await crop(), 220, 0, 760, 760);
+      await draw(page, [980, 760], [620, 400]); let r = await crop(); near(r, 220, 0, 400, 400);
+      await draw(page, [r.x + 200, r.y + 200], [1290, 790]); near(await crop(), 800, 360, 400, 400);
+      // A new crop, drawn up and to the left, stops at the picture's edge in its shape.
+      await draw(page, [300, 300], [-100, -20]); near(await crop(), 0, 0, 300, 300);
+      await tool(page, "Crop 1:1"); near(await crop(), 0, 0, 300, 300);
+      await draw(page, [300, 300], [500, 400]); near(await crop(), 0, 0, 500, 400);
+      await page.evaluate(() => { while (editor.changed) editor.undo(); }); assert.equal(await crop(), null);
+      assert.equal(await page.evaluate(() => editor.shadow.querySelectorAll(".ratio[aria-pressed=true]").length), 0);
+      // Held to one shape: every result has it, whatever is done.
+      await open(page, { cropRatio: "1:1", output: { maxWidth: 200 } }); near(await crop(), 220, 0, 760, 760);
+      assert.equal(await page.evaluate(() => editor.changed), false);
+      const size = () => page.evaluate(async () => { const { width, height } = await editor.result(); return `${width}x${height}`; });
+      assert.equal(await size(), "200x200");
+      await tool(page, "Crop"); assert.equal(await page.evaluate(() => editor.shadow.querySelectorAll(".ratio").length), 0);
+      await tool(page, "Rotate"); assert.equal(await size(), "200x200");
+      await draw(page, [760, 980], [400, 700]); near(await crop(), 0, 220, 480, 480); assert.equal(await size(), "200x200");
+      await page.evaluate(() => editor.clear()); assert.equal(await size(), "200x200"); near(await crop(), 220, 0, 760, 760);
+      await page.evaluate(async () => { const kept = editor.getState(); await editor.load(picture(), kept); }); near(await crop(), 220, 0, 760, 760);
+      await open(page, { cropRatios: ["3:4"] }); await tool(page, "Crop"); await tool(page, "Crop 3:4"); near(await crop(), 315, 0, 570, 760);
     }],
     ["rotate and flip, with what is drawn", async (page, { shot }) => {
       await open(page);

@@ -8,6 +8,9 @@ Pick one entry point:
 2. A bug report button: `annotateScreen()` from the same import, called inside a click handler. It takes a picture of the tab first.
 3. In the page: React `import { Annotator } from "snapapp-annotate/react"` with `image`, `onSave` and a height in `style`; Vue 3 `import { Annotator } from "snapapp-annotate/vue"` with `:image`, `@save` and a height in `style` (every other option goes in `:options`); other frameworks `import "snapapp-annotate/element"` and `<snapapp-annotate src="…" style="height:600px">` with the `save` event (`event.detail.blob`); plain code `createAnnotator(element, image, options)`.
 
+4. A profile picture or another fixed shape: `annotate(file, { tools: ["crop"], cropRatio: "1:1", output: { maxWidth: 512 } })`.
+5. In a GrapesJS builder: `npm install grapesjs-image-editor`, then `plugins: [imageEditor]`.
+
 Rules that matter:
 
 - The element or component needs a height. Without one it is 260 px high.

@@ -19,7 +19,7 @@ export const Annotator = forwardRef<Editor | null, AnnotatorProps>(function Anno
   const element = useRef<HTMLDivElement>(null), editor = useRef<Editor | null>(null), latest = useRef(options), kept = useRef<{ image: ImageSource; state: AnnotationState } | null>(null);
   latest.current = options;
   // What only the start of the editor reads: a change of these makes it anew, with the drawings kept.
-  const { language, theme, licenseKey, cancelButton, doneButton, tools, colors, strings } = options, made = JSON.stringify({ language, theme, licenseKey, cancelButton, doneButton, tools, colors, strings });
+  const { language, theme, licenseKey, cancelButton, doneButton, tools, colors, strings, cropRatio, cropRatios } = options, made = JSON.stringify({ language, theme, licenseKey, cancelButton, doneButton, tools, colors, strings, cropRatio, cropRatios });
 
   useEffect(() => {
     const now = new Editor(element.current!, {

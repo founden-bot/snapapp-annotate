@@ -18,6 +18,7 @@ button:focus-visible,.stage:focus-visible,a:focus-visible{outline:2px solid var(
 button[aria-pressed=true],button[aria-checked=true].style{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}
 button:disabled{opacity:.35;cursor:default;background:none}
 button.word{padding:0 14px}
+button.ratio{padding:0 9px;font-variant-numeric:tabular-nums}
 button.word.style{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
 button.done{background:var(--accent);color:var(--accent-ink)}
 button.done:hover{background:color-mix(in srgb,var(--accent) 88%,#000)}

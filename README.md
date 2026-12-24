@@ -88,6 +88,18 @@ const editor = createAnnotator(document.querySelector("#editor"), "/photos/roof-
 });
 ```
 
+## A profile picture
+
+`cropRatio` holds every result to one shape. The picture opens cropped to it, and your user moves the crop or makes it smaller.
+
+```js
+const result = await annotate(file, {
+  tools: ["crop"],
+  cropRatio: "1:1",
+  output: { type: "image/jpeg", quality: 0.9, maxWidth: 512 },
+});
+```
+
 ## React
 
 ```jsx
@@ -138,7 +150,11 @@ For Vue 3. `options` takes every option below; the events are `save`, `cancel`, 
 <snapapp-annotate src="/photo.png" tools="arrow,text,redact" language="de" style="height: 600px"></snapapp-annotate>
 ```
 
-It sends the events `save` (`event.detail` is the result), `cancel`, `change` and `error`. Attributes: `src`, `tools`, `language`, `theme`, `redact-style`, `license-key`, `cancel-button`. In code: `element.load(file)`, and `element.editor` is the editor itself.
+It sends the events `save` (`event.detail` is the result), `cancel`, `change` and `error`. Attributes: `src`, `tools`, `language`, `theme`, `redact-style`, `crop-ratio`, `license-key`, `cancel-button`. In code: `element.load(file)`, and `element.editor` is the editor itself.
+
+## GrapesJS
+
+[grapesjs-image-editor](https://www.npmjs.com/package/grapesjs-image-editor) puts this editor on the pictures of a GrapesJS page or newsletter builder.
 
 ## Options
 
@@ -149,6 +165,8 @@ It sends the events `save` (`event.detail` is the result), `cancel`, `change` an
 | `colors`, `color` | The colors to offer, and the one that is ready | eight colors, red |
 | `size` | Line and letter size at the start, 1 to 4 | `2` |
 | `redactStyle` | `"solid"`, `"mosaic"` or `"blur"`. All three are equally safe | `"solid"` |
+| `cropRatios` | The shapes offered while cropping. `[]` offers none | `["1:1", "4:3", "16:9"]` |
+| `cropRatio` | The one shape every finished picture gets, such as `"1:1"` | any |
 | `state` | Drawings to open with, from an earlier result | none |
 | `language` | `"de"`, `"pt-BR"`, `"zh-Hant"` and so on | the page's `lang` |
 | `strings` | Your own words for any label, such as `{ done: "Send" }` | |
@@ -184,6 +202,7 @@ Someone who may not see what was covered should get `blob`, never the original w
 | `getState()`, `setState(state)` | The drawings |
 | `rotate()`, `flip()` | Turns the picture a quarter, or mirrors it, with what is drawn on it |
 | `undo()`, `redo()`, `remove()`, `clear()` | `clear()` also takes away the crop and the turn |
+| `shapeCrop("16:9")`, `shapeCrop(null)` | Crops to a shape, or lets go of it |
 | `setTool(tool)`, `fit()`, `focus()` | |
 | `changed` | Whether anything was drawn |
 | `destroy()` | Takes the editor off the page |
