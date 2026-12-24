@@ -160,6 +160,52 @@ async function engineRun(name) {
       assert.ok(sizes.every(([same]) => same)); assert.equal(sizes[1][1], 300); assert.equal(sizes[2][2], "image/jpeg");
       await page.evaluate(() => editor.undo()); assert.equal((await state(page)).crop, null);
     }],
+    ["rotate and flip, with what is drawn", async (page, { shot }) => {
+      await open(page);
+      await tool(page, "Redact"); await draw(page, [92, 262], [392, 302]);
+      await tool(page, "Arrow"); await draw(page, [300, 500], [600, 400]);
+      await tool(page, "Step number"); await draw(page, [80, 160], [80, 160]);
+      await tool(page, "Text"); const place = await at(page, 700, 520); await page.mouse.click(...place); await page.keyboard.type("Here"); await page.keyboard.press("Escape");
+      const before = await state(page);
+      await tool(page, "Crop"); await draw(page, [40, 100], [1000, 700]);
+      await tool(page, "Rotate"); await shot("rotated");
+      const now = await state(page), [cover, arrow, step, text] = now.shapes;
+      assert.deepEqual([now.turned, now.flipped, now.width, now.height], [1, undefined, 760, 1200]);
+      assert.ok(Math.abs(now.crop.x - 60) < 3 && Math.abs(now.crop.y - 40) < 3 && Math.abs(now.crop.w - 600) < 4 && Math.abs(now.crop.h - 960) < 4, JSON.stringify(now.crop));
+      assert.ok(Math.abs(cover.x - (760 - 302)) < 3 && Math.abs(cover.y - 92) < 3 && Math.abs(cover.w - 40) < 3 && Math.abs(cover.h - 300) < 3, JSON.stringify(cover));
+      assert.ok(Math.abs(arrow.x2 - 360) < 3 && Math.abs(arrow.y2 - 600) < 3 && Math.abs(step.x - 600) < 3 && Math.abs(step.y - 80) < 3 && text.text === "Here");
+      const size = await page.evaluate(async () => { const { width, height, blob } = await editor.result(), p = await read(blob); return [width, height, p.width, p.height]; });
+      assert.ok(Math.abs(size[0] - 600) < 4 && Math.abs(size[1] - 960) < 4 && size[0] === size[2] && size[1] === size[3], size.join());
+      // The covered number stays covered, wherever it went.
+      const dark = await pixels(page, Math.round(cover.x - now.crop.x) + 2, Math.round(cover.y - now.crop.y) + 2, 34, 290);
+      assert.ok(dark.every((v, i) => i % 4 === 3 || v < 60), "part of the cover is missing");
+      // The same picture and drawings from the original and the kept state, pixel for pixel.
+      const same = await page.evaluate(async () => {
+        const all = async () => { const p = await read(await editor.toBlob()); return p.area(0, 0, p.width, p.height).join(); };
+        const first = await all(), kept = JSON.parse(JSON.stringify(editor.getState()));
+        await editor.load(picture(), kept); return [first === (await all()), JSON.stringify(kept) === JSON.stringify(editor.getState())];
+      });
+      assert.deepEqual(same, [true, true]);
+      await page.evaluate(() => editor.clear()); assert.equal((await state(page)).turned, undefined);
+      await page.evaluate(() => editor.undo()); assert.equal((await state(page)).turned, 1);
+      // Each way round comes back to the picture as it was: four turns, two mirrors, and both mixed.
+      const back = await page.evaluate(async (before) => {
+        const all = async () => { const p = await read(await editor.toBlob()); return [p.width, ...p.area(0, 0, p.width, p.height)].join(); };
+        await editor.load(picture(), before); const first = await all(), out = [];
+        for (const way of ["rrrr", "ff", "rfrf", "frfr", "rrfrrf"]) { for (const step of way) editor[step === "r" ? "rotate" : "flip"](); out.push([way, first === (await all()), editor.getState().turned ?? 0, Boolean(editor.getState().flipped)]); }
+        editor.flip(); const mirrored = editor.getState(); while (editor.past.length) editor.undo();
+        return { out, mirrored: [mirrored.flipped, mirrored.shapes[1].x2], undone: first === (await all()) };
+      }, before);
+      assert.deepEqual(back.out, ["rrrr", "ff", "rfrf", "frfr", "rrfrrf"].map((way) => [way, true, 0, false]));
+      assert.ok(back.mirrored[0] === true && Math.abs(back.mirrored[1] - 600) < 3 && back.undone, JSON.stringify([back.mirrored, back.undone]));
+      // A picture turned after a mirror, against the browser's own drawing of the same.
+      assert.ok(await page.evaluate(async () => {
+        await editor.load(picture(), null); editor.flip(); editor.rotate();
+        const p = await read(await editor.toBlob()), c = document.createElement("canvas"), x = c.getContext("2d"); c.width = 760; c.height = 1200;
+        x.setTransform(0, 1, -1, 0, 760, 0); x.transform(-1, 0, 0, 1, 1200, 0); x.drawImage(picture(), 0, 0);
+        return p.area(0, 0, 760, 1200).join() === [...x.getImageData(0, 0, 760, 1200).data].join();
+      }), "a mirror, then a turn");
+    }],
     ["Done and the drawings kept for later, also on a picture of another size", async (page) => {
       await open(page, { output: { type: "image/jpeg" } });
       await tool(page, "Arrow"); await draw(page, [300, 300], [600, 500]);

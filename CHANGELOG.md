@@ -1,5 +1,9 @@
 # Changes
 
+## 1.2.0
+
+- Rotate a quarter turn, and flip left to right: two buttons that appear once Crop is chosen, and `rotate()` and `flip()` in code. What is drawn turns with the picture, and `state` remembers how it was turned.
+
 ## 1.1.0
 
 - A Vue 3 component: `import { Annotator } from "snapapp-annotate/vue"`.

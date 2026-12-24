@@ -46,6 +46,20 @@ export function moved<T extends Shape>(shape: T, dx: number, dy: number): T {
   return { ...shape, x: at.x + dx, y: at.y + dy };
 }
 
+/** A shape where it belongs after its picture (of this size) was turned a quarter to the right, or mirrored. Words and numbers stay upright. */
+export function turned(shape: Shape, how: "rotate" | "flip", width: number, height: number): Shape {
+  const at = (x: number, y: number) => (how === "rotate" ? { x: height - y, y: x } : { x: width - x, y });
+  if (isLine(shape)) { const a = at(shape.x1, shape.y1), b = at(shape.x2, shape.y2); return { ...shape, x1: a.x, y1: a.y, x2: b.x, y2: b.y }; }
+  if (isStroke(shape)) return { ...shape, points: shape.points.flatMap((v, i, all) => { if (i % 2) return []; const p = at(v, all[i + 1]); return [p.x, p.y]; }) };
+  if (shape.kind === "step") return { ...shape, ...at(shape.x, shape.y) };
+  if (shape.kind === "text") { const b = boundsOf(shape), middle = at(b.x + b.w / 2, b.y + b.h / 2); return { ...shape, x: middle.x - b.w / 2, y: middle.y - b.h / 2 }; }
+  return { ...shape, ...turnedRect(shape, how, width, height) };
+}
+export function turnedRect(rect: Rect, how: "rotate" | "flip", width: number, height: number): Rect {
+  const r = upright(rect);
+  return how === "rotate" ? { x: height - r.y - r.h, y: r.x, w: r.h, h: r.w } : { ...r, x: width - r.x - r.w };
+}
+
 const toSegment = (px: number, py: number, x1: number, y1: number, x2: number, y2: number) => {
   const dx = x2 - x1, dy = y2 - y1, along = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy || 1)));
   return Math.hypot(px - x1 - dx * along, py - y1 - dy * along);

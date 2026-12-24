@@ -1,7 +1,7 @@
 import { isRtl, resolveLanguage, stringsFor } from "./i18n";
 import { icon, type IconName } from "./icons";
 import { readLicense, verifyLicense } from "./license";
-import { against, boundsOf, FONT, hit, isLine, isStroke, moved, paint, textLines, upright, type Picture } from "./shapes";
+import { against, boundsOf, FONT, hit, isLine, isStroke, moved, paint, textLines, turned, turnedRect, upright, type Picture } from "./shapes";
 import { decode } from "./source";
 import { dress } from "./styles";
 import type { AnnotateResult, AnnotationState, AnnotatorOptions, ExportOptions, ImageSource, Rect, RedactStyle, Shape, Strings, TextShape, Tool } from "./types";
@@ -50,7 +50,11 @@ export class Annotator {
   private readonly watch: ResizeObserver;
   private readonly dark = typeof matchMedia === "function" ? matchMedia("(prefers-color-scheme: dark)") : null;
 
+  /** The picture as it came, and as it stands: turned `turns` quarters to the right, then mirrored when `flipped`. */
+  private source: HTMLCanvasElement | null = null;
   private image: HTMLCanvasElement | null = null;
+  private turns = 0;
+  private flipped = false;
   private shapes: Shape[] = [];
   private crop: Rect | null = null;
   private unit = 1;
@@ -202,7 +206,7 @@ export class Annotator {
       node.setAttribute("aria-pressed", String(on));
       parts.push(el("div", "gap"), node);
     }
-    if (kind === "crop") parts.push(this.button("cropped", t.crop, t.crop, () => this.leaveCrop(), "word style"));
+    if (kind === "crop") parts.push(this.button("rotate", t.rotate, "rotate", () => this.rotate()), this.button("flip", t.flip, "flip", () => this.flip()), el("div", "gap"), this.button("cropped", t.crop, t.crop, () => this.leaveCrop(), "word style"));
     if (shape) parts.push(el("div", "gap"), this.button("duplicate", t.duplicate, "duplicate", () => this.duplicate(), "", mac() ? "⌘D" : "Ctrl+D"), this.button("remove", t.remove, "remove", () => this.remove(), "", "⌫"));
     const zooms = el("div", "group zooms", this.button("zoomOut", t.zoomOut, "zoomOut", () => this.zoom(1 / 1.25), "", "-"), this.button("fit", t.fit, "100%", () => this.fit(), "word zoom", "0"), this.button("zoomIn", t.zoomIn, "zoomIn", () => this.zoom(1.25), "", "+"));
     // A choice pressed with the keyboard keeps the focus although the row is made anew.
@@ -252,7 +256,7 @@ export class Annotator {
     }
     if (turn !== this.loading || this.gone) return;
     this.write();
-    this.image = image;
+    this.source = this.image = image;
     this.unit = clamp(Math.max(image.width, image.height) / 1500, 0.6, 5);
     this.selected = null;
     this.restore(state === undefined ? this.o.state : state);
@@ -266,6 +270,7 @@ export class Annotator {
   private restore(state?: AnnotationState | null) {
     this.shapes = [];
     this.crop = null;
+    this.orient(state?.turned ?? 0, Boolean(state?.flipped));
     if (!state || !this.image) return;
     // A picture that came back at another size keeps its drawings in the same places.
     const sx = this.image.width / (state.width || this.image.width), sy = this.image.height / (state.height || this.image.height), s = Math.sqrt(sx * sy);
@@ -284,7 +289,7 @@ export class Annotator {
   /** What was drawn, as plain data. */
   getState(): AnnotationState {
     this.write();
-    return { version: 1, width: this.image?.width ?? 0, height: this.image?.height ?? 0, crop: this.crop && copy(this.crop), shapes: copy(this.shapes) };
+    return { version: 1, width: this.image?.width ?? 0, height: this.image?.height ?? 0, crop: this.crop && copy(this.crop), shapes: copy(this.shapes), ...(this.turns && { turned: this.turns as 1 | 2 | 3 }), ...(this.flipped && { flipped: true }) };
   }
 
   /** Replaces what is drawn. It can be undone. */
@@ -295,6 +300,39 @@ export class Annotator {
     this.commit();
     this.fit();
   }
+
+  /** Sets how the picture stands, from the picture as it came. */
+  private orient(turns: number, flipped: boolean) {
+    this.turns = turns & 3;
+    this.flipped = flipped;
+    const { source } = this;
+    if (!source || (!this.turns && !flipped)) { this.image = source; return; }
+    const image = el("canvas"), ctx = image.getContext("2d")!, aside = this.turns % 2 === 1;
+    image.width = aside ? source.height : source.width;
+    image.height = aside ? source.width : source.height;
+    ctx.translate(image.width / 2, image.height / 2);
+    if (flipped) ctx.scale(-1, 1);
+    // Whole quarters written out: a sine of 90 degrees is not exactly 1, and the picture would lose its sharpness.
+    const [cos, sin] = [[1, 0], [0, 1], [-1, 0], [0, -1]][this.turns];
+    ctx.transform(cos, sin, -sin, cos, 0, 0);
+    ctx.drawImage(source, -source.width / 2, -source.height / 2);
+    this.image = image;
+  }
+  private turnAll(how: "rotate" | "flip") {
+    if (!this.image) return;
+    this.write();
+    const { width, height } = this.image;
+    this.shapes = this.shapes.map((shape) => turned(shape, how, width, height));
+    this.crop = this.crop && turnedRect(this.crop, how, width, height);
+    // A turn after a mirror is the mirror of a turn the other way.
+    this.orient(how === "rotate" ? this.turns + (this.flipped ? 3 : 1) : this.turns, how === "flip" ? !this.flipped : this.flipped);
+    this.commit();
+    this.fit();
+  }
+  /** Turns the picture and what is drawn on it a quarter to the right. It can be undone. */
+  rotate(): void { this.turnAll("rotate"); }
+  /** Mirrors the picture and what is drawn on it; words stay readable. It can be undone. */
+  flip(): void { this.turnAll("flip"); }
 
   private picture(): Picture { return { image: this.image!, shapes: this.shapes, frame: this.kept(), unit: this.unit }; }
   private kept(): Rect {
@@ -345,7 +383,7 @@ export class Annotator {
 
   // Undo -----------------------------------------------------------------------------------------------------------
 
-  private snapshot() { return JSON.stringify({ crop: this.crop, shapes: this.shapes }); }
+  private snapshot() { return JSON.stringify({ crop: this.crop, shapes: this.shapes, turns: this.turns, flipped: this.flipped }); }
   private commit() {
     const now = this.snapshot();
     if (now !== this.settled) {
@@ -363,7 +401,8 @@ export class Annotator {
     if (then === undefined) return;
     to.push(this.settled);
     this.settled = then;
-    const { crop, shapes } = JSON.parse(then) as { crop: Rect | null; shapes: Shape[] }, cropped = JSON.stringify(crop) !== JSON.stringify(this.crop);
+    const { crop, shapes, turns, flipped } = JSON.parse(then) as { crop: Rect | null; shapes: Shape[]; turns: number; flipped: boolean }, stood = turns === this.turns && flipped === this.flipped, cropped = !stood || JSON.stringify(crop) !== JSON.stringify(this.crop);
+    if (!stood) this.orient(turns, flipped);
     this.crop = crop;
     this.shapes = shapes;
     if (!this.current()) this.selected = null;
@@ -440,11 +479,12 @@ export class Annotator {
     this.selected = twin.id;
     this.commit();
   }
-  /** Takes away every drawing and the crop. It can be undone. */
+  /** Takes away every drawing, the crop and any turn. It can be undone. */
   clear(): void {
     this.write();
     this.shapes = [];
     this.crop = null;
+    this.orient(0, false);
     this.selected = null;
     this.commit();
     this.fit();
@@ -895,7 +935,7 @@ export class Annotator {
     this.watch.disconnect();
     this.dark?.removeEventListener?.("change", this.retheme);
     this.shadow.replaceChildren();
-    this.image = null;
+    this.source = this.image = null;
     this.shapes = [];
   }
 }

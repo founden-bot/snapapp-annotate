@@ -1,6 +1,6 @@
 # For coding agents: how to use snapapp-annotate
 
-What it is: an image and screenshot editor for the browser (arrows, boxes, text, numbered steps, redaction, crop). No dependencies, no server part, no network requests. Types are in the package.
+What it is: an image and screenshot editor for the browser (arrows, boxes, text, numbered steps, redaction, crop, rotate, flip). No dependencies, no server part, no network requests. Types are in the package.
 
 Pick one entry point:
 

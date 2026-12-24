@@ -1,13 +1,13 @@
 # SnapApp Annotate
 
-A screenshot and image editor for your own web app. Your users mark up a picture inside your product with arrows, boxes, text and numbered steps, crop it, and cover what nobody should see. You get the finished file.
+A screenshot and image editor for your own web app. Your users mark up a picture inside your product with arrows, boxes, text and numbered steps, crop and turn it, and cover what nobody should see. You get the finished file.
 
 ![The editor: a payment page with an arrow, two numbered steps, a covered card number and a short note](https://raw.githubusercontent.com/founden-bot/snapapp-annotate/main/docs/editor.png)
 
 - **One package, no dependencies.** 22 KB gzipped, everything included.
 - **Redaction that cannot be worked back.** A covered card number is not in the finished picture in any form. [How that works](#redaction)
 - **Nothing leaves the browser.** The editor makes no network requests, and runs under the strictest Content-Security-Policy.
-- **For everyone who uses your product.** Mouse, touch, pen and keyboard, light and dark, 23 languages including Arabic and Hebrew.
+- **For everyone who uses your product.** Mouse, touch, pen and keyboard, light and dark, 24 languages including Arabic and Hebrew.
 - **JavaScript, React, Vue, or a web component** for Svelte, Angular and plain HTML. TypeScript types included.
 
 [Try it](https://snapapp.im/annotate) · [Documentation](https://snapapp.im/annotate/docs) · [License](https://snapapp.im/annotate#license)
@@ -182,7 +182,8 @@ Someone who may not see what was covered should get `blob`, never the original w
 | `result(options?)` | The finished picture and its drawings |
 | `toBlob(options?)`, `toCanvas(options?)` | The finished picture |
 | `getState()`, `setState(state)` | The drawings |
-| `undo()`, `redo()`, `remove()`, `clear()` | |
+| `rotate()`, `flip()` | Turns the picture a quarter, or mirrors it, with what is drawn on it |
+| `undo()`, `redo()`, `remove()`, `clear()` | `clear()` also takes away the crop and the turn |
 | `setTool(tool)`, `fit()`, `focus()` | |
 | `changed` | Whether anything was drawn |
 | `destroy()` | Takes the editor off the page |
@@ -214,7 +215,7 @@ Set these on the element, or on any element around it:
 
 ## Keyboard
 
-Every tool has a letter: `V` select, `A` arrow, `L` line, `R` box, `O` ellipse, `P` pen, `H` highlight, `T` text, `N` step number, `B` redact, `S` spotlight, `C` crop.
+Every tool has a letter: `V` select, `A` arrow, `L` line, `R` box, `O` ellipse, `P` pen, `H` highlight, `T` text, `N` step number, `B` redact, `S` spotlight, `C` crop. Rotate and Flip appear once Crop is chosen.
 
 Without a mouse: `Enter` puts the shape in the middle of the picture, the arrow keys move it, `Alt` with the arrow keys changes its size, `[` and `]` go to the previous and next drawing, `Delete` removes it. `Shift` keeps lines straight and boxes square. `Ctrl` or `⌘` with `Z` is undo, with `D` duplicate, with `Enter` done.
 

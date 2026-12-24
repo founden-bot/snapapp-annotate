@@ -12,7 +12,17 @@ export interface SpotlightShape extends Drawn, Rect { kind: "spotlight" }
 export type Shape = LineShape | AreaShape | StrokeShape | TextShape | StepShape | RedactShape | SpotlightShape;
 
 /** What was drawn, as plain data: keep it to open the same picture again later. It never holds the picture itself. */
-export interface AnnotationState { version: 1; width: number; height: number; crop: Rect | null; shapes: Shape[] }
+export interface AnnotationState {
+  version: 1;
+  /** The picture's size as it stands, after a quarter turn too. */
+  width: number;
+  height: number;
+  crop: Rect | null;
+  shapes: Shape[];
+  /** Quarter turns to the right, then mirrored, before anything is drawn. Left out when the picture stands as it came. */
+  turned?: 0 | 1 | 2 | 3;
+  flipped?: boolean;
+}
 
 /** Anything that is a picture: a file, a blob, an address, a data URL, an image, canvas or video on the page. */
 export type ImageSource = Blob | string | HTMLImageElement | HTMLCanvasElement | HTMLVideoElement | ImageBitmap | ImageData;
@@ -68,5 +78,5 @@ export interface AnnotatorOptions {
 export interface Strings {
   select: string; arrow: string; line: string; box: string; ellipse: string; pen: string; highlight: string; text: string; step: string;
   redact: string; spotlight: string; crop: string; undo: string; redo: string; remove: string; duplicate: string; done: string; cancel: string;
-  color: string; size: string; solid: string; mosaic: string; blur: string; filled: string; zoomIn: string; zoomOut: string; fit: string; picture: string;
+  color: string; size: string; solid: string; mosaic: string; blur: string; filled: string; zoomIn: string; zoomOut: string; fit: string; picture: string; rotate: string; flip: string;
 }
