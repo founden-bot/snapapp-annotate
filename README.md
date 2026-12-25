@@ -283,3 +283,18 @@ annotate(picture, { licenseKey: "SA1…" });
 The key is checked in the browser, against a public key inside the package. Nothing is sent anywhere, so it is fine that the key is visible in your JavaScript.
 
 The full text is in LICENSE.md. Questions: hello@snapapp.im
+
+## Build and test
+
+```sh
+npm install
+npm run build
+npx playwright install chromium firefox webkit
+npm test
+```
+
+`node research/read-back.mjs` tries to read a covered card number back, from an ordinary mosaic, an ordinary blur and this editor.
+
+[research/eight-programs/](research/eight-programs) does the same to the blur and mosaic of ShareX, Greenshot, Flameshot, ksnip, Spectacle, Swappy, macshot and SnapApp for Mac, with their own released code. [Try it in the browser](https://snapapp.im/tools/blur-test).
+
+The extension for Tiptap is in [tiptap/](tiptap), the module for Quill in [quill/](quill), the plugin for TinyMCE in [tinymce/](tinymce), the plugin for FilePond in [filepond/](filepond), the plugin for Uppy in [uppy/](uppy) and the plugin for GrapesJS in [grapesjs/](grapesjs). Each builds and tests the same way in its own folder.
