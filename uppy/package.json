@@ -1,0 +1,63 @@
+{
+  "name": "uppy-image-editor",
+  "version": "1.0.0",
+  "description": "Uppy plugin to crop, rotate, annotate and safely redact images before upload with SnapApp Annotate. Works with Uppy Dashboard (arrows, boxes, text, numbered steps, real redaction).",
+  "keywords": [
+    "uppy",
+    "uppy-plugin",
+    "uppy image editor",
+    "uppy image annotator",
+    "uppy annotate",
+    "uppy redact",
+    "image editor",
+    "image crop",
+    "crop before upload",
+    "image upload",
+    "annotate",
+    "redact",
+    "avatar crop"
+  ],
+  "homepage": "https://snapapp.im/annotate/uppy",
+  "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/snapapp-annotate.git",
+    "directory": "uppy"
+  },
+  "license": "MIT",
+  "author": "SnapApp (https://snapapp.im)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "snapapp-annotate": "^1.4.2"
+  },
+  "peerDependencies": {
+    "@uppy/core": ">=4.0.0 <7.0.0"
+  },
+  "devDependencies": {
+    "@uppy/core": "^6.5.0",
+    "@uppy/dashboard": "^6.0.5",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}

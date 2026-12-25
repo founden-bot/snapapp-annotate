@@ -13,6 +13,8 @@ Pick one entry point:
 6. In a Tiptap document: `npm install tiptap-image-editor`, then `ImageEditor.configure({ upload })` beside the Image extension.
 7. In a Quill text: `npm install quill-image-editor`, then `Quill.register("modules/imageEditor", ImageEditor)` and `modules: { imageEditor: { upload } }`.
 8. In a FilePond 4 upload field: `npm install filepond-image-editor`, then `FilePond.registerPlugin(imageEditor)`. For a profile picture add `imageEditorOpenOnAdd: true` and `imageEditorOptions: { tools: ["crop"], cropRatio: "1:1" }`.
+9. In an Uppy 4, 5 or 6 uploader: `npm install uppy-image-editor`, then `uppy.use(UppyImageEditor, { target: Dashboard })`. Add `openOnAdd: true` for an automatic avatar cropper.
+10. In a TinyMCE 6, 7 or 8 editor: `npm install tinymce-image-editor`, then `registerImageEditor(tinymce)` with `plugins: "image imageEditor"` (or call `setupImageEditor(editor, { upload })` inside `setup`).
 
 Rules that matter:
 

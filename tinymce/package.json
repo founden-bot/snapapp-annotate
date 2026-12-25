@@ -1,0 +1,65 @@
+{
+  "name": "tinymce-image-editor",
+  "version": "1.0.0",
+  "description": "TinyMCE 6, 7 and 8 plugin to crop, rotate, annotate and safely redact images inside the editor with SnapApp Annotate. Drop-in replacement after TinyMCE removed imagetools.",
+  "keywords": [
+    "tinymce",
+    "tinymce-plugin",
+    "tinymce image editor",
+    "tinymce imagetools",
+    "tinymce imagetools alternative",
+    "tinymce annotate",
+    "image editor",
+    "image crop",
+    "annotate",
+    "redact"
+  ],
+  "homepage": "https://snapapp.im/annotate/tinymce",
+  "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/snapapp-annotate.git",
+    "directory": "tinymce"
+  },
+  "license": "MIT",
+  "author": "SnapApp (https://snapapp.im)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/tinymce-image-editor.min.js",
+  "jsdelivr": "./dist/tinymce-image-editor.min.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./dist/tinymce-image-editor.min.js": "./dist/tinymce-image-editor.min.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "./dist/tinymce-image-editor.min.js"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "snapapp-annotate": "^1.4.2"
+  },
+  "peerDependencies": {
+    "tinymce": ">=6.0.0 <9.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "tinymce": "^8.12.0",
+    "typescript": "^7.1.2"
+  }
+}
