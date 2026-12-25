@@ -1,5 +1,9 @@
 # Changes
 
+## 1.4.2
+
+- Dragging Redact along a line of text covers the whole line. A cover drawn thinner than a line of text only struck the words through, and they could still be read. Its handles can still make a cover smaller.
+
 ## 1.4.1
 
 - The README and AGENTS.md name the packages that open the editor inside Tiptap, Quill, FilePond and GrapesJS. The editor itself is the same as 1.4.0.

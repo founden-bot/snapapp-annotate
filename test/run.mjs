@@ -105,6 +105,21 @@ async function engineRun(name) {
       for (let i = 0; i < 2; i += 1) { await open(page, { redactStyle: "mosaic", tool: "redact" }); await draw(page, [92, 262], [430, 304]); looks.push(await pixels(page, 93, 263, 336, 40)); }
       assert.notDeepEqual(looks[0], looks[1]);
     }],
+    ["a line of text dragged along is covered whole, not struck through", async (page, { shot }) => {
+      const covered = [];
+      await page.evaluate(() => { let n = 7; Object.defineProperty(crypto, "getRandomValues", { value: (array) => { for (let i = 0; i < array.length; i += 1) array[i] = (n = (n * 73 + 41) % 65521) & 255; return array; }, configurable: true }); window.again = () => { n = 7; }; });
+      for (const secret of ["4242 4242 4242 4242", "4000 0566 5566 5556"]) {
+        await open(page, { redactStyle: "mosaic", tool: "redact" }, secret); await page.evaluate(() => again());
+        // The number stands from 272 to 292: one drag along its middle, a pixel off level.
+        await draw(page, [90, 282], [440, 283]);
+        covered.push(await pixels(page, 98, 271, 330, 22));
+      }
+      assert.deepEqual(covered[0], covered[1], "part of the number still shows");
+      await shot("redact-along");
+      // A press that slips by a pixel is still a press: it covers nothing.
+      await open(page, { tool: "redact" }); await draw(page, [600, 400], [601, 401]);
+      assert.equal(await page.evaluate(() => editor.getState().shapes.length), 0);
+    }],
     ["a redaction at a crooked place leaves no half-covered pixel", async (page) => {
       await open(page);
       const edges = await page.evaluate(async () => {

@@ -1,7 +1,7 @@
 import { isRtl, resolveLanguage, stringsFor } from "./i18n";
 import { icon, type IconName } from "./icons";
 import { readLicense, verifyLicense } from "./license";
-import { against, boundsOf, FONT, hit, isLine, isStroke, moved, paint, textLines, turned, turnedRect, upright, type Picture } from "./shapes";
+import { against, boundsOf, covering, FONT, hit, isLine, isStroke, moved, paint, textLines, turned, turnedRect, upright, type Picture } from "./shapes";
 import { decode } from "./source";
 import { dress } from "./styles";
 import type { AnnotateResult, AnnotationState, AnnotatorOptions, ExportOptions, ImageSource, Rect, RedactStyle, Shape, Strings, TextShape, Tool } from "./types";
@@ -740,8 +740,7 @@ export class Annotator {
         const area = shape as Shape & Rect;
         let w = p.x - from.x, h = p.y - from.y;
         if (square) { const side = Math.max(Math.abs(w), Math.abs(h)); w = Math.sign(w || 1) * side; h = Math.sign(h || 1) * side; }
-        area.w = w;
-        area.h = h;
+        Object.assign(area, shape.kind === "redact" ? covering({ x: from.x, y: from.y, w, h }, this.unit) : { w, h });
       }
       if (!this.shapes.includes(shape)) this.shapes = [...this.shapes, shape];
     }
@@ -755,7 +754,9 @@ export class Annotator {
     this.drag = null;
     if (!drag) return;
     if (drag.kind === "draw") {
-      const { shape } = drag, b = boundsOf(shape), far = Math.max(b.w, b.h) * this.view.scale;
+      const { shape } = drag, end = this.toImage(this.local(event)), b = boundsOf(shape);
+      // A cover is never thinner than a line of text, so for one the way the pointer went tells a click from a drawing.
+      const far = (shape.kind === "redact" ? Math.max(Math.abs(end.x - drag.from.x), Math.abs(end.y - drag.from.y)) : Math.max(b.w, b.h)) * this.view.scale;
       if (shape.kind !== "step" && !isStroke(shape) && far < 5) {
         // A click, not a drawing: it chooses what is under it.
         this.shapes = this.shapes.filter((other) => other !== shape);

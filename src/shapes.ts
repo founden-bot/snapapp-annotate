@@ -11,6 +11,15 @@ export const isStroke = (shape: Shape): shape is StrokeShape => shape.kind === "
 /** A rectangle with positive sides, whatever corner it was drawn from. */
 export const upright = ({ x, y, w, h }: Rect): Rect => ({ x: Math.min(x, x + w), y: Math.min(y, y + h), w: Math.abs(w), h: Math.abs(h) });
 
+/**
+ * What a new redaction covers. Dragging along a line of text is how most people hide it, and a cover as thin as that drag would
+ * only strike it through: so it is at least a line of text high and wide, with the drag in its middle. Its handles can still
+ * make it smaller.
+ */
+export function covering(drawn: Rect, unit: number): Rect {
+  const line = Math.max(30 * unit, 18), { x, y, w, h } = upright(drawn), wide = Math.max(w, line), high = Math.max(h, line);
+  return { x: x - (wide - w) / 2, y: y - (high - h) / 2, w: wide, h: high };
+}
 /** Whole pixels that cover a rectangle, inside the picture: a redaction never leaves half a pixel of what is under it. */
 export function wholePixels(rect: Rect, width: number, height: number): Rect {
   const r = upright(rect), x = Math.max(0, Math.floor(r.x)), y = Math.max(0, Math.floor(r.y));
@@ -127,10 +136,10 @@ function arrowPath(ctx: CanvasRenderingContext2D, x1: number, y1: number, x2: nu
   ctx.closePath();
 }
 
-export interface Picture { image: HTMLCanvasElement; shapes: Shape[]; /** The part of the picture that is kept. */ frame: Rect; /** One "ordinary" pixel of this picture: large pictures get larger lines. */ unit: number }
+export interface Picture { image: HTMLCanvasElement; shapes: Shape[]; /** The part of the picture that is kept. */ frame: Rect; /** One "ordinary" pixel of this picture: large pictures get larger lines. */ unit: number; /** The number of the first step; 1 when left out. */ firstStep?: number }
 
 /** Paints the picture with everything drawn on it, in the picture's own pixels. The screen and the export both use this. */
-export function paint(ctx: CanvasRenderingContext2D, { image, shapes, frame, unit }: Picture, hidden?: string) {
+export function paint(ctx: CanvasRenderingContext2D, { image, shapes, frame, unit, firstStep = 1 }: Picture, hidden?: string) {
   ctx.drawImage(image, 0, 0);
   for (const shape of shapes) if (shape.kind === "redact") {
     const area = wholePixels(shape, image.width, image.height);
@@ -154,7 +163,7 @@ export function paint(ctx: CanvasRenderingContext2D, { image, shapes, frame, uni
     for (const shape of lit) { const r = upright(shape); roundRect(dark, r, Math.min(8 * unit, r.w / 2, r.h / 2)); dark.fill(); }
     ctx.drawImage(veil, frame.x, frame.y, frame.w, frame.h);
   }
-  let step = 0;
+  let step = firstStep - 1;
   for (const shape of shapes) {
     if (shape.kind === "step") step += 1;
     if (shape.id === hidden || shape.kind === "redact" || shape.kind === "spotlight") continue;
