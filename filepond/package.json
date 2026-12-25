@@ -1,6 +1,6 @@
 {
   "name": "filepond-image-editor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "FilePond plugin to edit images before upload: crop, rotate, arrows, text, numbered steps and real redaction. A pencil on each picture, or an editor that opens as soon as one is added.",
   "keywords": [
     "filepond",
@@ -53,7 +53,7 @@
     "test": "node test/run.mjs"
   },
   "dependencies": {
-    "snapapp-annotate": "^1.4.0"
+    "snapapp-annotate": "^1.4.2"
   },
   "peerDependencies": {
     "filepond": ">=4.20.0 <5.0.0"

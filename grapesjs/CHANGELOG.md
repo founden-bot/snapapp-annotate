@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- The script-tag file holds snapapp-annotate 1.4.2: dragging Redact along a line of text covers the whole line, where a thin cover only struck the words through. With a bundler, `npm update snapapp-annotate` does the same.
+
 ## 1.1.1
 
 - The source moved to the repository of SnapApp Annotate. No changes in the code.
