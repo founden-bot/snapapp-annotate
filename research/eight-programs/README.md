@@ -33,6 +33,8 @@ The table: the numbers of seed 20261226, read on December 25, 2026. A cell says 
 
 Versions: ShareX 22.5.0 (blur 30, pixelate 20), Greenshot 1.3.328 (pixelize 5, blur 3), ksnip's kImageAnnotator 0.7.2 (10), Spectacle's KQuickImageEditor 0.7.0.1 (0.25), Flameshot 15.0.0, Swappy 1.8.0, macshot 4.4.0, SnapApp for Mac 0.3.45 (16). Every program was left at the settings it is installed with.
 
+A number on the edge can come out differently on another computer: for SnapApp's Pixelate, [GitHub's Mac](https://github.com/founden-bot/snapapp-annotate/actions/runs/51789322509) read 2 of 30 large numbers and ours 3. All other rows came out the same there.
+
 What this means for somebody who has to hide text, program by program: [Does blurring text in a screenshot hide it?](https://snapapp.im/blog/screenshot-tools-blur-tested) In one line: use a solid box.
 
 The log has one more row, `flameshot_old`: Flameshot 15 with its setting "Insecure Pixelate" switched on. All 60 numbers came back from it.
