@@ -152,11 +152,13 @@ For Vue 3. `options` takes every option below; the events are `save`, `cancel`, 
 
 It sends the events `save` (`event.detail` is the result), `cancel`, `change` and `error`. Attributes: `src`, `tools`, `language`, `theme`, `redact-style`, `crop-ratio`, `license-key`, `cancel-button`. In code: `element.load(file)`, and `element.editor` is the editor itself.
 
-## Tiptap, Quill, FilePond and GrapesJS
+## Tiptap, Quill, TinyMCE, FilePond, Uppy and GrapesJS
 
 - [tiptap-image-editor](https://snapapp.im/annotate/tiptap) opens this editor on the pictures in a Tiptap text editor: `npm install tiptap-image-editor`.
 - [quill-image-editor](https://snapapp.im/annotate/quill) does the same in a Quill text: `npm install quill-image-editor`.
+- [tinymce-image-editor](https://snapapp.im/annotate/tinymce) brings back client-side image editing in TinyMCE 6, 7 and 8 after `imagetools` was removed: `npm install tinymce-image-editor`.
 - [filepond-image-editor](https://snapapp.im/annotate/filepond) opens it on a picture in a FilePond upload field, before it is sent: `npm install filepond-image-editor`.
+- [uppy-image-editor](https://snapapp.im/annotate/uppy) adds arrows, boxes, text, numbered steps and safe redaction to Uppy Dashboard before upload: `npm install uppy-image-editor`.
 - [grapesjs-image-editor](https://snapapp.im/annotate/grapesjs) opens it on the pictures of a GrapesJS page or newsletter builder: `npm install grapesjs-image-editor`.
 
 ## Options
@@ -281,18 +283,3 @@ annotate(picture, { licenseKey: "SA1…" });
 The key is checked in the browser, against a public key inside the package. Nothing is sent anywhere, so it is fine that the key is visible in your JavaScript.
 
 The full text is in LICENSE.md. Questions: hello@snapapp.im
-
-## Build and test
-
-```sh
-npm install
-npm run build
-npx playwright install chromium firefox webkit
-npm test
-```
-
-`node research/read-back.mjs` tries to read a covered card number back, from an ordinary mosaic, an ordinary blur and this editor.
-
-[research/eight-programs/](research/eight-programs) does the same to the blur and mosaic of ShareX, Greenshot, Flameshot, ksnip, Spectacle, Swappy, macshot and SnapApp for Mac, with their own released code. [Try it in the browser](https://snapapp.im/tools/blur-test).
-
-The extension for Tiptap is in [tiptap/](tiptap), the module for Quill in [quill/](quill), the plugin for FilePond in [filepond/](filepond) and the plugin for GrapesJS in [grapesjs/](grapesjs). Each builds and tests the same way in its own folder.
