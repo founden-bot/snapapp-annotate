@@ -12,6 +12,7 @@ Pick one entry point:
 5. In a GrapesJS builder: `npm install grapesjs-image-editor`, then `plugins: [imageEditor]`.
 6. In a Tiptap document: `npm install tiptap-image-editor`, then `ImageEditor.configure({ upload })` beside the Image extension.
 7. In a Quill text: `npm install quill-image-editor`, then `Quill.register("modules/imageEditor", ImageEditor)` and `modules: { imageEditor: { upload } }`.
+8. In a FilePond 4 upload field: `npm install filepond-image-editor`, then `FilePond.registerPlugin(imageEditor)`. For a profile picture add `imageEditorOpenOnAdd: true` and `imageEditorOptions: { tools: ["crop"], cropRatio: "1:1" }`.
 
 Rules that matter:
 

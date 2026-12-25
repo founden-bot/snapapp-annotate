@@ -1,0 +1,68 @@
+{
+  "name": "filepond-image-editor",
+  "version": "1.0.0",
+  "description": "FilePond plugin to edit images before upload: crop, rotate, arrows, text, numbered steps and real redaction. A pencil on each picture, or an editor that opens as soon as one is added.",
+  "keywords": [
+    "filepond",
+    "filepond-plugin",
+    "filepond image editor",
+    "filepond image edit",
+    "image editor",
+    "image crop",
+    "crop before upload",
+    "image upload",
+    "react-filepond",
+    "annotate",
+    "redact",
+    "avatar crop"
+  ],
+  "homepage": "https://snapapp.im/annotate/filepond",
+  "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/snapapp-annotate.git",
+    "directory": "filepond"
+  },
+  "license": "MIT",
+  "author": "SnapApp (https://snapapp.im)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/filepond-image-editor.min.js",
+  "jsdelivr": "./dist/filepond-image-editor.min.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./dist/filepond-image-editor.min.js": "./dist/filepond-image-editor.min.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "./dist/filepond-image-editor.min.js"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "snapapp-annotate": "^1.4.0"
+  },
+  "peerDependencies": {
+    "filepond": ">=4.20.0 <5.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "filepond": "^4.32.16",
+    "filepond-plugin-image-preview": "^4.6.12",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}

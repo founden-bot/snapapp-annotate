@@ -1,5 +1,9 @@
 # Changes
 
+## 1.4.1
+
+- The README and AGENTS.md name the packages that open the editor inside Tiptap, Quill, FilePond and GrapesJS. The editor itself is the same as 1.4.0.
+
 ## 1.4.0
 
 - `onSave` can return a promise, such as an upload. The editor waits for it with Done switched off. When it fails, the editor stays open with everything in it and says that the picture was not saved, in the user's language. `annotate()` closes only after the picture is saved.

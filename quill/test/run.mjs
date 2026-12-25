@@ -40,7 +40,7 @@ const start = (tab, { options = {}, own = "", attributes = { width: "300", heigh
 const dialog = (tab) => tab.getByRole("dialog");
 const press = (tab, name) => dialog(tab).getByRole("button", { name, exact: true }).first().click();
 const ready = async (tab) => { await dialog(tab).waitFor(); await tab.waitForTimeout(250); };
-const closed = (tab) => tab.waitForFunction(() => !document.querySelector("dialog"));
+const closed = (tab) => dialog(tab).waitFor({ state: "detached" });
 const settled = async (tab) => { await closed(tab); await tab.waitForTimeout(80); };
 const pencil = (tab) => tab.getByRole("button", { name: "Edit image" });
 const drag = async (tab, from, to) => { const box = await dialog(tab).locator("canvas").first().boundingBox(); await tab.mouse.move(box.x + box.width * from[0], box.y + box.height * from[1]); await tab.mouse.down(); await tab.mouse.move(box.x + box.width * to[0], box.y + box.height * to[1], { steps: 6 }); await tab.mouse.up(); };

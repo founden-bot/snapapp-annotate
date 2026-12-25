@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        folder: [".", tiptap, quill, grapesjs]
+        folder: [".", tiptap, quill, filepond, grapesjs]
         engine: [chromium, firefox, webkit]
     defaults:
       run:
