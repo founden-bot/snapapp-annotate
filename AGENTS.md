@@ -18,6 +18,7 @@ Pick one entry point:
 11. In a CKEditor 5 editor: `npm install ckeditor5-image-editor`, then add `ImageEditor` to `plugins` and `"editImage"` to `image.toolbar`. Works with CKEditor's FileRepository upload adapter or a custom `imageEditor.upload` callback.
 12. In Dropzone or `react-dropzone`: `npm install dropzone-image-editor`. Use `attachImageEditor(dz)` or `createTransformFile()` for vanilla Dropzone, or `useDropzoneEditor()` from `dropzone-image-editor/react` with `useDropzone()`.
 13. In Lexical or `@lexical/react`: `npm install lexical-image-editor`. Drop `<ImageEditorPlugin upload={upload} />` (with `EditableImageNode` or your own `ImageNode`) inside `<LexicalComposer>`, or call `registerImageEditor(editor, { upload })` in vanilla Lexical.
+14. In Editor.js: `npm install editorjs-image-editor`. Register `ImageEditorTune` in `tools` and add `"imageEditor"` to your `@editorjs/image` or `@editorjs/simple-image` block's `tunes` array.
 
 Rules that matter:
 

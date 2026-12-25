@@ -1,0 +1,67 @@
+{
+  "name": "editorjs-image-editor",
+  "version": "1.0.0",
+  "description": "Editor.js Block Tune to crop, rotate, annotate and safely redact images inside @editorjs/image and @editorjs/simple-image blocks with SnapApp Annotate.",
+  "keywords": [
+    "editorjs",
+    "editorjs-plugin",
+    "editorjs-tune",
+    "editorjs-block-tune",
+    "editorjs image editor",
+    "editorjs crop",
+    "editorjs annotate",
+    "editorjs redact",
+    "image editor",
+    "image crop",
+    "annotate",
+    "redact"
+  ],
+  "homepage": "https://snapapp.im/annotate/editorjs",
+  "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/snapapp-annotate.git",
+    "directory": "editorjs"
+  },
+  "license": "MIT",
+  "author": "SnapApp (https://snapapp.im)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "snapapp-annotate": "^1.4.2"
+  },
+  "peerDependencies": {
+    "@editorjs/editorjs": ">=2.25.0"
+  },
+  "peerDependenciesMeta": {
+    "@editorjs/editorjs": { "optional": true }
+  },
+  "devDependencies": {
+    "@editorjs/editorjs": "^2.31.7",
+    "@editorjs/image": "^2.10.3",
+    "@editorjs/simple-image": "^1.6.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}
