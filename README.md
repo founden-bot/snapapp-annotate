@@ -290,3 +290,9 @@ annotate(picture, { licenseKey: "SA1…" });
 The key is checked in the browser, against a public key inside the package. Nothing is sent anywhere, so it is fine that the key is visible in your JavaScript.
 
 The full text is in LICENSE.md. Questions: hello@snapapp.im
+
+## Using SnapApp on your own Mac or Engineering Team
+
+- **PR & Bug-Report Screenshot Workflow (GitHub, Linear, Jira):** [snapapp.im/pr-bug-screenshots](https://snapapp.im/pr-bug-screenshots?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo) (solid irreversible redaction, 1-2-3 steps, optional PR header bar, and paste-ready Markdown)
+- **Local PDF & Screenshot Leak Inspector:** [snapapp.im/tools/redaction-leak-check](https://snapapp.im/tools/redaction-leak-check?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo) · **8-Program Blur Test:** [snapapp.im/tools/blur-test](https://snapapp.im/tools/blur-test?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo)
+- **Mac App & Team Licensing (Stripe, Pay Once):** `brew tap founden-bot/tap && brew install --cask snapapp` · [Solo Pro Lifetime ($9.99 once w/ SNAPAPPYE26)](https://snapapp.im/pricing?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo#buy) · [5-Seat Team ($149 once) & Unlimited Org ($299 once)](https://snapapp.im/teams?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo)
