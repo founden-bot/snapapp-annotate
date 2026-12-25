@@ -231,6 +231,9 @@ Someone who may not see what was covered should get `blob`, never the original w
 
 ## Redaction
 
+> Empirical benchmark dataset archived on Zenodo ([DOI 10.5281/zenodo.25636364](https://zenodo.org/records/25636364)): [8 screenshot programs tested](https://snapapp.im/blog/screenshot-tools-blur-tested) · [Interactive browser read-back test](https://snapapp.im/tools/blur-test)
+
+
 An ordinary blur or mosaic is worked out from the pixels under it, so a program can try each digit, cover it the same way and see which one matches. [We measured it](https://snapapp.im/blog/read-back-a-pixelated-card-number): in PNG pictures it read the whole card number from an ordinary mosaic in 89 of 90 tries, from an ordinary blur in 60 of 60, and from the covers of this editor in 0 of 60. The test is `research/read-back.mjs` in the source.
 
 Here a covered area is painted new. The editor reads two colors from it, the background and the text, rounds both, and fills the area with random squares between the two. The random numbers come from the browser's cryptographic source and are kept nowhere. Every pixel of the area is replaced, up to its edge.
