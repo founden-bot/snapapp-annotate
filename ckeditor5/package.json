@@ -1,0 +1,62 @@
+{
+  "name": "ckeditor5-image-editor",
+  "version": "1.0.1",
+  "description": "CKEditor 5 plugin to crop, rotate, annotate and safely redact images inside the editor with SnapApp Annotate. Self-hosted, no CKBox required.",
+  "keywords": [
+    "ckeditor5",
+    "ckeditor",
+    "ckeditor5-plugin",
+    "ckeditor5 image editor",
+    "ckeditor image editor",
+    "ckeditor5 crop",
+    "ckeditor5 annotate",
+    "ckeditor5 redact",
+    "image editor",
+    "image crop",
+    "annotate",
+    "redact"
+  ],
+  "homepage": "https://snapapp.im/annotate/ckeditor5",
+  "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/snapapp-annotate.git",
+    "directory": "ckeditor5"
+  },
+  "license": "MIT",
+  "author": "SnapApp (https://snapapp.im)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "snapapp-annotate": "^1.4.2"
+  },
+  "peerDependencies": {
+    "ckeditor5": ">=42.0.0"
+  },
+  "devDependencies": {
+    "ckeditor5": "^49.3.2",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}
