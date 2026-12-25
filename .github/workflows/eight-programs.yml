@@ -1,0 +1,73 @@
+name: Eight programs, read back
+# Draws new random numbers, lets every program hide them with its own code, reads them back, and only then looks at the answers.
+on:
+  workflow_dispatch:
+    inputs:
+      seed: { description: Which random numbers, default: "20261226" }
+permissions: { contents: read }
+defaults: { run: { working-directory: research/eight-programs } }
+jobs:
+  pictures:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pillow && python3 pictures.py test "${{ inputs.seed || 20261226 }}" && mkdir answers && mv test/answers.json answers/
+      - uses: actions/upload-artifact@v4
+        with: { name: pictures, path: research/eight-programs/test }
+      - uses: actions/upload-artifact@v4
+        with: { name: answers, path: research/eight-programs/answers }
+  linux:
+    needs: pictures
+    runs-on: ubuntu-24.04
+    container: ubuntu:26.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pictures, path: research/eight-programs/test }
+      - run: apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -yq g++ cmake pkg-config python3 curl ca-certificates qt6-base-dev libgl-dev libcairo2-dev libhwy-dev > /dev/null
+      - run: bash real/linux/run.sh test
+      - uses: actions/upload-artifact@v4
+        with: { name: covered-linux, path: research/eight-programs/test/out }
+  mac:
+    needs: pictures
+    runs-on: macos-latest
+    continue-on-error: true                                  # GitHub is short of Macs at times: the other programs are read all the same
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pictures, path: research/eight-programs/test }
+      - run: bash real/mac/run.sh test
+      - run: bash read.sh test
+      - uses: actions/download-artifact@v4
+        with: { name: answers, path: research/eight-programs/test }
+      - run: python3 score.py test | tee -a $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        with: { name: result-mac, path: research/eight-programs/test }
+  windows:
+    needs: pictures
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 11.0.x }
+      - uses: actions/download-artifact@v4
+        with: { name: pictures, path: research/eight-programs/test }
+      - run: ./real/windows/run.ps1 test
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with: { name: covered-windows, path: research/eight-programs/test/out }
+  read:
+    needs: [linux, windows]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pictures, path: research/eight-programs/test }
+      - uses: actions/download-artifact@v4
+        with: { pattern: covered-*, path: research/eight-programs/test/out, merge-multiple: true }
+      - run: bash read.sh test
+      - uses: actions/download-artifact@v4
+        with: { name: answers, path: research/eight-programs/test }
+      - run: python3 score.py test | tee -a $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        with: { name: result, path: research/eight-programs/test }

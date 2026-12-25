@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net11.0-windows</TargetFramework><PlatformTarget>x64</PlatformTarget><Nullable>disable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <RollForward>LatestMajor</RollForward>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ShareX.ImageEditor"><HintPath>$(ShareX)\ShareX.ImageEditor.dll</HintPath></Reference>
+    <Reference Include="SkiaSharp"><HintPath>$(ShareX)\SkiaSharp.dll</HintPath></Reference>
+    <None Include="$(ShareX)\libSkiaSharp.dll" CopyToOutputDirectory="Always" Link="libSkiaSharp.dll" />
+  </ItemGroup>
+</Project>

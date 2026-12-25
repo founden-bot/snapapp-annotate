@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net48</TargetFramework><LangVersion>latest</LangVersion><UseWindowsForms>true</UseWindowsForms></PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Greenshot.Base"><HintPath>$(Greenshot)\Greenshot.Base.dll</HintPath></Reference>
+    <Reference Include="Greenshot.Editor"><HintPath>$(Greenshot)\Greenshot.Editor.dll</HintPath></Reference>
+    <Reference Include="Dapplo.Windows.Common"><HintPath>$(Greenshot)\Dapplo.Windows.Common.dll</HintPath></Reference>
+    <Reference Include="System.Web.Extensions" />
+    <None Include="$(Greenshot)\*.dll" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

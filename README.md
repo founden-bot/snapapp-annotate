@@ -293,4 +293,6 @@ npm test
 
 `node research/read-back.mjs` tries to read a covered card number back, from an ordinary mosaic, an ordinary blur and this editor.
 
+[research/eight-programs/](research/eight-programs) does the same to the blur and mosaic of ShareX, Greenshot, Flameshot, ksnip, Spectacle, Swappy, macshot and SnapApp for Mac, with their own released code. [Try it in the browser](https://snapapp.im/tools/blur-test).
+
 The extension for Tiptap is in [tiptap/](tiptap), the module for Quill in [quill/](quill), the plugin for FilePond in [filepond/](filepond) and the plugin for GrapesJS in [grapesjs/](grapesjs). Each builds and tests the same way in its own folder.
