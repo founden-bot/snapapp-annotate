@@ -1,0 +1,77 @@
+{
+  "name": "lexical-image-editor",
+  "version": "1.0.0",
+  "description": "Lexical and @lexical/react image editor plugin to crop, rotate, annotate and safely redact images inside the editor with SnapApp Annotate.",
+  "keywords": [
+    "lexical",
+    "lexical-plugin",
+    "lexical-react",
+    "lexical image editor",
+    "lexical image node",
+    "lexical crop",
+    "lexical annotate",
+    "lexical redact",
+    "image editor",
+    "image crop",
+    "annotate",
+    "redact"
+  ],
+  "homepage": "https://snapapp.im/annotate/lexical",
+  "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/snapapp-annotate.git",
+    "directory": "lexical"
+  },
+  "license": "MIT",
+  "author": "SnapApp (https://snapapp.im)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "snapapp-annotate": "^1.4.2"
+  },
+  "peerDependencies": {
+    "lexical": ">=0.16.0",
+    "@lexical/react": ">=0.16.0",
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@lexical/react": { "optional": true },
+    "react": { "optional": true }
+  },
+  "devDependencies": {
+    "@lexical/history": "^0.54.0",
+    "@lexical/react": "^0.54.0",
+    "@types/react": "^19.0.0",
+    "esbuild": "^0.28.2",
+    "lexical": "^0.54.0",
+    "playwright": "^1.66.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^7.1.2"
+  }
+}

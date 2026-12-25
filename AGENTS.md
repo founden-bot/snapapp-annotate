@@ -17,6 +17,7 @@ Pick one entry point:
 10. In a TinyMCE 6, 7 or 8 editor: `npm install tinymce-image-editor`, then `registerImageEditor(tinymce)` with `plugins: "image imageEditor"` (or call `setupImageEditor(editor, { upload })` inside `setup`).
 11. In a CKEditor 5 editor: `npm install ckeditor5-image-editor`, then add `ImageEditor` to `plugins` and `"editImage"` to `image.toolbar`. Works with CKEditor's FileRepository upload adapter or a custom `imageEditor.upload` callback.
 12. In Dropzone or `react-dropzone`: `npm install dropzone-image-editor`. Use `attachImageEditor(dz)` or `createTransformFile()` for vanilla Dropzone, or `useDropzoneEditor()` from `dropzone-image-editor/react` with `useDropzone()`.
+13. In Lexical or `@lexical/react`: `npm install lexical-image-editor`. Drop `<ImageEditorPlugin upload={upload} />` (with `EditableImageNode` or your own `ImageNode`) inside `<LexicalComposer>`, or call `registerImageEditor(editor, { upload })` in vanilla Lexical.
 
 Rules that matter:
 
