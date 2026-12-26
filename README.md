@@ -229,7 +229,7 @@ Someone who may not see what was covered should get `blob`, never the original w
 | `getState()`, `setState(state)` | The drawings |
 | `rotate()`, `flip()` | Turns the picture a quarter, or mirrors it, with what is drawn on it |
 | `undo()`, `redo()`, `remove()`, `clear()` | `clear()` also takes away the crop and the turn |
-| `shapeCrop("16:9")`, `shapeCrop(null)` | Crops to a shape, or lets go of it |
+| `shapeCrop("16:9")`, `shapeCrop(null)` | Crops to a shape; `null` frees the crop from the shape and keeps it |
 | `setTool(tool)`, `fit()`, `focus()` | |
 | `changed` | Whether anything was drawn |
 | `destroy()` | Takes the editor off the page |
