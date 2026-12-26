@@ -291,6 +291,7 @@ The key is checked in the browser, against a public key inside the package. Noth
 
 ## Design-tool plugins, QA workflow & desktop apps powered by `snapapp-annotate`
 
+- **Webflow Designer Extension ([SnapApp Markup for Webflow](https://snapapp.im/webflow)):** Annotate and irreversibly Safe-Redact screenshots directly inside Webflow Designer with alt text intact (5 images/month free, zero watermarks, 100% local).
 - **Framer Plugin ([SnapApp Markup for Framer](https://snapapp.im/framer)):** Annotate and irreversibly Safe-Redact screenshots directly on your Framer canvas (5 images/month free, zero watermarks, 100% local).
 - **Adobe Express & Canva:** [SnapApp Markup for Adobe Express](https://snapapp.im/adobe-express) and [SnapApp Markup for Canva](https://snapapp.im/canva).
 - **PR & Bug-Report Screenshot Workflow:** [Zero-install local QA & GitHub/Linear/Jira annotator](https://snapapp.im/pr-bug-screenshots) + [interactive 8-program blur & mosaic recovery test](https://snapapp.im/tools/blur-test).
