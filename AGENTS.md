@@ -31,3 +31,12 @@ Rules that matter:
 Runnable apps (React upload field, Uppy, CKEditor 5): https://github.com/founden-bot/snapapp-annotate/tree/main/examples. A bug report button with a server handler for Jira, Linear and GitHub: https://github.com/founden-bot/self-hosted-bug-report-widget
 
 Full documentation: README.md, or https://snapapp.im/annotate/docs
+
+## Live npm Packages, Runnable Sandboxes & Team Workflows
+
+- **Tiptap 2 & 3 Extension (live on npm, MIT):** `npm install tiptap-image-editor` ([npmjs.com/package/tiptap-image-editor](https://www.npmjs.com/package/tiptap-image-editor))
+  - Live interactive demo: https://snapapp.im/annotate/tiptap
+  - Runnable StackBlitz React + Tiptap 3 sandbox: https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/tiptap-react
+- **Zero-Install Bug-Report Demo (try in browser right now):** https://snapapp.im/s/demo-bug-report (includes 20% off Mac Team Lifetime Packs with code `TEAMSHARE20`, bringing 5 Macs from $149 to $119.20 once).
+- **Mac Engineering, QA & Docs Desktop App (v0.3.46, 100% local):** `brew tap founden-bot/tap && brew install --cask snapapp` | Team Lifetime Packs ($149 / $249 / $299 once): https://snapapp.im/teams
+- **Create a Free SnapApp Workspace Account (instant access):** https://snapapp.im/login?mode=signup&next=/app
