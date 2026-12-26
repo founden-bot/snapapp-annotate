@@ -110,3 +110,12 @@ ImageEditor.configure({ upload, editor: { licenseKey: "SA1…" } });
 ```
 
 [Get a license](https://snapapp.im/annotate#license). Questions: hello@snapapp.im
+
+
+## Live StackBlitz sandbox & QA workflow
+
+- **Runnable React + Tiptap 3 sandbox:** [Open on StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/tiptap-react)
+- **Zero-install QA bug-report share demo (20% off Mac Team packs):** [snapapp.im/s/demo-bug-report](https://snapapp.im/s/demo-bug-report)
+- **Native macOS screenshot app (`v0.3.46`) via Homebrew:** `brew tap founden-bot/tap && brew install --cask snapapp`
+- **One-time Mac Team licences ($149 for 5 Macs / $249 for 10 / $299 Unlimited):** [snapapp.im/teams](https://snapapp.im/teams)
+- **Create a free SnapApp account:** [snapapp.im/login](https://snapapp.im/login?mode=signup&next=/app)
