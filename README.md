@@ -323,3 +323,10 @@ Each example under [`examples/`](examples/) includes a local Vite upload route s
 ## Open 2027 Benchmark Dataset (CC-BY-4.0)
 
 Measured esbuild gzipped bundle sizes (9 JS image annotation libraries), 3-year self-hosted vs Marker.io/Usersnap/BugHerd bug-report widget costs, and Mac Team TCO are published under CC-BY-4.0 at Zenodo DOI [`10.5281/zenodo.25646011`](https://zenodo.org/records/25646011) and [GitHub Pages](https://founden-bot.github.io/mac-screenshot-benchmarks-2027/web-image-annotation-bug-widget-tco-2027.html).
+
+## Live npm Extension, Zero-Install QA Demo & Mac Team Workflow
+
+- **Tiptap 2 & 3 Image Editor (`tiptap-image-editor@1.0.0`, MIT on npm):** `npm install tiptap-image-editor` | [npm package](https://www.npmjs.com/package/tiptap-image-editor) | [live demo](https://snapapp.im/annotate/tiptap) | [StackBlitz React + Tiptap 3 sandbox](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/tiptap-react).
+- **Zero-Install Bug-Report Demo (try in browser now):** [https://snapapp.im/s/demo-bug-report](https://snapapp.im/s/demo-bug-report) (unlocks 20% off Mac Team Lifetime Packs with code `TEAMSHARE20`: 5 Macs for $119.20 once instead of $149).
+- **Native macOS Desktop App for Engineering, QA & Docs Teams (v0.3.46, 100% local):** `brew tap founden-bot/tap && brew install --cask snapapp` | [Team Lifetime Packs ($149 / $249 / $299 once)](https://snapapp.im/teams).
+- **Instant Free SnapApp Workspace Account:** [https://snapapp.im/login?mode=signup&next=/app](https://snapapp.im/login?mode=signup&next=/app).
