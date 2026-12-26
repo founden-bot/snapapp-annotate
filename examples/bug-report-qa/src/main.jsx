@@ -67,7 +67,7 @@ function App() {
       <h1>Self-Hosted QA Bug Report Widget</h1>
       <p>
         Replace per-seat bug-report SaaS (Marker.io, Usersnap, BugHerd) with{" "}
-        <code>snapapp-annotate</code> (19 KB, zero deps,{" "}
+        <code>snapapp-annotate</code> (24 KB, zero deps,{" "}
         <a href="https://snapapp.im/annotate/bug-report-widget" target="_blank" rel="noreferrer">
           MIT Jira/Linear/GitHub handler
         </a>{" "}
