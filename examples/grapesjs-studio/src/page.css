@@ -1,0 +1,4 @@
+body { margin: 0; background: #f4f6f9; color: #16181d; font: 15px/1.5 system-ui, sans-serif }
+.bar { padding: 14px 20px; background: #fff; border-bottom: 1px solid #d9dce2 }
+.bar h1 { margin: 0 0 4px; font-size: 18px }
+.bar p { margin: 0; font-size: 13px; color: #525866 }

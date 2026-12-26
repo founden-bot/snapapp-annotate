@@ -1,18 +1,21 @@
 # Examples
 
-Five small apps you can run as they are. Each has an upload route built into its `vite.config.js`, so the whole way works without a server of yours.
+Eight small apps you can run as they are. Each has an upload route built into its `vite.config.js`, so the whole way works without a server of yours.
 
 | Example | What it shows | Open in the browser |
 | --- | --- | --- |
 | [`react-upload`](react-upload) | A file field whose picture is annotated and redacted before it is uploaded | [StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/react-upload) |
 | [`bug-report-qa`](bug-report-qa) | Self-hosted QA bug report widget with arrows, 1-2-3 steps, solid PII redaction, and Jira/Linear/GitHub Markdown | [StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/bug-report-qa) |
+| [`grapesjs-studio`](grapesjs-studio) | GrapesJS page & newsletter builder with in-canvas image annotation (`grapesjs-image-editor`, replaces archived TOAST UI) | [StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/grapesjs-studio) |
+| [`quill-react`](quill-react) | Quill 2 rich-text editor with hover pencil button, single-step undo and redaction (`quill-image-editor`) | [StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/quill-react) |
+| [`filepond-react`](filepond-react) | FilePond 4 upload field with pre-upload crop, arrows, steps and safe redaction (`filepond-image-editor`) | [StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/filepond-react) |
 | [`tiptap-react`](tiptap-react) | Tiptap 3 rich-text editor with double-click in-place image annotation and redaction (`tiptap-image-editor`) | [StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/tiptap-react) |
 | [`uppy-react`](uppy-react) | Uppy's Dashboard with arrows, text, numbered steps and redaction behind its pencil | [StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/uppy-react) |
 | [`ckeditor5-react`](ckeditor5-react) | CKEditor 5 with an Edit image button: crop, annotate and redact without CKBox | [StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/ckeditor5-react) |
 
 ```sh
 git clone https://github.com/founden-bot/snapapp-annotate
-cd snapapp-annotate/examples/bug-report-qa
+cd snapapp-annotate/examples/grapesjs-studio
 npm install
 npm run dev
 ```

@@ -1,0 +1,4 @@
+body { margin: 0; background: #f4f6f9; color: #16181d; font: 16px/1.55 system-ui, sans-serif }
+main { max-width: 720px; margin: 0 auto; padding: 32px 20px }
+h1 { font-size: 28px; line-height: 1.2 }
+.hint { font-size: 14px; color: #525866; margin-bottom: 20px }

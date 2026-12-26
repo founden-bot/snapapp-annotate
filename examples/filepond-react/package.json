@@ -1,0 +1,19 @@
+{
+  "name": "snapapp-annotate-example-filepond-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "vite"
+  },
+  "dependencies": {
+    "filepond": "^4.32.16",
+    "filepond-image-editor": "^1.0.0",
+    "filepond-plugin-image-preview": "^4.6.12",
+    "snapapp-annotate": "^1.4.2"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
