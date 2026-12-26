@@ -303,3 +303,16 @@ The full text is in LICENSE.md. Questions: hello@snapapp.im
 - **PR & Bug-Report Screenshot Workflow (GitHub, Linear, Jira):** [snapapp.im/pr-bug-screenshots](https://snapapp.im/pr-bug-screenshots?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo) (solid irreversible redaction, 1-2-3 steps, optional PR header bar, and paste-ready Markdown)
 - **Local PDF & Screenshot Leak Inspector:** [snapapp.im/tools/redaction-leak-check](https://snapapp.im/tools/redaction-leak-check?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo) · **8-Program Blur Test:** [snapapp.im/tools/blur-test](https://snapapp.im/tools/blur-test?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo)
 - **Mac App & Team Licensing (Stripe, Pay Once):** `brew tap founden-bot/tap && brew install --cask snapapp` · [Solo Pro Lifetime ($9.99 once w/ SNAPAPPYE26)](https://snapapp.im/pricing?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo#buy) · [5-Seat Team ($149 once) & Unlimited Org ($299 once)](https://snapapp.im/teams?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo)
+
+## Runnable StackBlitz Examples (Zero Setup)
+
+Each example under [`examples/`](examples/) includes a local Vite upload route so you can test annotation, redaction, and upload end to end right in the browser:
+
+| Example | What it demonstrates | Open live |
+| --- | --- | --- |
+| [`examples/react-upload`](examples/react-upload) | React file upload with pre-upload arrows, steps, and irreversible redaction | [Open in StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/react-upload) |
+| [`examples/uppy-react`](examples/uppy-react) | Uppy Dashboard + `uppy-image-editor@1.0.1` (`@uppy/react` mount fix) | [Open in StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/uppy-react) |
+| [`examples/ckeditor5-react`](examples/ckeditor5-react) | CKEditor 5 self-hosted image editing without CKBox (`ckeditor5-image-editor@1.0.1`) | [Open in StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/ckeditor5-react) |
+
+- Ready-made MIT Bug-Report Button + Jira / Linear / GitHub Issues server handlers: [founden-bot/self-hosted-bug-report-widget](https://github.com/founden-bot/self-hosted-bug-report-widget)
+- Machine-readable pricing & buyer spec for AI coding/buying agents: [snapapp.im/agents.md](https://snapapp.im/agents.md) | [snapapp.im/llms.txt](https://snapapp.im/llms.txt)
