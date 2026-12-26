@@ -1,6 +1,6 @@
 {
   "name": "prosemirror-image-editor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "ProseMirror plugin to crop, rotate, annotate and safely redact images inside any ProseMirror editor with SnapApp Annotate.",
   "keywords": [
     "prosemirror",

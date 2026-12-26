@@ -1,6 +1,6 @@
 {
   "name": "editorjs-image-editor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Editor.js Block Tune to crop, rotate, annotate and safely redact images inside @editorjs/image and @editorjs/simple-image blocks with SnapApp Annotate.",
   "keywords": [
     "editorjs",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 (2026-12-26)
+
+- The README says what a license costs and which one you need. The code is unchanged.
+
 ## 1.0.1 (2026-12-25)
 
 - Added TypeScript module augmentation for `ckeditor5`'s `EditorConfig` (`imageEditor?: ImageEditorOptions`) so strict TypeScript projects get autocomplete and zero config errors.

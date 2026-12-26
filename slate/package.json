@@ -1,6 +1,6 @@
 {
   "name": "slate-image-editor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Slate and slate-react image editor plugin to crop, rotate, annotate and safely redact images inside Slate with SnapApp Annotate.",
   "keywords": [
     "slate",

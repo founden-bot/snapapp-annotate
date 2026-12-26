@@ -1,6 +1,6 @@
 {
   "name": "lexical-image-editor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lexical and @lexical/react image editor plugin to crop, rotate, annotate and safely redact images inside the editor with SnapApp Annotate.",
   "keywords": [
     "lexical",

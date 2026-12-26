@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 - 2026-12-26
+
+- The README says what a license costs and which one you need. The code is unchanged.
+
 ## 1.0.0 - 2026-12-25
 
 - Initial release: Editor.js Block Tune (`ImageEditorTune`) working with `@editorjs/image`, `@editorjs/simple-image` and custom image blocks.

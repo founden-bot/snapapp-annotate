@@ -1,6 +1,6 @@
 {
   "name": "blocknote-image-editor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "BlockNote image editor plugin to crop, rotate, annotate and safely redact images inside @blocknote/core and @blocknote/react with SnapApp Annotate.",
   "keywords": [
     "blocknote",

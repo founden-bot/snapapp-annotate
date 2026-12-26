@@ -1,6 +1,6 @@
 {
   "name": "ckeditor5-image-editor",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "CKEditor 5 plugin to crop, rotate, annotate and safely redact images inside the editor with SnapApp Annotate. Self-hosted, no CKBox required.",
   "keywords": [
     "ckeditor5",

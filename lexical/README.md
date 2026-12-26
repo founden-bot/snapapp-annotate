@@ -83,4 +83,18 @@ editor.dispatchCommand(EDIT_IMAGE_COMMAND, nodeKey);
 
 ## License
 
-Plugin wrapper: MIT. The bundled editor (`snapapp-annotate`) is free in any product (commercial included) with a small SnapApp mark in the editor corner; exported images never carry a watermark. A one-time license key from [snapapp.im/annotate#license](https://snapapp.im/annotate#license) removes the mark.
+The plugin is MIT. The editor in it is [SnapApp Annotate](https://snapapp.im/annotate), which is free in any product, commercial ones too, as long as its small SnapApp mark stays in the editor. The finished pictures never have a mark. A license removes it, paid once:
+
+| License | For | Price |
+| --- | --- | --- |
+| One product | One website or app | $199 once |
+| All your products | Every website and app your company makes, client work included | $499 once |
+| Tools for developers | A component, template or kit that other developers build with | $1,490 once |
+
+The key goes in this package's own options:
+
+```js
+{ editor: { licenseKey: "SA1…" } }
+```
+
+[Get a license](https://snapapp.im/annotate#license). Questions: hello@snapapp.im

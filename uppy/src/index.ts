@@ -44,7 +44,7 @@ const defaultFilter = (file: { type: string; data: unknown; isRemote?: boolean }
   !/svg|gif/i.test(file.type || file.data.type);
 
 export class UppyImageEditor<M extends Meta = Meta, B extends Body = Body> extends BasePlugin<UppyImageEditorOptions, M, B> {
-  static VERSION = "1.0.1";
+  static VERSION = "1.0.2";
   title = "Image Editor";
   private host: DashboardLike | null = null;
   private busy = false;

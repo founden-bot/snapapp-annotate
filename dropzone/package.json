@@ -1,6 +1,6 @@
 {
   "name": "dropzone-image-editor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Dropzone and react-dropzone image editor plugin to crop, rotate, annotate and safely redact images before upload with SnapApp Annotate.",
   "keywords": [
     "dropzone",
