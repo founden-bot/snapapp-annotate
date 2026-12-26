@@ -1,0 +1,7 @@
+body { margin: 0; background: #f4f6f9; color: #16181d; font: 16px/1.55 system-ui, sans-serif }
+main { max-width: 760px; margin: 0 auto; padding: 32px 20px }
+h1 { font-size: 28px; line-height: 1.2 }
+h2 { font-size: 20px }
+main > img { display: block; max-width: 100%; margin-top: 20px; border: 1px solid #d9dce2; border-radius: 10px }
+pre { overflow: auto; padding: 14px; border-radius: 10px; background: #fff; white-space: pre-wrap; overflow-wrap: anywhere }
+[role=alert] { color: #b3261e }
