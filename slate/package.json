@@ -1,0 +1,68 @@
+{
+  "name": "slate-image-editor",
+  "version": "1.0.0",
+  "description": "Slate and slate-react image editor plugin to crop, rotate, annotate and safely redact images inside Slate with SnapApp Annotate.",
+  "keywords": [
+    "slate",
+    "slate-react",
+    "slate-plugin",
+    "slate image editor",
+    "slate crop",
+    "slate annotate",
+    "slate redact",
+    "image editor",
+    "image crop",
+    "annotate",
+    "redact"
+  ],
+  "homepage": "https://snapapp.im/annotate/slate",
+  "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/snapapp-annotate.git",
+    "directory": "slate"
+  },
+  "license": "MIT",
+  "author": "SnapApp (https://snapapp.im)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "snapapp-annotate": "^1.4.2"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "slate": ">=0.90.0",
+    "slate-react": ">=0.90.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "slate": "^0.123.0",
+    "slate-history": "^0.113.1",
+    "slate-react": "^0.124.0",
+    "typescript": "^7.1.2"
+  }
+}

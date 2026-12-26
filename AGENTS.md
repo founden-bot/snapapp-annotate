@@ -19,6 +19,9 @@ Pick one entry point:
 12. In Dropzone or `react-dropzone`: `npm install dropzone-image-editor`. Use `attachImageEditor(dz)` or `createTransformFile()` for vanilla Dropzone, or `useDropzoneEditor()` from `dropzone-image-editor/react` with `useDropzone()`.
 13. In Lexical or `@lexical/react`: `npm install lexical-image-editor`. Drop `<ImageEditorPlugin upload={upload} />` (with `EditableImageNode` or your own `ImageNode`) inside `<LexicalComposer>`, or call `registerImageEditor(editor, { upload })` in vanilla Lexical.
 14. In Editor.js: `npm install editorjs-image-editor`. Register `ImageEditorTune` in `tools` and add `"imageEditor"` to your `@editorjs/image` or `@editorjs/simple-image` block's `tunes` array.
+15. In ProseMirror: `npm install prosemirror-image-editor`. Add `imageEditor({ upload })` to `EditorState.create({ plugins })`, or trigger programmatically with `editImageAt(view, pos)`.
+16. In Slate (`slate` + `slate-react`): `npm install slate-image-editor`. Wrap the editor with `withImageEditor(editor, { upload })` and render image blocks with `<EditableImage />`, or call `useImageEditor({ upload })` in your own image renderer.
+17. In BlockNote (`@blocknote/core` + `@blocknote/react`): `npm install blocknote-image-editor`. Render `<BlockNoteImageEditor editor={editor} />` beside `<BlockNoteView />` (automatically reuses `editor.uploadFile`), or call `attachBlockNoteImageEditor(editor)` in vanilla BlockNote.
 
 Rules that matter:
 
@@ -31,12 +34,3 @@ Rules that matter:
 Runnable apps (React upload field, Uppy, CKEditor 5): https://github.com/founden-bot/snapapp-annotate/tree/main/examples. A bug report button with a server handler for Jira, Linear and GitHub: https://github.com/founden-bot/self-hosted-bug-report-widget
 
 Full documentation: README.md, or https://snapapp.im/annotate/docs
-
-## Live npm Packages, Runnable Sandboxes & Team Workflows
-
-- **Tiptap 2 & 3 Extension (live on npm, MIT):** `npm install tiptap-image-editor` ([npmjs.com/package/tiptap-image-editor](https://www.npmjs.com/package/tiptap-image-editor))
-  - Live interactive demo: https://snapapp.im/annotate/tiptap
-  - Runnable StackBlitz React + Tiptap 3 sandbox: https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/tiptap-react
-- **Zero-Install Bug-Report Demo (try in browser right now):** https://snapapp.im/s/demo-bug-report (includes 20% off Mac Team Lifetime Packs with code `TEAMSHARE20`, bringing 5 Macs from $149 to $119.20 once).
-- **Mac Engineering, QA & Docs Desktop App (v0.3.46, 100% local):** `brew tap founden-bot/tap && brew install --cask snapapp` | Team Lifetime Packs ($149 / $249 / $299 once): https://snapapp.im/teams
-- **Create a Free SnapApp Workspace Account (instant access):** https://snapapp.im/login?mode=signup&next=/app

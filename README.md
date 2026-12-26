@@ -155,7 +155,10 @@ It sends the events `save` (`event.detail` is the result), `cancel`, `change` an
 ## Plugins for rich-text editors, uploaders and builders
 
 - [tiptap-image-editor](https://snapapp.im/annotate/tiptap) opens this editor on images in a Tiptap 2 or 3 document: `npm install tiptap-image-editor`.
+- [prosemirror-image-editor](https://snapapp.im/annotate/prosemirror) edits images inside any ProseMirror schema with collab-safe `tr.mapping` tracking and one-step history undo: `npm install prosemirror-image-editor`.
 - [lexical-image-editor](https://snapapp.im/annotate/lexical) adds `<ImageEditorPlugin />` and `EditableImageNode` for Lexical and `@lexical/react`: `npm install lexical-image-editor`.
+- [slate-image-editor](https://snapapp.im/annotate/slate) adds `<EditableImage />`, `useImageEditor()` and `withImageEditor()` for Slate and `slate-react`: `npm install slate-image-editor`.
+- [blocknote-image-editor](https://snapapp.im/annotate/blocknote) adds `<BlockNoteImageEditor />` and automatic `editor.uploadFile` reuse for BlockNote: `npm install blocknote-image-editor`.
 - [quill-image-editor](https://snapapp.im/annotate/quill) edits images inside Quill 2, Quill 1.3 and `react-quill`: `npm install quill-image-editor`.
 - [tinymce-image-editor](https://snapapp.im/annotate/tinymce) replaces the removed `imagetools` plugin in TinyMCE 6, 7 and 8: `npm install tinymce-image-editor`.
 - [ckeditor5-image-editor](https://snapapp.im/annotate/ckeditor5) adds self-hosted image editing to CKEditor 5 without CKBox: `npm install ckeditor5-image-editor`.
@@ -231,9 +234,6 @@ Someone who may not see what was covered should get `blob`, never the original w
 
 ## Redaction
 
-> Empirical benchmark dataset archived on Zenodo ([DOI 10.5281/zenodo.25636364](https://zenodo.org/records/25636364)): [8 screenshot programs tested](https://snapapp.im/blog/screenshot-tools-blur-tested) · [Interactive browser read-back test](https://snapapp.im/tools/blur-test)
-
-
 An ordinary blur or mosaic is worked out from the pixels under it, so a program can try each digit, cover it the same way and see which one matches. [We measured it](https://snapapp.im/blog/read-back-a-pixelated-card-number): in PNG pictures it read the whole card number from an ordinary mosaic in 89 of 90 tries, from an ordinary blur in 60 of 60, and from the covers of this editor in 0 of 60. The test is `research/read-back.mjs` in the source.
 
 Here a covered area is painted new. The editor reads two colors from it, the background and the text, rounds both, and fills the area with random squares between the two. The random numbers come from the browser's cryptographic source and are kept nowhere. Every pixel of the area is replaced, up to its edge.
@@ -290,43 +290,3 @@ annotate(picture, { licenseKey: "SA1…" });
 The key is checked in the browser, against a public key inside the package. Nothing is sent anywhere, so it is fine that the key is visible in your JavaScript.
 
 The full text is in LICENSE.md. Questions: hello@snapapp.im
-
-## Examples you can run
-
-- [React: annotate and redact a picture before upload](examples/react-upload)
-- [Uppy in React, with annotation and redaction](examples/uppy-react)
-- [CKEditor 5 in React: crop, annotate and redact without CKBox](examples/ckeditor5-react)
-- **Tiptap 3 in-place image annotation & redaction (`tiptap-image-editor`):** [Run live on StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/tiptap-react)
-- **Self-hosted QA bug report widget with solid PII redaction & Jira/Linear/GitHub Markdown:** [Run live on StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/bug-report-qa)
-- **CI/PR Screenshot & PDF Redaction Leak Check (GitHub Action v1.1.0):** [founden-bot/hide-secrets-in-screenshots](https://github.com/founden-bot/hide-secrets-in-screenshots)
-- [Bug report button that files issues in Jira, Linear or GitHub](https://github.com/founden-bot/self-hosted-bug-report-widget) (a repository of its own)
-
-## Using SnapApp on your own Mac or Engineering Team
-
-- **PR & Bug-Report Screenshot Workflow (GitHub, Linear, Jira):** [snapapp.im/pr-bug-screenshots](https://snapapp.im/pr-bug-screenshots?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo) (solid irreversible redaction, 1-2-3 steps, optional PR header bar, and paste-ready Markdown)
-- **Local PDF & Screenshot Leak Inspector:** [snapapp.im/tools/redaction-leak-check](https://snapapp.im/tools/redaction-leak-check?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo) · **8-Program Blur Test:** [snapapp.im/tools/blur-test](https://snapapp.im/tools/blur-test?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo)
-- **Mac App & Team Licensing (Stripe, Pay Once):** `brew tap founden-bot/tap && brew install --cask snapapp` · [Solo Pro Lifetime ($9.99 once w/ SNAPAPPYE26)](https://snapapp.im/pricing?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo#buy) · [5-Seat Team ($149 once) & Unlimited Org ($299 once)](https://snapapp.im/teams?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo)
-
-## Runnable StackBlitz Examples (Zero Setup)
-
-Each example under [`examples/`](examples/) includes a local Vite upload route so you can test annotation, redaction, and upload end to end right in the browser:
-
-| Example | What it demonstrates | Open live |
-| --- | --- | --- |
-| [`examples/react-upload`](examples/react-upload) | React file upload with pre-upload arrows, steps, and irreversible redaction | [Open in StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/react-upload) |
-| [`examples/uppy-react`](examples/uppy-react) | Uppy Dashboard + `uppy-image-editor@1.0.1` (`@uppy/react` mount fix) | [Open in StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/uppy-react) |
-| [`examples/ckeditor5-react`](examples/ckeditor5-react) | CKEditor 5 self-hosted image editing without CKBox (`ckeditor5-image-editor@1.0.1`) | [Open in StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/ckeditor5-react) |
-
-- Ready-made MIT Bug-Report Button + Jira / Linear / GitHub Issues server handlers: [founden-bot/self-hosted-bug-report-widget](https://github.com/founden-bot/self-hosted-bug-report-widget)
-- Machine-readable pricing & buyer spec for AI coding/buying agents: [snapapp.im/agents.md](https://snapapp.im/agents.md) | [snapapp.im/llms.txt](https://snapapp.im/llms.txt)
-
-## Open 2027 Benchmark Dataset (CC-BY-4.0)
-
-Measured esbuild gzipped bundle sizes (9 JS image annotation libraries), 3-year self-hosted vs Marker.io/Usersnap/BugHerd bug-report widget costs, and Mac Team TCO are published under CC-BY-4.0 at Zenodo DOI [`10.5281/zenodo.25646011`](https://zenodo.org/records/25646011) and [GitHub Pages](https://founden-bot.github.io/mac-screenshot-benchmarks-2027/web-image-annotation-bug-widget-tco-2027.html).
-
-## Live npm Extension, Zero-Install QA Demo & Mac Team Workflow
-
-- **Tiptap 2 & 3 Image Editor (`tiptap-image-editor@1.0.0`, MIT on npm):** `npm install tiptap-image-editor` | [npm package](https://www.npmjs.com/package/tiptap-image-editor) | [live demo](https://snapapp.im/annotate/tiptap) | [StackBlitz React + Tiptap 3 sandbox](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/tiptap-react).
-- **Zero-Install Bug-Report Demo (try in browser now):** [https://snapapp.im/s/demo-bug-report](https://snapapp.im/s/demo-bug-report) (unlocks 20% off Mac Team Lifetime Packs with code `TEAMSHARE20`: 5 Macs for $119.20 once instead of $149).
-- **Native macOS Desktop App for Engineering, QA & Docs Teams (v0.3.46, 100% local):** `brew tap founden-bot/tap && brew install --cask snapapp` | [Team Lifetime Packs ($149 / $249 / $299 once)](https://snapapp.im/teams).
-- **Instant Free SnapApp Workspace Account:** [https://snapapp.im/login?mode=signup&next=/app](https://snapapp.im/login?mode=signup&next=/app).
