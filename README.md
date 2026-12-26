@@ -316,3 +316,7 @@ Each example under [`examples/`](examples/) includes a local Vite upload route s
 
 - Ready-made MIT Bug-Report Button + Jira / Linear / GitHub Issues server handlers: [founden-bot/self-hosted-bug-report-widget](https://github.com/founden-bot/self-hosted-bug-report-widget)
 - Machine-readable pricing & buyer spec for AI coding/buying agents: [snapapp.im/agents.md](https://snapapp.im/agents.md) | [snapapp.im/llms.txt](https://snapapp.im/llms.txt)
+
+## Open 2027 Benchmark Dataset (CC-BY-4.0)
+
+Measured esbuild gzipped bundle sizes (9 JS image annotation libraries), 3-year self-hosted vs Marker.io/Usersnap/BugHerd bug-report widget costs, and Mac Team TCO are published under CC-BY-4.0 at Zenodo DOI [`10.5281/zenodo.25646011`](https://zenodo.org/records/25646011) and [GitHub Pages](https://founden-bot.github.io/mac-screenshot-benchmarks-2027/web-image-annotation-bug-widget-tco-2027.html).
