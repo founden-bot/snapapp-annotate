@@ -296,6 +296,9 @@ The full text is in LICENSE.md. Questions: hello@snapapp.im
 - [React: annotate and redact a picture before upload](examples/react-upload)
 - [Uppy in React, with annotation and redaction](examples/uppy-react)
 - [CKEditor 5 in React: crop, annotate and redact without CKBox](examples/ckeditor5-react)
+- **Tiptap 3 in-place image annotation & redaction (`tiptap-image-editor`):** [Run live on StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/tiptap-react)
+- **Self-hosted QA bug report widget with solid PII redaction & Jira/Linear/GitHub Markdown:** [Run live on StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/bug-report-qa)
+- **CI/PR Screenshot & PDF Redaction Leak Check (GitHub Action v1.1.0):** [founden-bot/hide-secrets-in-screenshots](https://github.com/founden-bot/hide-secrets-in-screenshots)
 - [Bug report button that files issues in Jira, Linear or GitHub](https://github.com/founden-bot/self-hosted-bug-report-widget) (a repository of its own)
 
 ## Using SnapApp on your own Mac or Engineering Team
