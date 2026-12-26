@@ -1,3 +1,4 @@
+import { pickLanguage } from "./language";
 import type { Strings } from "./types";
 
 const KEYS = ["select", "arrow", "line", "box", "ellipse", "pen", "highlight", "text", "step", "redact", "spotlight", "crop", "undo", "redo", "remove", "duplicate", "done", "cancel", "color", "size", "solid", "mosaic", "blur", "filled", "zoomIn", "zoomOut", "fit", "picture", "rotate", "flip", "saveError", "openError"] as const;
@@ -33,16 +34,8 @@ const ROWS: Record<string, string> = {
 /** The languages the editor speaks. */
 export const languages: string[] = Object.keys(ROWS);
 
-/** The best of our languages for a wanted one: "de-AT" reads "de", "zh-TW" reads "zh-Hant", anything unknown English. */
-export function resolveLanguage(wanted?: string): string {
-  const tag = (wanted || "").replace("_", "-").toLowerCase();
-  if (/^zh/.test(tag)) return /hant|tw|hk|mo/.test(tag) ? "zh-Hant" : "zh-Hans";
-  if (tag === "pt-br") return "pt-BR";
-  const base = tag.split("-")[0];
-  if (base === "no" || base === "nn") return "nb";
-  if (base === "iw") return "he";
-  return base in ROWS ? base : "en";
-}
+/** The best of our languages for a wanted one. */
+export const resolveLanguage = (wanted?: string): string => pickLanguage(wanted, (language) => language in ROWS);
 
 export const isRtl = (language: string): boolean => language === "ar" || language === "he";
 
