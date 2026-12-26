@@ -161,6 +161,7 @@ It sends the events `save` (`event.detail` is the result), `cancel`, `change` an
 - [blocknote-image-editor](https://snapapp.im/annotate/blocknote) adds `<BlockNoteImageEditor />` and automatic `editor.uploadFile` reuse for BlockNote: `npm install blocknote-image-editor`.
 - [quill-image-editor](https://snapapp.im/annotate/quill) edits images inside Quill 2, Quill 1.3 and `react-quill`: `npm install quill-image-editor`.
 - [tinymce-image-editor](https://snapapp.im/annotate/tinymce) replaces the removed `imagetools` plugin in TinyMCE 6, 7 and 8: `npm install tinymce-image-editor`.
+- [toast-ui-react-editor-maintained](https://github.com/founden-bot/toast-ui-react-editor-maintained) is TOAST UI Editor for React 17 to 19 and Next.js. Give it `editImage={(picture) => annotate(picture)}` and this editor opens on every pasted picture.
 - [ckeditor5-image-editor](https://snapapp.im/annotate/ckeditor5) adds self-hosted image editing to CKEditor 5 without CKBox: `npm install ckeditor5-image-editor`.
 - [editorjs-image-editor](https://snapapp.im/annotate/editorjs) attaches as a Block Tune to `@editorjs/image` and `@editorjs/simple-image` in Editor.js: `npm install editorjs-image-editor`.
 - [filepond-image-editor](https://snapapp.im/annotate/filepond) edits images in a FilePond 4 upload field before upload: `npm install filepond-image-editor`.
