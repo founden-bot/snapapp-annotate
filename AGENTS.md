@@ -13,7 +13,7 @@ Pick one entry point:
 6. In a Tiptap document: `npm install tiptap-image-editor`, then `ImageEditor.configure({ upload })` beside the Image extension.
 7. In a Quill text: `npm install quill-image-editor`, then `Quill.register("modules/imageEditor", ImageEditor)` and `modules: { imageEditor: { upload } }`.
 8. In a FilePond 4 upload field: `npm install filepond-image-editor`, then `FilePond.registerPlugin(imageEditor)`. For a profile picture add `imageEditorOpenOnAdd: true` and `imageEditorOptions: { tools: ["crop"], cropRatio: "1:1" }`.
-9. In an Uppy 4, 5 or 6 uploader: `npm install uppy-image-editor`, then `uppy.use(UppyImageEditor, { target: Dashboard })`. Add `openOnAdd: true` for an automatic avatar cropper.
+9. In an Uppy 4, 5 or 6 uploader: `npm install uppy-image-editor`, then `uppy.use(UppyImageEditor, { target: Dashboard })`; with the React `<Dashboard>` component leave `target` out. Add `openOnAdd: true` for an automatic avatar cropper.
 10. In a TinyMCE 6, 7 or 8 editor: `npm install tinymce-image-editor`, then `registerImageEditor(tinymce)` with `plugins: "image imageEditor"` (or call `setupImageEditor(editor, { upload })` inside `setup`).
 11. In a CKEditor 5 editor: `npm install ckeditor5-image-editor`, then add `ImageEditor` to `plugins` and `"editImage"` to `image.toolbar`. Works with CKEditor's FileRepository upload adapter or a custom `imageEditor.upload` callback.
 12. In Dropzone or `react-dropzone`: `npm install dropzone-image-editor`. Use `attachImageEditor(dz)` or `createTransformFile()` for vanilla Dropzone, or `useDropzoneEditor()` from `dropzone-image-editor/react` with `useDropzone()`.
@@ -27,5 +27,7 @@ Rules that matter:
 - Never send the original picture together with `state` to someone who may not see what was redacted. Send `blob`.
 - A picture from another origin needs CORS headers there; else fetch it on your server and pass the `Blob`.
 - The free edition shows a small SnapApp mark in the editor. Do not hide it with code or CSS; `licenseKey` removes it (https://snapapp.im/annotate#license).
+
+Runnable apps (React upload field, Uppy, CKEditor 5): https://github.com/founden-bot/snapapp-annotate/tree/main/examples. A bug report button with a server handler for Jira, Linear and GitHub: https://github.com/founden-bot/self-hosted-bug-report-widget
 
 Full documentation: README.md, or https://snapapp.im/annotate/docs

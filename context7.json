@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "SnapApp Annotate: image annotation and screenshot editor",
+  "description": "JavaScript image editor for web apps: annotate (arrows, boxes, text, numbered steps), crop, blur and redact images before upload. React, Vue, web component, and plugins for CKEditor 5, TinyMCE, Tiptap, Quill, Uppy, Dropzone, FilePond and GrapesJS.",
+  "excludeFolders": ["research", "test", "docs", "**/test/**"],
+  "rules": [
+    "Give the Annotator component or element a height; without one it is 260 px high.",
+    "Call annotateScreen and captureScreen only from a user's click, on https or localhost.",
+    "Upload result.blob, never the original picture together with result.state: the state shows what was redacted.",
+    "With Uppy's React Dashboard component, add UppyImageEditor without a target."
+  ]
+}

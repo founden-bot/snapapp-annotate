@@ -44,7 +44,7 @@ const defaultFilter = (file: { type: string; data: unknown; isRemote?: boolean }
   !/svg|gif/i.test(file.type || file.data.type);
 
 export class UppyImageEditor<M extends Meta = Meta, B extends Body = Body> extends BasePlugin<UppyImageEditorOptions, M, B> {
-  static VERSION = "1.0.0";
+  static VERSION = "1.0.1";
   title = "Image Editor";
   private host: DashboardLike | null = null;
   private busy = false;
@@ -52,6 +52,8 @@ export class UppyImageEditor<M extends Meta = Meta, B extends Body = Body> exten
   private ownedPreviews = new Map<string, string>();
   private readonly onFileAdded: (file: UppyFile<M, B>) => void;
   private readonly onFileRemoved: (file: UppyFile<M, B>) => void;
+  private readonly onPluginAdded: () => void;
+  private readonly onPluginRemoved: (plugin: { id: string }) => void;
 
   constructor(uppy: Uppy<M, B>, opts?: UppyImageEditorOptions) {
     super(uppy, { id: "UppyImageEditor", ...opts });
@@ -81,6 +83,20 @@ export class UppyImageEditor<M extends Meta = Meta, B extends Body = Body> exten
         this.ownedPreviews.delete(file.id);
       }
     };
+
+    // A Dashboard may come later than this plugin, and go and come again: a React, Vue or Svelte one does with its component.
+    this.onPluginAdded = () => { if (!this.host) this.attach(); };
+    this.onPluginRemoved = (plugin) => { if (plugin.id === this.host?.id) this.host = null; };
+  }
+
+  /** Called by a Dashboard that was added after this plugin, when no `target` was named. */
+  mount(host: unknown): void {
+    this.attach(host as DashboardLike);
+  }
+
+  private attach(host = this.resolveTarget()): void {
+    this.host = host;
+    host?.addTarget?.(this);
   }
 
   /** Called by Uppy Dashboard to decide whether to show the pencil button on a file. */
@@ -211,10 +227,11 @@ export class UppyImageEditor<M extends Meta = Meta, B extends Body = Body> exten
   }
 
   override install(): void {
-    this.host = this.resolveTarget();
-    this.host?.addTarget?.(this);
+    this.attach();
     this.uppy.on("file-added", this.onFileAdded);
     this.uppy.on("file-removed", this.onFileRemoved);
+    this.uppy.on("plugin-added", this.onPluginAdded);
+    this.uppy.on("plugin-remove", this.onPluginRemoved);
   }
 
   override uninstall(): void {
@@ -225,6 +242,8 @@ export class UppyImageEditor<M extends Meta = Meta, B extends Body = Body> exten
     this.host = null;
     this.uppy.off("file-added", this.onFileAdded);
     this.uppy.off("file-removed", this.onFileRemoved);
+    this.uppy.off("plugin-added", this.onPluginAdded);
+    this.uppy.off("plugin-remove", this.onPluginRemoved);
     for (const url of this.ownedPreviews.values()) URL.revokeObjectURL(url);
     this.ownedPreviews.clear();
   }

@@ -153,6 +153,29 @@ const tests = {
   },
 };
 
+/** One picture in an Uppy put together by `make`, whose pencil opens the editor. */
+const works = async (tab, make) => {
+  await tab.evaluate(async (make) => {
+    if (window.uppy) window.uppy.destroy();
+    document.querySelector("#u").innerHTML = "";
+    const c = document.createElement("canvas"); c.width = 600; c.height = 400; c.getContext("2d").fillRect(0, 0, 300, 400);
+    const blob = await new Promise((done) => c.toBlob(done, "image/png"));
+    window.uppy = new Uppy();
+    const dashboard = { inline: true, target: "#u", width: 700, height: 420 };
+    if (make === "before, no target") uppy.use(UppyImageEditor).use(Dashboard, dashboard);
+    if (make === "after, no target") uppy.use(Dashboard, dashboard).use(UppyImageEditor);
+    if (make === "before, by id") uppy.use(UppyImageEditor, { target: "Dashboard" }).use(Dashboard, dashboard);
+    if (make === "before, by class") uppy.use(UppyImageEditor, { target: Dashboard }).use(Dashboard, dashboard);
+    if (make === "removed and added again") { uppy.use(UppyImageEditor).use(Dashboard, dashboard); uppy.removePlugin(uppy.getPlugin("Dashboard")); uppy.use(Dashboard, dashboard); }
+    uppy.addFile({ name: "photo.png", type: "image/png", data: new File([blob], "photo.png", { type: "image/png" }) });
+  }, make);
+  await editButtons(tab).first().click();
+  await ready(tab); await press(tab, "Crop 1:1"); await press(tab, "Done"); await closed(tab);
+  assert.equal(await tab.evaluate(async () => (await createImageBitmap(uppy.getFiles()[0].data)).width), 400);
+  assert.equal(await tab.evaluate(() => uppy.getPlugin("Dashboard").getPluginState().targets.filter((target) => target.id === "UppyImageEditor").length), 1);
+};
+for (const make of ["before, no target", "after, no target", "before, by id", "before, by class", "removed and added again"]) tests[`added to the Dashboard: ${make}`] = (tab) => works(tab, make);
+
 let failed = 0;
 for (const engine of process.argv[2] ? [process.argv[2]] : ["chromium", "webkit", "firefox"]) {
   const browser = await engines[engine].launch();

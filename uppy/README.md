@@ -31,6 +31,24 @@ const uppy = new Uppy()
 
 Uppy Dashboard automatically adds its pencil button to every image file. Clicking the pencil opens SnapApp Annotate. Clicking **Done** replaces the file in Uppy and updates its preview thumbnail before upload.
 
+## React
+
+Add the plugin to the Uppy instance and leave `target` out. It attaches itself to the `<Dashboard>` component when that appears.
+
+```jsx
+import { useState } from "react";
+import Uppy from "@uppy/core";
+import Dashboard from "@uppy/react/dashboard"; // Uppy 4: import { Dashboard } from "@uppy/react"
+import UppyImageEditor from "uppy-image-editor";
+
+export function Uploader() {
+  const [uppy] = useState(() => new Uppy().use(UppyImageEditor));
+  return <Dashboard uppy={uppy} />;
+}
+```
+
+A whole app to run or open in the browser: [examples/uppy-react](https://github.com/founden-bot/snapapp-annotate/tree/main/examples/uppy-react).
+
 ## Open automatically on file add (avatar / profile photo)
 
 ```js

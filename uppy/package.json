@@ -1,10 +1,11 @@
 {
   "name": "uppy-image-editor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Uppy plugin to crop, rotate, annotate and safely redact images before upload with SnapApp Annotate. Works with Uppy Dashboard (arrows, boxes, text, numbered steps, real redaction).",
   "keywords": [
     "uppy",
     "uppy-plugin",
+    "uppy react",
     "uppy image editor",
     "uppy image annotator",
     "uppy annotate",

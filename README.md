@@ -291,6 +291,13 @@ The key is checked in the browser, against a public key inside the package. Noth
 
 The full text is in LICENSE.md. Questions: hello@snapapp.im
 
+## Examples you can run
+
+- [React: annotate and redact a picture before upload](examples/react-upload)
+- [Uppy in React, with annotation and redaction](examples/uppy-react)
+- [CKEditor 5 in React: crop, annotate and redact without CKBox](examples/ckeditor5-react)
+- [Bug report button that files issues in Jira, Linear or GitHub](https://github.com/founden-bot/self-hosted-bug-report-widget) (a repository of its own)
+
 ## Using SnapApp on your own Mac or Engineering Team
 
 - **PR & Bug-Report Screenshot Workflow (GitHub, Linear, Jira):** [snapapp.im/pr-bug-screenshots](https://snapapp.im/pr-bug-screenshots?utm_source=github&utm_medium=readme&utm_campaign=annotate-repo) (solid irreversible redaction, 1-2-3 steps, optional PR header bar, and paste-ready Markdown)
