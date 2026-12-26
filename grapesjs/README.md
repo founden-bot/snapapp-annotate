@@ -98,7 +98,7 @@ imageEditor(editor, { load: (src) => src.startsWith(location.origin) ? src : `/i
 4. `onApply` gets the finished picture instead of the TOAST UI editor. In place of `imageEditor.toDataURL()` you have `result.blob`.
 5. Remove `config`, `constructor`, `script`, `style`, `hideHeader`, `labelApply` and `onApplyButton`. If you allowed `uicdn.toast.com` in your Content-Security-Policy, you can remove that too.
 
-It has no filters such as sepia or grayscale, and no icon shapes. If your users need those, stay with TOAST UI or look at another editor.
+It has no filters such as sepia or grayscale, and no icon shapes. If your users need those, keep `grapesjs-tui-image-editor` and let it load [tui-image-editor-maintained](https://github.com/founden-bot/tui-image-editor-maintained#grapesjs), our maintained version of TOAST UI Image Editor. The same license key works in both.
 
 ## License
 
