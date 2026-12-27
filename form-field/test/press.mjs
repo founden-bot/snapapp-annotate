@@ -8,7 +8,7 @@ const run = async (name) => {
   const browser = await pw[name].launch(name === "chromium" ? { args: ["--auto-accept-this-tab-capture", "--use-fake-ui-for-media-stream"] } : {});
   const context = await browser.newContext({ viewport: { width: 1100, height: 900 } }), page = await context.newPage(), wrong = [];
   page.setDefaultTimeout(15000);
-  page.on("pageerror", (error) => wrong.push(String(error))); page.on("console", (line) => { if (line.type() === "error" && !/favicon|404/.test(line.text())) wrong.push(line.text()); });
+  page.on("pageerror", (error) => wrong.push(String(error))); page.on("console", (line) => { if (line.type() === "error" && !/favicon|404|unload is not allowed/.test(line.text())) wrong.push(line.text()); }); // Django 5's own admin still listens for unload.
   await page.goto(`${base}/`);
   // A white picture with a red block where the secret is.
   const png = Buffer.from(await page.evaluate(() => { const c = document.createElement("canvas"); c.width = 600; c.height = 400; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 600, 400); x.fillStyle = "#f00"; x.fillRect(200, 150, 200, 100); return c.toDataURL().split(",")[1]; }), "base64");

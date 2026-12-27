@@ -15,7 +15,7 @@ jobs:
           - { django: "6.1", python: "3.13", engine: firefox }
           - { django: "6.1", python: "3.12", engine: webkit }
           - { django: "5.2", python: "3.12", engine: chromium }
-          - { django: "4.2", python: "3.9", engine: chromium }
+          - { django: "4.2", python: "3.10", engine: chromium }
     defaults: { run: { working-directory: django } }
     name: Django ${{ matrix.django }}, Python ${{ matrix.python }}, ${{ matrix.engine }}
     env: { TEST_DATA: "${{ github.workspace }}/.data", DJANGO_SUPERUSER_PASSWORD: admin, ADMIN: "1" }

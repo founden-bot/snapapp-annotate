@@ -7,7 +7,7 @@ name = "django-image-annotation"
 version = "1.0.0"
 description = "Image annotation for Django forms and the admin: people draw arrows, boxes, text and numbered steps on an uploaded image, crop it and cover what is private."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = "LicenseRef-SnapApp-Annotate"
 license-files = ["LICENSE.md"]
 authors = [{ name = "SnapApp", email = "hello@snapapp.im" }]
