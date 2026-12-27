@@ -168,7 +168,7 @@ var result = await Editor.OpenAsync(await ImageSource.FromFileAsync(e.File)); //
 if (result is not null) await blobs.UploadAsync("photo.png", result.OpenRead());
 ```
 
-[Blazor.ImageEditor](https://www.nuget.org/packages/Blazor.ImageEditor) is a package of its own for Blazor Server, WebAssembly and Blazor Web Apps, with a service and an `<ImageEditor>` component. No script tag and no npm. [Its README](blazor/README.md)
+[Blazor.ImageEditor](https://www.nuget.org/packages/Blazor.ImageEditor) is a package of its own for Blazor Server, WebAssembly and Blazor Web Apps, with a service and an `<ImageEditor>` component. No script tag and no npm. [Try it](https://snapapp.im/annotate/blazor) · [Its README](blazor/README.md)
 
 ## Laravel Filament (3, 4 and 5)
 
@@ -180,7 +180,7 @@ composer require snapapp/filament-image-annotation
 ImageAnnotation::make('screenshot')->disk('public')->directory('screenshots')
 ```
 
-[snapapp/filament-image-annotation](https://packagist.org/packages/snapapp/filament-image-annotation) is Filament's own `FileUpload` with a pencil on every picture, for panels, action windows and Livewire forms. No npm and no build step. [Its README](filament/README.md)
+[snapapp/filament-image-annotation](https://packagist.org/packages/snapapp/filament-image-annotation) is Filament's own `FileUpload` with a pencil on every picture, for panels, action windows and Livewire forms. No npm and no build step. [Try it](https://snapapp.im/annotate/filament) · [Its README](filament/README.md)
 
 ## Svelte, plain HTML
 

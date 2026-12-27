@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Image Annotation for Filament",
+  "description": "Laravel Filament 3, 4 and 5 form field: a FileUpload whose pictures can be marked up with arrows, boxes, text and numbered steps, cropped, and covered where they are private. For panels, action modals and Livewire forms.",
+  "excludeFolders": ["test", "art", "resources/dist", "resources/lang"],
+  "rules": [
+    "Run php artisan filament:assets after composer require and after every update.",
+    "Use ImageAnnotation::make() where FileUpload::make() stood; disk(), directory(), multiple() and validation stay the same.",
+    "A marked picture is stored as a new file. Delete the earlier file after saving when something private was covered.",
+    "Free in commercial products too, with a small SnapApp mark in the editor (never on the saved picture). To remove the mark, set SNAPAPP_ANNOTATE_KEY: one payment, from $199, at https://snapapp.im/annotate#license"
+  ]
+}

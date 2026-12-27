@@ -11,7 +11,7 @@ A file upload for [Filament](https://filamentphp.com) whose pictures can be mark
 - **A picture of the screen** with `screenCapture()`, for a "report a problem" form.
 - No migration, no npm, nothing from other servers. 3 KB on your pages, and 25 KB when somebody opens a picture. 24 languages, mouse, pen and touch.
 
-[Try the editor in your browser](https://snapapp.im/annotate) · [License](https://snapapp.im/annotate#license)
+[Try the editor in your browser](https://snapapp.im/annotate/filament?utm_source=packagist&utm_medium=readme) · [License](https://snapapp.im/annotate/filament?utm_source=packagist&utm_medium=readme#license)
 
 ## Install
 
@@ -108,7 +108,7 @@ The Filament field is MIT. The editor in it is [SnapApp Annotate](https://snapap
 SNAPAPP_ANNOTATE_KEY=SA1…
 ```
 
-[Get a license](https://snapapp.im/annotate#license): the key arrives at once and works offline, and Stripe sends the invoice. Questions: hello@snapapp.im
+[Get a license](https://snapapp.im/annotate/filament?utm_source=packagist&utm_medium=readme#license): the key arrives at once and works offline, and Stripe sends the invoice. Questions: hello@snapapp.im
 
 ## Tests
 
