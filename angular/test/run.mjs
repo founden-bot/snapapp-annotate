@@ -63,4 +63,13 @@ await test("another picture replaces the first, with nothing drawn on it", async
 await test("Cancel in the page, and the editor leaves with the page", async () => {
   await here.getByRole("button", { name: "Cancel" }).click(); await says("said", "cancelled"); await page.click("#page"); await page.waitForFunction(() => !document.querySelector("image-markup")); assert.deepEqual(errors, []);
 });
+await test("a license takes the mark away in both, a forged one in neither", async () => {
+  const forged = `SA1.${Buffer.from(JSON.stringify({ id: "x", plan: "studio", at: "2026-12-24" })).toString("base64url")}.${Buffer.alloc(64, 7).toString("base64url")}`;
+  for (const [key, marks] of [[forged, 1], ...(process.env.LICENSE_KEY ? [[process.env.LICENSE_KEY, 0]] : [])]) {
+    await page.goto(`http://127.0.0.1:${server.address().port}/?key=${key}`); await page.click("#page"); await here.locator("canvas").first().waitFor(); await page.waitForTimeout(400);
+    assert.equal(await here.locator("a.mark").count(), marks); await page.click("#page");
+    await page.setInputFiles("input[type=file]", { name: "photo.png", mimeType: "image/png", buffer: pictures["/photo.png"] }); await dialog.waitFor(); await page.waitForTimeout(400);
+    assert.equal(await dialog.locator("a.mark").count(), marks);
+  }
+});
 await browser.close(); server.close(); if (!process.exitCode) console.log("all passed");

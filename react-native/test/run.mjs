@@ -99,6 +99,12 @@ for (const name of engines) {
     const open = async (page, ...rest) => { await start(page, ...rest); await button(page, "Arrow").waitFor(); await page.waitForTimeout(250); };
     const answer = async (page) => { await page.waitForFunction(() => window.answer); return page.evaluate(() => window.answer); };
     const tests = {
+      "a license takes the mark away, a forged one does not": async (page) => {
+        const mark = inside(page).locator("a.mark"), forged = `SA1.${Buffer.from(JSON.stringify({ id: "x", plan: "studio", at: "2026-12-24" })).toString("base64url")}.${Buffer.alloc(64, 7).toString("base64url")}`;
+        await open(page, await photo(page), { licenseKey: forged }); assert.equal(await mark.count(), 1);
+        await button(page, "Cancel").click(); await answer(page);
+        if (process.env.LICENSE_KEY) { await open(page, await photo(page), { licenseKey: process.env.LICENSE_KEY }); assert.equal(await mark.count(), 0); }
+      },
       "a drawn arrow is in the picture, a photo stays a JPEG of its own size": async (page) => {
         await open(page, await photo(page));
         await drag(page, [0.3, 0.35], [0.7, 0.6]);

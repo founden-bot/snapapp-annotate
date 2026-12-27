@@ -2,6 +2,9 @@
 import { Component, inject, signal, type DoCheck } from "@angular/core";
 import { ImageMarkup, ImageMarkupComponent, type AnnotateResult, type AnnotatorOptions } from "ngx-image-markup";
 
+/** The license key a test puts in the address. */
+const key = () => new URLSearchParams(location.search).get("key") ?? undefined;
+
 @Component({
   selector: "app-root",
   standalone: true,
@@ -31,7 +34,7 @@ export class App implements DoCheck {
   readonly drawn = signal(-1);
   readonly shown = signal(false);
   photo = "/photo.png";
-  options: AnnotatorOptions = {};
+  options: AnnotatorOptions = { licenseKey: key() };
   tries = 0;
 
   ngDoCheck() { const w = window as unknown as { checks?: number }; w.checks = (w.checks ?? 0) + 1; }
@@ -39,7 +42,7 @@ export class App implements DoCheck {
   async pick(event: Event) {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (!file) return;
-    const result = await this.markup.open(file);
+    const result = await this.markup.open(file, { licenseKey: key() });
     if (result) this.address.set(URL.createObjectURL(result.blob));
     this.said.set(result ? `${result.width}x${result.height} ${result.state.shapes.map((shape) => shape.kind).join("+")}` : "nothing");
   }
