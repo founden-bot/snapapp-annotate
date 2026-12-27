@@ -179,9 +179,12 @@ async function engineRun(name) {
         await page.evaluate(() => { document.querySelector("#box").style.height = "330px"; });
         await page.waitForFunction(() => editor.stage.clientHeight < 300);
         await page.keyboard.type("Leak here");
-        const seen = await page.evaluate(() => { const stage = editor.stage.getBoundingClientRect(), typing = editor.typing.getBoundingClientRect(); return { scale: editor.view.scale, above: typing.top - stage.top, under: stage.bottom - typing.bottom }; });
+        const look = () => page.evaluate(() => { const stage = editor.stage.getBoundingClientRect(), typing = editor.typing.getBoundingClientRect(); return { scale: editor.view.scale, above: typing.top - stage.top, under: stage.bottom - typing.bottom, scrolled: editor.stage.scrollTop }; });
+        // The browser scrolls the line into sight by itself, until it tells the editor of the smaller stage: a busy machine does that late.
+        let seen = await look();
+        for (let i = 0; i < 60 && !(seen.under > 0 && seen.scrolled === 0); i++) { await page.waitForTimeout(50); seen = await look(); }
         assert.equal(seen.scale, before.scale);
-        assert.ok(seen.above > 0 && seen.under > 0, JSON.stringify(seen));
+        assert.ok(seen.above > 0 && seen.under > 0 && seen.scrolled === 0, JSON.stringify(seen));
         await page.keyboard.press("Escape");
         await page.evaluate(() => { document.querySelector("#box").style.height = "640px"; });
         await page.waitForFunction(() => editor.stage.clientHeight > 400);
