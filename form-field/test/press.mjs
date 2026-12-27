@@ -42,7 +42,9 @@ const run = async (name) => {
   assert.equal((await chosen()).length, 1);
   await page.getByRole("button", { name: "Save" }).click(); await page.waitForLoadState("networkidle"); await page.waitForTimeout(500);
   const second = await stored(); assert.notEqual(second.picture, first.picture); assert.deepEqual([(await pixel(second.picture)).width, (await pixel(second.picture)).red < 700], [600, true], `the secret is gone ${JSON.stringify(await pixel(second.picture))}`);
-  assert.equal((await page.request.get(new URL(first.picture, base).href)).status(), 404, "the picture from before is gone from the storage");
+  // Rails deletes the old picture in a background job, so it is given a moment.
+  let before = 200; for (let i = 0; i < 40 && before !== 404; i++) { if (i) await page.waitForTimeout(250); before = (await page.request.get(new URL(first.picture, base).href)).status(); }
+  assert.equal(before, 404, "the picture from before is gone from the storage");
 
   // 3. Each picture opens as it is chosen. A canceled one is not added.
   await page.goto(`${base}/first/`);
