@@ -185,7 +185,8 @@ async function engineRun(name) {
         await page.keyboard.press("Escape");
         await page.evaluate(() => { document.querySelector("#box").style.height = "640px"; });
         await page.waitForFunction(() => editor.stage.clientHeight > 400);
-        await page.waitForTimeout(60);
+        // The browser says so in its own next frame, which a busy machine draws late.
+        await page.waitForFunction((was) => JSON.stringify({ ...editor.view }) === was, JSON.stringify(before), { timeout: 3000 }).catch(() => {});
         assert.deepEqual(await view(), before);
         assert.equal((await state(page)).shapes[0].text, "Leak here");
       }
