@@ -2,7 +2,7 @@
 
 Crop, rotate, annotate and safely redact images right inside **CKEditor 5** without CKBox or any external cloud service. Adds an **Edit image** button to CKEditor 5's image balloon toolbar (`image.toolbar`), supports double-click editing, works with your existing CKEditor 5 upload adapter or a custom `upload(file)` function, and records every edit as a single undo step.
 
-Live demo: [snapapp.im/annotate/ckeditor5](https://snapapp.im/annotate/ckeditor5)
+[Live demo](https://snapapp.im/annotate/ckeditor5) · [Open in StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/ckeditor5-react) · [Commercial License ($199 once)](https://snapapp.im/annotate/ckeditor5#license) · [Migration guide](https://snapapp.im/blog/ckeditor5-image-editor-without-ckbox)
 
 ## Install
 
@@ -97,4 +97,4 @@ The key goes in this package's own options:
 { editor: { licenseKey: "SA1…" } }
 ```
 
-[Get a license](https://snapapp.im/annotate#license). Questions: hello@snapapp.im
+[Get a license or download the 1-page Security & Procurement Brief PDF](https://snapapp.im/annotate/ckeditor5#license). Questions: hello@snapapp.im
