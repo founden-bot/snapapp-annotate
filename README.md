@@ -188,6 +188,7 @@ It sends the events `save` (`event.detail` is the result), `cancel`, `change` an
 - [uppy-image-editor](https://snapapp.im/annotate/uppy) plugs into Uppy 4, 5 and 6 Dashboard's edit button (going beyond crop-and-rotate): `npm install uppy-image-editor`.
 - [dropzone-image-editor](https://snapapp.im/annotate/dropzone) edits images before upload in Dropzone 5/6 and `react-dropzone`: `npm install dropzone-image-editor`.
 - [grapesjs-image-editor](https://snapapp.im/annotate/grapesjs) replaces the archived `grapesjs-tui-image-editor` in GrapesJS: `npm install grapesjs-image-editor`.
+- [discourse-image-editor](https://github.com/founden-bot/discourse-image-editor) puts this editor in the composer of a Discourse forum, as a theme component, in the Markdown and the rich text editor.
 
 Already using TOAST UI Image Editor, on its own or through GrapesJS or Froala? [tui-image-editor-maintained](https://github.com/founden-bot/tui-image-editor-maintained) is that same editor kept working for React 18 and 19, Vue 3 and server rendering, on the same license keys.
 
