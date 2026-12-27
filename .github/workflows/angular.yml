@@ -1,0 +1,35 @@
+name: Angular
+# ngx-image-markup, built once with Angular 17 and pressed through in real apps on Angular 17 (zone.js) and 22 (without it).
+on:
+  push:
+    branches: [main]
+    paths: ["angular/**", ".github/workflows/angular.yml"]
+  pull_request:
+    paths: ["angular/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: "angular-${{ github.ref }}", cancel-in-progress: true }
+defaults: { run: { working-directory: angular } }
+jobs:
+  apps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { angular: 22, engine: chromium }
+          - { angular: 22, engine: firefox }
+          - { angular: 22, engine: webkit }
+          - { angular: 17, engine: chromium }
+    name: Angular ${{ matrix.angular }}, ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: node test/build.mjs ${{ matrix.angular }}
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: npm test -- ${{ matrix.engine }}

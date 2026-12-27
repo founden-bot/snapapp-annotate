@@ -23,6 +23,7 @@ Pick one entry point:
 16. In Slate (`slate` + `slate-react`): `npm install slate-image-editor`. Wrap the editor with `withImageEditor(editor, { upload })` and render image blocks with `<EditableImage />`, or call `useImageEditor({ upload })` in your own image renderer.
 17. In BlockNote (`@blocknote/core` + `@blocknote/react`): `npm install blocknote-image-editor`. Render `<BlockNoteImageEditor editor={editor} />` beside `<BlockNoteView />` (automatically reuses `editor.uploadFile`), or call `attachBlockNoteImageEditor(editor)` in vanilla BlockNote.
 18. In a React Native or Expo app: `npx expo install react-native-image-markup react-native-webview react-native-safe-area-context`, then `const [markup, editor] = useImageMarkup()`, draw `{editor}`, and `const result = await markup(photo.uri)`. `result` is `null` on cancel, else `{ uri, base64, type, width, height, state }`. `<ImageMarkup />` is the same editor inside a screen of your own.
+19. In an Angular 17+, Ionic or Capacitor app: `npm install ngx-image-markup`, then `const result = await inject(ImageMarkup).open(file)` (`null` on cancel, else `{ blob, width, height, state }`), or `<image-markup [image]="photo" [options]="options" (saved)="keep($event)" (cancelled)="close()" style="height: 600px" />` with `imports: [ImageMarkupComponent]`. Return a promise from `options.onSave` to upload while the editor waits.
 
 Rules that matter:
 

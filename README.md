@@ -8,7 +8,7 @@ A screenshot and image editor for your own web app. Your users mark up a picture
 - **Redaction that cannot be worked back.** A covered card number is not in the finished picture in any form. [How that works](#redaction)
 - **Nothing leaves the browser.** The editor makes no network requests, and runs under the strictest Content-Security-Policy.
 - **For everyone who uses your product.** Mouse, touch, pen and keyboard, light and dark, 24 languages including Arabic and Hebrew.
-- **JavaScript, React, Vue, or a web component** for Svelte, Angular and plain HTML. TypeScript types included.
+- **JavaScript, React, Vue, Angular, or a web component** for Svelte and plain HTML. TypeScript types included.
 
 [Try it](https://snapapp.im/annotate) · [Documentation](https://snapapp.im/annotate/docs) · [License](https://snapapp.im/annotate#license)
 
@@ -140,7 +140,24 @@ async function upload({ blob }) {
 
 For Vue 3. `options` takes every option below; the events are `save`, `cancel`, `change` and `error`. The template ref holds the editor (`annotator.value.editor.toBlob()`).
 
-## Svelte, Angular, plain HTML
+## Angular
+
+```sh
+npm install ngx-image-markup
+```
+
+```ts
+private readonly markup = inject(ImageMarkup);
+
+async pick(file: File) {
+  const result = await this.markup.open(file);
+  if (result) await this.upload(result.blob);
+}
+```
+
+[ngx-image-markup](https://www.npmjs.com/package/ngx-image-markup) is a package of its own, for Angular 17 and later, Ionic and Capacitor. It has this service and an `<image-markup>` component, and keeps the editor outside Angular's zone while somebody draws.
+
+## Svelte, plain HTML
 
 ```html
 <script type="module">
