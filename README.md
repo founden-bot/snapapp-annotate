@@ -172,6 +172,7 @@ It sends the events `save` (`event.detail` is the result), `cancel`, `change` an
 ## React Native, and plugins for rich-text editors, uploaders and builders
 
 - [react-native-image-markup](https://snapapp.im/annotate/react-native) is this editor for React Native and Expo apps, on iOS, Android and web: `npx expo install react-native-image-markup react-native-webview react-native-safe-area-context`.
+- [streamlit-image-editor](https://snapapp.im/annotate/streamlit) is this editor as a zero-CDN Python component for Streamlit 1.20 through 1.69+ (replaces broken `streamlit-drawable-canvas`, returns PNG bytes and normalized bounding boxes): `pip install streamlit-image-editor`.
 - [tiptap-image-editor](https://snapapp.im/annotate/tiptap) opens this editor on images in a Tiptap 2 or 3 document: `npm install tiptap-image-editor`.
 - [prosemirror-image-editor](https://snapapp.im/annotate/prosemirror) edits images inside any ProseMirror schema with collab-safe `tr.mapping` tracking and one-step history undo: `npm install prosemirror-image-editor`.
 - [lexical-image-editor](https://snapapp.im/annotate/lexical) adds `<ImageEditorPlugin />` and `EditableImageNode` for Lexical and `@lexical/react`: `npm install lexical-image-editor`.
