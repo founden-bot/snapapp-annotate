@@ -1,0 +1,79 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "snapapp",
+  "homepage": "https://snapapp.im/annotate/shadcn",
+  "items": [
+    {
+      "name": "image-editor",
+      "type": "registry:component",
+      "title": "Image Editor",
+      "description": "Local-first screenshot and image annotation editor with arrows, boxes, numbered steps, crop, rotate, and pixel-destroying Safe Redact (powered by SnapApp Annotate).",
+      "dependencies": [
+        "snapapp-annotate"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/snapapp/image-editor.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "image-editor-dialog",
+      "type": "registry:component",
+      "title": "Image Editor Dialog",
+      "description": "Controlled shadcn/ui Dialog wrapping SnapApp Annotate for modal screenshot markup, cropping, and irreversible Safe Redact before upload.",
+      "dependencies": [
+        "snapapp-annotate"
+      ],
+      "registryDependencies": [
+        "dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/snapapp/image-editor-dialog.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bug-report-button",
+      "type": "registry:component",
+      "title": "Bug Report Button",
+      "description": "One-click self-hosted bug-report button that captures the active tab or screen, opens SnapApp Annotate for arrows, steps, and Safe Redact, and posts the PNG to your endpoint.",
+      "dependencies": [
+        "snapapp-annotate",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/snapapp/bug-report-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "safe-redact-dropzone",
+      "type": "registry:component",
+      "title": "Safe Redact Dropzone",
+      "description": "Drop, paste, or upload a screenshot to irreversibly paint over PII (emails, API keys, card numbers) locally in the browser with zero server uploads.",
+      "dependencies": [
+        "snapapp-annotate",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/snapapp/safe-redact-dropzone.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}
