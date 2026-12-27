@@ -1,9 +1,9 @@
 {
   "name": "ngx-image-markup",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Angular image editor and annotation component: arrows, boxes, text, numbered steps, crop, rotate and redact on a photo or screenshot. Standalone, for Angular 17 and later, Ionic and Capacitor.",
   "keywords": ["angular", "ngx", "angular image editor", "angular image annotation", "angular component", "image editor", "image annotation", "annotate", "markup", "photo editor", "draw on image", "crop", "redact", "screenshot", "ionic", "capacitor"],
-  "homepage": "https://snapapp.im/annotate",
+  "homepage": "https://snapapp.im/annotate/angular",
   "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
   "repository": { "type": "git", "url": "git+https://github.com/founden-bot/snapapp-annotate.git", "directory": "angular" },
   "license": "MIT",
