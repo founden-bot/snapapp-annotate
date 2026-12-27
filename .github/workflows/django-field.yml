@@ -1,0 +1,34 @@
+name: django-field
+# The widget in a real Django site and its admin, pressed through in real browsers.
+on: { push: { branches: [main], paths: ["django/**", "form-field/**", ".github/workflows/django-field.yml"] }, workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: "django-field-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { django: "6.1", python: "3.14", engine: chromium }
+          - { django: "6.1", python: "3.13", engine: firefox }
+          - { django: "6.1", python: "3.12", engine: webkit }
+          - { django: "5.2", python: "3.12", engine: chromium }
+          - { django: "4.2", python: "3.9", engine: chromium }
+    defaults: { run: { working-directory: django } }
+    name: Django ${{ matrix.django }}, Python ${{ matrix.python }}, ${{ matrix.engine }}
+    env: { TEST_DATA: "${{ github.workspace }}/.data", DJANGO_SUPERUSER_PASSWORD: admin, ADMIN: "1" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@v6
+        with: { python-version: "${{ matrix.python }}" }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24 }
+      - run: mkdir -p "$TEST_DATA" && pip install "Django~=${{ matrix.django }}.0" pillow
+      - run: python manage.py test
+      - run: npm install --no-save --no-audit --no-fund playwright@1.66.1 && npx playwright install --with-deps ${{ matrix.engine }}
+      - run: |
+          python manage.py migrate && python manage.py createsuperuser --noinput --username admin --email a@example.com
+          (python manage.py runserver 127.0.0.1:8110 --noreload > /dev/null 2>&1 &)
+          sleep 3; cp ../form-field/test/press.mjs tests/ && node tests/press.mjs http://127.0.0.1:8110 ${{ matrix.engine }}

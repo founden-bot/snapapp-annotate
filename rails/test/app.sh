@@ -1,0 +1,19 @@
+#!/bin/bash
+# test/app.sh <folder> <rails version> <propshaft|sprockets>: a fresh Rails app with Active Storage, this gem, and one form.
+set -euo pipefail
+here=$(cd "$(dirname "$0")/.." && pwd); app=$1; v=$2; assets=$3
+gem install --no-document rails -v "~> $v.0"
+gem install --no-document simple_form
+real=$(gem list -e rails --local | grep -oE "${v//./\\.}\.[0-9.]+" | head -1)
+rails "_${real}_" new "$app" --skip-git --skip-bundle --skip-test --skip-javascript --skip-hotwire --skip-action-cable --skip-bootsnap --skip-jbuilder --database=sqlite3 --asset-pipeline="$assets" --quiet
+cd "$app"
+# Only what the form needs: no debugger, no deploy tools.
+grep -vE '"(debug|web-console|brakeman|rubocop-rails-omakase|bundler-audit|kamal|thruster|solid_cache|solid_queue|solid_cable|image_processing|error_highlight)"' Gemfile > Gemfile.new && mv Gemfile.new Gemfile
+printf 'gem "simple_form"\ngem "rails_image_annotation", path: "%s"\n' "$here" >> Gemfile
+# concurrent-ruby 1.3.5 broke Rails 7.0, which no longer gets fixes.
+[ "$v" = 7.0 ] && echo 'gem "concurrent-ruby", "< 1.3.5"' >> Gemfile
+bundle install --quiet
+cp -R "$here/test/app/." .
+bin/rails active_storage:install
+bin/rails generate migration CreateTickets title:string
+bin/rails db:migrate

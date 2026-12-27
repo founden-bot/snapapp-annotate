@@ -1,0 +1,11 @@
+<%= form_with model: @ticket, url: @ticket.persisted? ? "/tickets/#{@ticket.id}" : tickets_path do |form| %>
+  <p><%= form.text_field :title %></p>
+  <% if params[:simple] %>
+    <%= simple_fields_for @ticket do |f| %><%= f.input :screenshot, as: :file, input_html: image_annotation_attributes(@ticket.screenshot, screen_capture: true) %><% end %><%= image_annotation_script %>
+  <% elsif params[:first] %>
+    <%= form.image_annotation_field :screenshot, open_on_add: true, screen_capture: true, tools: %w[arrow text step redact], class: "big", data: { kind: "ticket" } %>
+  <% else %>
+    <%= form.image_annotation_field :screenshot, screen_capture: true %>
+  <% end %>
+  <button>Save</button>
+<% end %>

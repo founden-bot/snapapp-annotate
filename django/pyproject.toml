@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-image-annotation"
+version = "1.0.0"
+description = "Image annotation for Django forms and the admin: people draw arrows, boxes, text and numbered steps on an uploaded image, crop it and cover what is private."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "LicenseRef-SnapApp-Annotate"
+license-files = ["LICENSE.md"]
+authors = [{ name = "SnapApp", email = "hello@snapapp.im" }]
+keywords = ["django", "django-admin", "image annotation", "image editor", "annotate", "markup", "screenshot", "redact", "crop", "image upload", "ImageField", "widget", "wagtail"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Web Environment",
+  "Framework :: Django",
+  "Framework :: Django :: 4.2",
+  "Framework :: Django :: 5.2",
+  "Framework :: Django :: 6.0",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Multimedia :: Graphics :: Editors",
+]
+dependencies = ["Django>=4.2"]
+
+[project.urls]
+Homepage = "https://snapapp.im/annotate/django"
+"Try the editor" = "https://snapapp.im/annotate"
+Repository = "https://github.com/founden-bot/django-image-annotation"
+Issues = "https://github.com/founden-bot/django-image-annotation/issues"
+Changelog = "https://github.com/founden-bot/django-image-annotation/blob/main/CHANGELOG.md"
+License = "https://snapapp.im/annotate/django#license"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+django_image_annotation = ["static/django_image_annotation/*.js"]

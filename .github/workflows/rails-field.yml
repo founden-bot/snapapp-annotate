@@ -1,0 +1,31 @@
+name: rails-field
+# The field in a real Rails app with Active Storage, pressed through in real browsers.
+on: { push: { branches: [main], paths: ["rails/**", "form-field/**", ".github/workflows/rails-field.yml"] }, workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: "rails-field-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rails: "8.1", ruby: "3.4", assets: propshaft, engine: chromium }
+          - { rails: "8.1", ruby: "3.4", assets: propshaft, engine: firefox }
+          - { rails: "8.0", ruby: "3.3", assets: propshaft, engine: webkit }
+          - { rails: "7.2", ruby: "3.3", assets: sprockets, engine: chromium }
+          - { rails: "7.0", ruby: "3.1", assets: sprockets, engine: chromium }
+    name: Rails ${{ matrix.rails }}, ${{ matrix.assets }}, ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: ruby/setup-ruby@v1
+        with: { ruby-version: "${{ matrix.ruby }}" }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24 }
+      - run: rails/test/app.sh "$RUNNER_TEMP/app" ${{ matrix.rails }} ${{ matrix.assets }}
+      - run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/press" playwright@1.66.1 && cd "$RUNNER_TEMP/press" && npx playwright install --with-deps ${{ matrix.engine }}
+      - run: |
+          cp form-field/test/press.mjs "$RUNNER_TEMP/press/press.mjs"
+          (cd "$RUNNER_TEMP/app" && bin/rails server -p 8111 -b 127.0.0.1 > "$RUNNER_TEMP/rails.log" 2>&1 &)
+          sleep 8; node "$RUNNER_TEMP/press/press.mjs" http://127.0.0.1:8111 ${{ matrix.engine }} || { tail -40 "$RUNNER_TEMP/rails.log"; exit 1; }

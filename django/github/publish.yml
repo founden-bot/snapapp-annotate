@@ -1,0 +1,19 @@
+name: publish
+# To PyPI, by trusted publishing: no key is kept anywhere.
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: { name: pypi, url: "https://pypi.org/project/django-image-annotation/" }
+    permissions: { id-token: write, contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - run: pip install build twine && python -m build && twine check dist/*
+      - run: |
+          python -m venv /tmp/clean && /tmp/clean/bin/pip install dist/*.whl
+          cd /tmp && /tmp/clean/bin/python -c "import django_image_annotation as d, pathlib; assert (pathlib.Path(d.__file__).parent / 'static/django_image_annotation/editor.js').stat().st_size > 50000"
+      - uses: pypa/gh-action-pypi-publish@release/v1
