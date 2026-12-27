@@ -58,7 +58,8 @@ The picture can be a file, content or web address (what an image picker or a cam
 
 | Field | What it is |
 | --- | --- |
-| `uri` | A `data:` address. Works in `<Image source={{ uri }} />` and in an upload |
+| `uri` | A `data:` address, to show it: `<Image source={{ uri: result.uri }} />` |
+| `file` | The same picture as a file, to upload it with `FormData` |
 | `base64` | The same picture without the `data:` part, to write to a file |
 | `type` | `image/png`, `image/jpeg` or `image/webp` |
 | `width`, `height` | Pixels of the finished picture |
@@ -68,9 +69,11 @@ Upload it:
 
 ```ts
 const form = new FormData();
-form.append("photo", { uri: result.uri, name: "photo.jpg", type: result.type } as any);
+form.append("photo", result.file);
 await fetch("https://your-server.com/photos", { method: "POST", body: form });
 ```
+
+`result.file` works with Expo's `fetch` and with React Native's own. The usual `{ uri, name, type }` fails in Expo's, with "Unsupported FormDataPart implementation".
 
 Or write it to a file with `expo-file-system`:
 

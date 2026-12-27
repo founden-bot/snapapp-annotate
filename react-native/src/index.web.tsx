@@ -27,7 +27,8 @@ async function toResult({ blob, width, height, state }: AnnotateResult): Promise
     reader.onerror = () => reject(reader.error);
     reader.readAsDataURL(blob);
   });
-  return { uri, base64: uri.slice(uri.indexOf(",") + 1), type: blob.type as MarkupResult["type"], width, height, state };
+  const file = new File([blob], `photo.${blob.type === "image/jpeg" ? "jpg" : blob.type.slice(6)}`, { type: blob.type });
+  return { uri, file, base64: uri.slice(uri.indexOf(",") + 1), type: blob.type as MarkupResult["type"], width, height, state };
 }
 
 const looks = (look: Look = {}): Record<string, string> => Object.fromEntries(Object.entries({ accent: look.accent, "accent-text": look.accentText, background: look.background, panel: look.panel, text: look.text, radius: look.radius, font: look.font }).filter(([, value]) => value).map(([name, value]) => [`--annotate-${name}`, value as string]));

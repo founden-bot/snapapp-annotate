@@ -6,6 +6,7 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRe
 import { KeyboardAvoidingView, Linking, Modal, StyleSheet, useColorScheme, View, type StyleProp, type ViewStyle } from "react-native";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView as NativeWebView } from "react-native-webview";
+import { fileOf } from "./file";
 import PAGE from "./page-html";
 import { readPicture } from "./read";
 import type { AnnotationState, ImageMarkupHandle, ImageMarkupProps, MarkupOptions, MarkupResult, OpenMarkup } from "./types";
@@ -69,7 +70,7 @@ export const ImageMarkup = forwardRef<ImageMarkupHandle, ImageMarkupProps>(funct
     if (message.t !== "save") return;
     const base64 = parts.current.slice(0, message.parts).join(""), type = message.type as MarkupResult["type"];
     parts.current = [];
-    const result: MarkupResult = { uri: `data:${type};base64,${base64}`, base64, type, width: message.width, height: message.height, state: message.state };
+    const uri = `data:${type};base64,${base64}`, result: MarkupResult = { uri, file: fileOf(uri, base64, type), base64, type, width: message.width, height: message.height, state: message.state };
     void (async () => onDone(result))().then(() => send({ t: "saved" }), (reason) => { send({ t: "saved", error: asError(reason).message || "failed" }); onError?.(asError(reason), "saving"); });
   }, [open, send]);
 

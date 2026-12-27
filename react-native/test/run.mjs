@@ -123,6 +123,19 @@ for (const name of engines) {
         const same = await page.evaluate(async ([a, b]) => { const read = async (uri) => { const image = new Image(); image.src = uri; await image.decode(); const canvas = document.createElement("canvas"); canvas.width = image.width; canvas.height = image.height; const c = canvas.getContext("2d"); c.drawImage(image, 0, 0); return c.getImageData(0, 0, canvas.width, canvas.height).data; }; const x = await read(a), y = await read(b); return x.every((value, i) => value === y[i]); }, [uri, result.uri]);
         assert.ok(same, "every pixel is the same");
       },
+      "the file for an upload has the bytes of the picture": async (page) => {
+        const uri = await photo(page);
+        await page.evaluate((uri) => { window.answer = undefined; window.markup(uri).then(async ({ file, base64 }) => {
+          const bytes = new Uint8Array(await file.arrayBuffer()), right = Uint8Array.from(atob(base64), (letter) => letter.charCodeAt(0));
+          window.answer = { real: file instanceof File, name: file.name, type: file.type, size: file.size, listed: Object.keys(file), same: bytes.length === right.length && right.every((value, at) => value === bytes[at]), length: right.length, also: "bytes" in file ? (await file.bytes()).length : right.length };
+        }); }, uri);
+        await button(page, "Arrow").waitFor(); await page.waitForTimeout(250);
+        await button(page, "Done").click();
+        const { real, name, type, size, listed, same, length, also } = await answer(page);
+        assert.deepEqual([name, type, size, same, also], ["photo.jpg", "image/jpeg", length, true, length]);
+        // React Native copies the listed ones over to the phone's side: a function among them would stop it.
+        assert.deepEqual([real, listed], kind === "web" ? [true, []] : [false, ["uri", "name", "type"]]);
+      },
       "Cancel answers null": async (page) => {
         await open(page, await photo(page));
         await button(page, "Cancel").click();

@@ -19,11 +19,18 @@ export default function App() {
       const result = await markup(uri, options);
       if (!result) return say("cancelled");
       setLast(result);
-      const form = new FormData();
-      form.append("photo", { uri: result.uri, name: "photo.jpg", type: result.type } as unknown as Blob);
-      const answer = await (await fetch(`${HOST}/upload`, { method: "POST", body: form })).json() as { bytes: number };
+      const form = () => { const body = new FormData(); body.append("photo", result.file); return body; };
+      // Expo's fetch, and React Native's own networking.
+      const one = await (await fetch(`${HOST}/upload`, { method: "POST", body: form() })).json() as { bytes: number };
+      const two = await new Promise<{ bytes: number }>((resolve, reject) => {
+        const request = new XMLHttpRequest();
+        request.onload = () => resolve(JSON.parse(request.responseText));
+        request.onerror = () => reject(new Error("the second upload failed"));
+        request.open("POST", `${HOST}/upload`);
+        request.send(form());
+      });
       const bytes = (result.base64.length / 4) * 3 - (result.base64.match(/=*$/)?.[0].length ?? 0);
-      say(`${result.width}x${result.height} ${result.type.slice(6)} ${result.state.shapes.map((shape) => shape.kind + ("text" in shape ? `(${shape.text})` : "")).join("+") || "no marks"} ${answer.bytes === bytes ? "upload whole" : `upload ${answer.bytes} of ${bytes}`}`);
+      say(`${result.width}x${result.height} ${result.type.slice(6)} ${result.state.shapes.map((shape) => shape.kind + ("text" in shape ? `(${shape.text})` : "")).join("+") || "no marks"} ${one.bytes === bytes && two.bytes === bytes ? "uploads whole" : `uploads ${one.bytes} and ${two.bytes} of ${bytes}`}`);
     } catch (error) { say(`error: ${(error as Error).message}`); }
   }
   /** A photo in the phone's own storage, as an image picker or the camera leaves it. */

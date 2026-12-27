@@ -17,7 +17,7 @@ appId: im.snapapp.markuptest
 - waitForAnimationToEnd: { timeout: 3000 }
 - takeScreenshot: out/3-typing
 - tapOn: "Done"
-- extendedWaitUntil: { visible: "Result: 1200x1600 jpeg arrow\\+text\\(Leak here\\) upload whole", timeout: 60000 }
+- extendedWaitUntil: { visible: "Result: 1200x1600 jpeg arrow\\+text\\(Leak here\\) uploads whole", timeout: 60000 }
 - waitForAnimationToEnd: { timeout: 3000 }
 - takeScreenshot: out/4-result
 # The finished picture again, cropped to a square and made small.
@@ -26,7 +26,7 @@ appId: im.snapapp.markuptest
 - waitForAnimationToEnd: { timeout: 3000 }
 - takeScreenshot: out/5-crop
 - tapOn: "Done"
-- extendedWaitUntil: { visible: "Result: 512x512 jpeg no marks upload whole", timeout: 60000 }
+- extendedWaitUntil: { visible: "Result: 512x512 jpeg no marks uploads whole", timeout: 60000 }
 # From a web address, and Cancel.
 - tapOn: "Open web"
 - extendedWaitUntil: { visible: "Cancel", timeout: 60000 }
@@ -41,7 +41,7 @@ appId: im.snapapp.markuptest
 - swipe: { start: "30%,40%", end: "65%,55%", duration: 500 }
 - takeScreenshot: out/6-big
 - tapOn: "Done"
-- extendedWaitUntil: { visible: "Result: 3024x4032 jpeg box upload whole", timeout: 90000 }
+- extendedWaitUntil: { visible: "Result: 3024x4032 jpeg box uploads whole", timeout: 90000 }
 - tapOn: "Open missing"
 - extendedWaitUntil: { visible: "Result: error: The picture could not be read.*missing.jpg", timeout: 30000 }
 - takeScreenshot: out/7-missing

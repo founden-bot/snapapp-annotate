@@ -59,7 +59,7 @@
     "test": "node test/run.mjs"
   },
   "dependencies": {
-    "snapapp-annotate": "^1.4.2"
+    "snapapp-annotate": "^1.4.3"
   },
   "peerDependencies": {
     "react": ">=18.0.0",

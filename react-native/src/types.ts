@@ -4,8 +4,10 @@ export type { AnnotationState, RedactStyle, Shape, Strings, Tool } from "snapapp
 
 /** The finished picture. */
 export interface MarkupResult {
-  /** A `data:` address of the picture: works in `<Image source={{ uri }} />` and as the `uri` of a file in FormData. */
+  /** A `data:` address of the picture: works in `<Image source={{ uri }} />`. */
   uri: string;
+  /** The picture as a file to upload: `form.append("photo", result.file)`. Works with Expo's `fetch`, React Native's own, XMLHttpRequest and in a browser. */
+  file: Blob;
   /** The same picture as base64, without the `data:` part, to write to a file. */
   base64: string;
   type: "image/png" | "image/jpeg" | "image/webp";
