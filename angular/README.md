@@ -120,6 +120,20 @@ await this.markup.open(original, { state });
 
 The common ones: `tools`, `colors`, `cropRatio` (`"1:1"` for a profile picture), `output` (`{ type, quality, maxWidth, maxHeight }`), `language`, `strings`, `theme`, `licenseKey`. [All of them](https://snapapp.im/annotate/docs).
 
+## Compared
+
+Image editors for Angular, with prices as their makers showed them on December 27, 2026. We make the last one.
+
+| Editor | Made for | Price |
+| --- | --- | --- |
+| Syncfusion Image Editor | Photo editing with filters and frames, in a suite of more than 1,600 components | $1,199 a year per developer for the suite. Free under $1 million in revenue with at most 5 developers and 10 employees |
+| Pintura | Photo editing with filters and stickers | €749 a year per developer |
+| marker.js 3 | Arrows, measurements and callouts, no crop. You write the Angular part | Free with a logo, or $499 once |
+| ngx-image-cropper | Cropping and turning only | Free (MIT) |
+| ngx-image-markup | Marking up, cropping and covering photos and screenshots. No filters or stickers | Free with a mark, or $199 once per app |
+
+[Ten JavaScript editors compared, with their sizes](https://snapapp.im/blog/javascript-image-annotation-libraries)
+
 ## License
 
 The component is MIT. The editor in it is [SnapApp Annotate](https://snapapp.im/annotate), which is free in any product, commercial ones too, as long as its small SnapApp mark stays in the editor. The finished pictures never have a mark. A license removes it, paid once:

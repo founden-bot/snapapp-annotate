@@ -147,6 +147,19 @@ They go in `useImageMarkup(options)` for every picture, in `markup(image, option
 - Phones short of memory sometimes close a WebView. The editor then opens again by itself with everything that was drawn.
 - React Native 0.74 or later, on the new and the old architecture. Tested on Android 14 and 16 and on iOS 26 with a real build of every change.
 
+## Compared
+
+Photo editors for React Native, with prices as their makers showed them on December 27, 2026. We make the last one.
+
+| Editor | Made for | Price |
+| --- | --- | --- |
+| Pintura | Photo editing with filters and stickers, also in a WebView | €749 a year per developer |
+| IMG.LY CreativeEditor SDK | A full design tool with templates | From their sales team |
+| react-native-photo-editor, @baronha/react-native-photo-editor | Native photo editing. Last releases in February 2022 and January 2023 | Free |
+| react-native-image-markup | Marking up, cropping and covering photos. No filters or stickers | Free with a mark, or $199 once per app |
+
+[All ten we looked at](https://snapapp.im/blog/react-native-image-annotation-photo-editor-libraries)
+
 ## License
 
 The component is MIT. The editor in it is [SnapApp Annotate](https://snapapp.im/annotate), which is free in any app, commercial ones too, as long as its small SnapApp mark stays in the editor. The finished pictures never have a mark. A license removes it, paid once:
