@@ -14,6 +14,8 @@ printf 'gem "simple_form"\ngem "rails_image_annotation", path: "%s"\n' "$here" >
 [ "$v" = 7.0 ] && echo 'gem "concurrent-ruby", "< 1.3.5"' >> Gemfile
 bundle install --quiet
 cp -R "$here/test/app/." .
+# Rails before 8 lets two jobs that write to SQLite at the same time fail (SQLite3::BusyException), Active Storage's own among them: one after another here.
+case "$v" in 7.*) ruby -pi -e 'puts $_; $_ = "  config.active_job.queue_adapter = :inline\n" if $_.start_with?("Rails.application.configure do"); $_ = "" unless $_.include?("queue_adapter = :inline")' config/environments/development.rb ;; esac
 bin/rails active_storage:install
 bin/rails generate migration CreateTickets title:string
 bin/rails db:migrate
