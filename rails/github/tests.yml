@@ -28,4 +28,4 @@ jobs:
       - run: |
           cp test/press.mjs "$RUNNER_TEMP/press/press.mjs"
           (cd "$RUNNER_TEMP/app" && bin/rails server -p 8111 -b 127.0.0.1 > "$RUNNER_TEMP/rails.log" 2>&1 &)
-          sleep 8; node "$RUNNER_TEMP/press/press.mjs" http://127.0.0.1:8111 ${{ matrix.engine }} || { tail -40 "$RUNNER_TEMP/rails.log"; exit 1; }
+          sleep 8; node "$RUNNER_TEMP/press/press.mjs" http://127.0.0.1:8111 ${{ matrix.engine }} || { grep -a -A3 "PurgeJob\|Busy\|locked" "$RUNNER_TEMP/rails.log" | cut -c1-240 | head -60; tail -40 "$RUNNER_TEMP/rails.log"; exit 1; }
