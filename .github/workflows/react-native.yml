@@ -57,7 +57,8 @@ jobs:
         working-directory: react-native/test/phone
       - run: npx tsc --ignoreConfig --noEmit --jsx react-jsx --module esnext --moduleResolution bundler --target es2022 --strict --skipLibCheck App.tsx
         working-directory: react-native/test/phone
-      - run: npx expo prebuild --platform android --no-install && cd android && ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q
+      # Twice more when a download fails: the plugin servers do not always answer.
+      - run: npx expo prebuild --platform android --no-install && cd android && for try in 1 2 3; do ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q && exit 0; sleep 10; done; exit 1
         working-directory: react-native/test/phone
       - run: curl -fsSL https://get.maestro.mobile.dev | bash
       - uses: ReactiveCircus/android-emulator-runner@v2
@@ -92,9 +93,13 @@ jobs:
       - run: |
           PHONE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([p['udid'] for k in sorted(d) if 'iOS' in k for p in d[k] if p['name'].startswith('iPhone')][-1])")
           xcrun simctl boot "$PHONE"; echo "PHONE=$PHONE" >> $GITHUB_ENV
-      - run: npx expo prebuild --platform ios && cd ios && xcodebuild -workspace *.xcworkspace -scheme Markuptest -configuration Release -sdk iphonesimulator -destination "id=$PHONE" -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
+      - run: npx expo prebuild --platform ios && cd ios && xcodebuild -workspace *.xcworkspace -scheme Markuptest -configuration Release -sdk iphonesimulator -destination "id=$PHONE" -derivedDataPath build CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -quiet
         working-directory: react-native/test/phone
       - run: curl -fsSL https://get.maestro.mobile.dev | bash
+      - run: tar -czf app.tgz -C ios/build/Build/Products/Release-iphonesimulator Markuptest.app
+        working-directory: react-native/test/phone
+      - uses: actions/upload-artifact@v7
+        with: { name: iphone-app, path: react-native/test/phone/app.tgz, retention-days: 3 }
       - run: ./run.sh ios/build/Build/Products/Release-iphonesimulator/Markuptest.app
         working-directory: react-native/test/phone
       - uses: actions/upload-artifact@v7

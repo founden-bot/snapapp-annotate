@@ -1,6 +1,9 @@
 /** What the app and the editor's page say to each other. A picture travels as base64 in parts, so no single message is huge. */
-import type { AnnotationState } from "snapapp-annotate";
+import type { AnnotationState, Tool } from "snapapp-annotate";
 import type { MarkupOptions } from "./types";
+
+/** All the tools, the most used first: a phone shows about eight of them, the rest are a swipe away. */
+export const TOOLS: Tool[] = ["select", "arrow", "text", "box", "step", "redact", "crop", "pen", "highlight", "ellipse", "line", "spotlight"];
 
 /** A multiple of 4, so every part can be decoded by itself. */
 export const PART = 512 * 1024;

@@ -120,7 +120,7 @@ They go in `useImageMarkup(options)` for every picture, in `markup(image, option
 
 | Option | What it does | Default |
 | --- | --- | --- |
-| `tools` | The tools to offer, in this order: `select`, `arrow`, `line`, `box`, `ellipse`, `pen`, `highlight`, `text`, `step`, `redact`, `spotlight`, `crop` | all of them |
+| `tools` | The tools to offer, in this order: `select`, `arrow`, `text`, `box`, `step`, `redact`, `crop`, `pen`, `highlight`, `ellipse`, `line`, `spotlight` | all of them |
 | `tool` | The tool that is ready at the start | the first drawing tool |
 | `colors`, `color` | The colors to offer, and the one that is ready | eight colors, red |
 | `size` | Line and letter size at the start, 1 to 4 | `2` |
