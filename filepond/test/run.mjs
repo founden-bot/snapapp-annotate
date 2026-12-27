@@ -92,6 +92,18 @@ const tests = {
     await tab.evaluate(() => pond.getFile().edit()); await ready(tab); await press(tab, "Done"); await settled(tab); assert.deepEqual(await tab.evaluate(async () => [await size(), pond.getFile().filename]), [[600, 400], "photo.png"]);
     await start(tab, { options: { disabled: true } }); await tab.evaluate(() => pond.getFile().edit()); await tab.waitForTimeout(300); assert.equal(await dialog(tab).count(), 0);
   },
+  "a stored picture is left in the store, or taken off it before the new one comes": async (tab) => {
+    for (const removed of [false, true]) {
+      await start(tab, { options: { imageEditorRemoveStored: removed } });
+      await tab.evaluate(async () => {
+        const blob = pond.getFile().file; pond.removeFiles(); window.told = [];
+        pond.setOptions({ server: { load: (id, load) => load(new File([blob], "stored.jpg", { type: "image/jpeg" })), remove: (id, load) => { told.push(`remove ${id}`); load(); }, process: (field, file, metadata, load) => { told.push("send"); load("new"); } } });
+        document.addEventListener("FilePond:editimage", (event) => told.push(`edit ${event.detail.file.name}`)); await pond.addFile("stored-1", { type: "local" });
+      });
+      await tab.waitForTimeout(700); await pencil(tab).click(); await ready(tab); await press(tab, "Crop 1:1"); await press(tab, "Done"); await settled(tab); await tab.waitForFunction(() => pond.getFile()?.serverId === "new");
+      assert.deepEqual(await tab.evaluate(async () => [told, pond.getFiles().length, await size()]), [["edit stored.jpg", ...(removed ? ["remove stored-1"] : []), "send"], 1, [400, 400]]); await tab.goto(tab.url());
+    }
+  },
   "no pencil on a file that is not a picture, and none when switched off": async (tab) => {
     await start(tab, { names: ["notes.txt"], type: "text/plain" }); assert.equal(await pencil(tab).count(), 0);
     await start(tab, { options: { allowImageEditor: false } }); assert.equal(await pencil(tab).count(), 0);

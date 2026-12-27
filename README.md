@@ -8,7 +8,7 @@ A screenshot and image editor for your own web app. Your users mark up a picture
 - **Redaction that cannot be worked back.** A covered card number is not in the finished picture in any form. [How that works](#redaction)
 - **Nothing leaves the browser.** The editor makes no network requests, and runs under the strictest Content-Security-Policy.
 - **For everyone who uses your product.** Mouse, touch, pen and keyboard, light and dark, 24 languages including Arabic and Hebrew.
-- **JavaScript, React, Vue, Angular, Blazor, or a web component** for Svelte and plain HTML. TypeScript types included.
+- **JavaScript, React, Vue, Angular, Blazor, Laravel Filament, or a web component** for Svelte and plain HTML. TypeScript types included.
 
 [Try it](https://snapapp.im/annotate) · [Interactive Playground](https://snapapp.im/annotate#playground) · [Documentation](https://snapapp.im/annotate/docs) · [Commercial License ($199 once)](https://snapapp.im/annotate#license)
 
@@ -169,6 +169,18 @@ if (result is not null) await blobs.UploadAsync("photo.png", result.OpenRead());
 ```
 
 [Blazor.ImageEditor](https://www.nuget.org/packages/Blazor.ImageEditor) is a package of its own for Blazor Server, WebAssembly and Blazor Web Apps, with a service and an `<ImageEditor>` component. No script tag and no npm. [Its README](blazor/README.md)
+
+## Laravel Filament (3, 4 and 5)
+
+```sh
+composer require snapapp/filament-image-annotation
+```
+
+```php
+ImageAnnotation::make('screenshot')->disk('public')->directory('screenshots')
+```
+
+[snapapp/filament-image-annotation](https://packagist.org/packages/snapapp/filament-image-annotation) is Filament's own `FileUpload` with a pencil on every picture, for panels, action windows and Livewire forms. No npm and no build step. [Its README](filament/README.md)
 
 ## Svelte, plain HTML
 

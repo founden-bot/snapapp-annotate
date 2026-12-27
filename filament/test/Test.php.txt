@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Filament\Pages;
+
+use Filament\Actions\Action;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use __FORMNS__;
+use Filament\Pages\Page;
+use SnapApp\FilamentImageAnnotation\ImageAnnotation;
+
+class Test extends Page implements HasForms
+{
+    use InteractsWithForms;
+
+    protected __VIEW__ $view = 'test';
+    public ?array $data = [];
+
+    public static function kept(string $name): array { $f = storage_path("app/$name.json"); return is_file($f) ? json_decode(file_get_contents($f), true) : []; }
+
+    public function mount(): void { app()->setLocale(request('lang', 'en')); $this->form->fill(self::kept('state')); }
+
+    public function form(__FORM__ $form): __FORM__
+    {
+        return $form->__SET__([
+            ImageAnnotation::make('shot')->disk('public')->visibility('public')->directory('shots')->screenCapture(),
+            ImageAnnotation::make('photos')->disk('public')->visibility('public')->directory('photos')->multiple()->annotationTools(['box', 'redact', 'crop'])->annotationOptions(['strings' => ['done' => "Let's keep it"]]),
+            ImageAnnotation::make('first')->disk('public')->openEditorOnAdd(),
+            ImageAnnotation::make('off')->disk('public')->annotatable(false),
+            FileUpload::make('plain')->disk('public')->image(),
+        ])->statePath('data');
+    }
+
+    public function save(): void { file_put_contents(storage_path('app/state.json'), json_encode($this->form->getState())); $this->js('window.saved = (window.saved || 0) + 1'); }
+
+    protected function getHeaderActions(): array
+    {
+        return [Action::make('report')->label('Report')->__SET2__([TextInput::make('title'), ImageAnnotation::make('picture')->disk('public')->directory('modal')])
+            ->action(fn (array $data) => file_put_contents(storage_path('app/modal.json'), json_encode($data)))];
+    }
+}

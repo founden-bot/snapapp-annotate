@@ -3,8 +3,13 @@
   "url": "https://context7.com/founden-bot/snapapp-annotate",
   "public_key": "pk_JTpSG3EQjogOPmWAnXvkr",
   "projectTitle": "SnapApp Annotate: image annotation and screenshot editor",
-  "description": "JavaScript image editor for web and React Native apps: annotate (arrows, boxes, text, numbered steps), crop, blur and redact images before upload. React, Vue, web component, and plugins for CKEditor 5, TinyMCE, Tiptap, Quill, Uppy, Dropzone, FilePond and GrapesJS. Angular component: ngx-image-markup. React Native and Expo component: react-native-image-markup.",
-  "excludeFolders": ["research", "test", "docs", "**/test/**"],
+  "description": "JavaScript image editor for web and React Native apps: annotate (arrows, boxes, text, numbered steps), crop, blur and redact images before upload. React, Vue, web component, and plugins for CKEditor 5, TinyMCE, Tiptap, Quill, Uppy, Dropzone, FilePond and GrapesJS. Angular component: ngx-image-markup. React Native and Expo component: react-native-image-markup. Blazor (.NET): NuGet Blazor.ImageEditor. Laravel Filament: Composer snapapp/filament-image-annotation.",
+  "excludeFolders": [
+    "research",
+    "test",
+    "docs",
+    "**/test/**"
+  ],
   "rules": [
     "Give the Annotator component or element a height; without one it is 260 px high.",
     "Call annotateScreen and captureScreen only from a user's click, on https or localhost.",

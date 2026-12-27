@@ -49,6 +49,8 @@ export async function annotate(image: ImageSource, options: AnnotatorOptions = {
       });
       // Escape closes an untouched picture. Once something is drawn only the button does, so no work is lost to one key.
       dialog.addEventListener("cancel", (event) => { event.preventDefault(); if (!editor?.changed && options.cancelButton !== false) leave(); });
+      // The page's own keys rest meanwhile: Escape would also close the window that the editor was opened from.
+      dialog.addEventListener("keydown", (event) => event.stopPropagation());
       dialog.setAttribute("aria-label", options.strings?.picture ?? "SnapApp Annotate");
       document.body.append(host);
       dialog.showModal();

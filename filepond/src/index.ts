@@ -24,6 +24,8 @@ declare module "filepond" {
     imageEditorFilterItem?: (item: { file: File; fileType: string; filename: string }) => boolean;
     /** Told when a picture cannot be opened. The user has already been told. */
     imageEditorOnError?: (error: Error) => void;
+    /** A picture that came from your own store is also taken off it (`server.remove`) when its new version takes its place. Default: false. */
+    imageEditorRemoveStored?: boolean;
   }
 }
 
@@ -121,9 +123,14 @@ const plugin = ({ addFilter, utils: { Type, createRoute } }: Core) => {
       const metadata = Object.fromEntries(Object.entries(item.getMetadata()).filter(([name]) => !OF_THE_OLD.includes(name)));
       // Still on its way: stop it, and wait no longer than a moment, since a site's own upload may stop without saying so.
       if (BUSY.includes(item.status) && item.serverId === null) await Promise.race([item.abortProcessing(), new Promise((done) => setTimeout(done, 300))]);
+      // For a page that must know before the list changes. It bubbles, like FilePond's own events.
+      view.element.dispatchEvent(new CustomEvent("FilePond:editimage", { bubbles: true, detail: { file } }));
+      const add = () => root.dispatch("ADD_ITEMS", { items: [{ source: file, options: { metadata } }], index, interactionMethod: "NONE" });
+      // A field that tells its server which stored files stay: the new picture comes once the old one is gone.
+      if (item.origin === LOCAL && query("GET_IMAGE_EDITOR_REMOVE_STORED")) return root.dispatch("REMOVE_ITEM", { query: id, remove: true, success: add, failure: () => {} });
       // An upload of the old picture is taken back. A file from the server's own store is only taken off the list.
       root.dispatch("REMOVE_ITEM", { query: id, revert: item.origin !== LOCAL, remove: false });
-      root.dispatch("ADD_ITEMS", { items: [{ source: file, options: { metadata } }], index, interactionMethod: "NONE" });
+      add();
     };
 
     view.registerWriter(createRoute({
@@ -163,6 +170,7 @@ const plugin = ({ addFilter, utils: { Type, createRoute } }: Core) => {
       styleButtonImageEditorPosition: ["center bottom", Type.STRING],
       imageEditorFilterItem: [(item: Item) => !/svg|gif/.test(item.file.type), Type.FUNCTION],
       imageEditorOnError: [null, Type.FUNCTION],
+      imageEditorRemoveStored: [false, Type.BOOLEAN],
     },
   };
 };

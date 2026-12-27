@@ -1,5 +1,9 @@
 # Changes
 
+## 1.4.8
+
+- Escape in the editor over a page no longer reaches that page. A window that the editor was opened from, such as a form in a pop-up, used to close with it.
+
 ## 1.4.7
 
 - The types load in projects with `"moduleResolution": "node16"` or `"nodenext"`. No change to the editor.

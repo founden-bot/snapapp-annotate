@@ -83,6 +83,7 @@ They go beside FilePond's own options.
 | `imageEditorLabel` | What a screen reader says for the pencil | "Edit image" |
 | `styleButtonImageEditorPosition` | Where the pencil stands on a preview, such as `"right bottom"` | `"center bottom"` |
 | `imageEditorFilterItem` | `(item) => boolean`. Which files get a pencil | every image but SVG and GIF |
+| `imageEditorRemoveStored` | Calls `server.remove` for a picture that came from your own store (`type: "local"`) when its new version takes its place | `false` |
 | `imageEditorOnError` | `(error) => void`. Called when a picture cannot be opened. The user has already been told | |
 | `allowImageEditor` | Switches the plugin on or off | `true` |
 

@@ -310,6 +310,9 @@ async function engineRun(name) {
       await start(); await page.waitForTimeout(150); await shot("dialog");
       await page.keyboard.press("Escape"); await page.waitForFunction(() => window.answer !== undefined); assert.equal(await page.evaluate(() => window.answer), null);
       assert.equal(await page.evaluate(() => document.activeElement.id), "open");
+      await page.evaluate(() => { window.heard = []; document.addEventListener("keydown", (event) => heard.push(event.key)); }); await start(); await page.waitForTimeout(150);
+      await page.keyboard.press("Escape"); await page.waitForFunction(() => window.answer !== undefined); await page.keyboard.press("x");
+      assert.deepEqual(await page.evaluate(() => heard), ["x"], "a window behind the editor heard its Escape");
       await start(); await page.waitForTimeout(150);
       await page.mouse.move(400, 300); await page.mouse.down(); await page.mouse.move(600, 420, { steps: 4 }); await page.mouse.up();
       await page.keyboard.press("Escape"); await page.keyboard.press("Escape"); await page.waitForTimeout(100);
