@@ -1,5 +1,5 @@
 /** What flow.yaml presses: the published package in a real app. Every answer is written on the screen, where the flow reads it. */
-import { Asset } from "expo-asset";
+import { File, Paths } from "expo-file-system";
 import { useState } from "react";
 import { Image, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
@@ -26,7 +26,8 @@ export default function App() {
       say(`${result.width}x${result.height} ${result.type.slice(6)} ${result.state.shapes.map((shape) => shape.kind + ("text" in shape ? `(${shape.text})` : "")).join("+") || "no marks"} ${answer.bytes === bytes ? "upload whole" : `upload ${answer.bytes} of ${bytes}`}`);
     } catch (error) { say(`error: ${(error as Error).message}`); }
   }
-  const file = async () => { const [asset] = await Asset.loadAsync(require("./photo.jpg")); return asset!.localUri!; };
+  /** A photo in the phone's own storage, as an image picker or the camera leaves it. */
+  const file = async () => { const at = new File(Paths.cache, "photo.jpg"); if (!at.exists) await File.downloadFileAsync(`${HOST}/photo.jpg`, at); return at.uri; };
   const buttons: [string, () => void][] = [
     ["Open file", async () => open(await file())],
     ["Open web", () => open(`${HOST}/photo.jpg`)],

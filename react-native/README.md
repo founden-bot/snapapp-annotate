@@ -52,7 +52,7 @@ export function AddPhoto({ onPhoto }: { onPhoto: (uri: string) => void }) {
 
 `markup(image)` opens the editor over the whole screen. It answers with the finished picture, or with `null` when the user cancels. Put `editor` anywhere in what your component draws: it shows nothing until the editor opens.
 
-The picture can be a file, content or web address (what an image picker or a camera gives you), a `data:` address, or `{ base64 }`. For a picture bundled with `require()`, take its `localUri` from `expo-asset` first.
+The picture can be a file, content or web address (what an image picker or a camera gives you), a `data:` address, or `{ base64 }`. A picture built into the app with `require()` has no address of its own in an Android release build: give that one as `{ base64 }`.
 
 ## What you get back
 

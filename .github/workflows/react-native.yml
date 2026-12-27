@@ -2,7 +2,7 @@ name: React Native
 # react-native-image-markup in browser engines, then the packed package in a real Expo app on Android and iPhone.
 on:
   push:
-    branches: [main, react-native-package]
+    branches: [main, "react-native-package*"]
     paths: ["react-native/**", ".github/workflows/react-native.yml"]
   pull_request:
     paths: ["react-native/**"]

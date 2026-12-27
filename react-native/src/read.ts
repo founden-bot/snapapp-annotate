@@ -25,4 +25,4 @@ export function readPicture(image: string | { uri: string } | { base64: string }
   });
 }
 
-function fail(uri: string): never { throw new Error(`"${uri.slice(0, 100)}" is no address of a picture. For a picture bundled with your app, load it with expo-asset and give its localUri.`); }
+function fail(uri: string): never { throw new Error(`"${uri.slice(0, 100)}" is not the address of a picture. A picture built into the app with require() has none on Android: give it as { base64 }.`); }

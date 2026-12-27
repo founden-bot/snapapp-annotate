@@ -4,7 +4,7 @@ This package has two parts.
 
 ## The component: MIT
 
-Everything in this folder of the repository, and in the published package every file except the editor's own code inside `dist/page-html.js`.
+Everything in this folder of the repository, and in the published package every file except the editor's own code inside `dist/index.js`.
 
 Copyright (c) 2026 O-mega Enterprise, Inc.
 
@@ -16,4 +16,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## The editor: SnapApp Annotate License
 
-The component shows the editor of the package `snapapp-annotate`: on the web it installs that package beside itself, and for iOS and Android `dist/page-html.js` holds the same editor. The editor is free in any app, commercial ones too, as long as its SnapApp mark stays visible. A license key removes the mark. Its full license: https://github.com/founden-bot/snapapp-annotate/blob/main/LICENSE.md
+The component shows the editor of the package `snapapp-annotate`: on the web it installs that package beside itself, and for iOS and Android `dist/index.js` holds the same editor. The editor is free in any app, commercial ones too, as long as its SnapApp mark stays visible. A license key removes the mark. Its full license: https://github.com/founden-bot/snapapp-annotate/blob/main/LICENSE.md

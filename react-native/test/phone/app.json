@@ -7,6 +7,6 @@
     "userInterfaceStyle": "automatic",
     "ios": { "bundleIdentifier": "im.snapapp.markuptest", "infoPlist": { "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true, "NSAllowsArbitraryLoads": true } } },
     "android": { "package": "im.snapapp.markuptest" },
-    "assetBundlePatterns": ["*.jpg"]
+    "plugins": ["./http.js"]
   }
 }
