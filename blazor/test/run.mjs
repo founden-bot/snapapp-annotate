@@ -29,7 +29,8 @@ if (kind === "server") {
 }
 const browser = await playwright[engine].launch({ ...(engine === "chromium" ? { args: ["--auto-accept-this-tab-capture"], ...(process.env.CHROME ? { channel: "chrome" } : {}) } : {}) });
 const page = await browser.newPage({ viewport: { width: 1100, height: 1000 } }), errors = []; page.setDefaultTimeout(8000);
-page.on("pageerror", (e) => errors.push(String(e))); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+page.on("pageerror", (e) => errors.push(String(e))); // Chrome complains about the "unload" that Blazor's own script used until .NET 10.
+page.on("console", (m) => { if (m.type() === "error" && !/unload is not allowed/.test(m.text())) errors.push(m.text()); });
 const test = async (name, run) => { try { await run(); console.log("  ok  ", name); } catch (e) { console.log("  FAIL", name, "\n", String(e.message ?? e).slice(0, 400), errors.map((x) => x.slice(0, 300)), said.slice(-6).join("").slice(0, 900)); process.exitCode = 1; } };
 const says = (id, text) => page.waitForFunction(([i, t]) => document.getElementById(i)?.textContent === t, [id, text]).catch(async () => assert.equal(await page.textContent(`#${id}`), text));
 const drag = async (within, from, to) => { const b = await within.locator("canvas").first().boundingBox(); const at = ([x, y]) => [b.x + b.width * x, b.y + b.height * y]; await page.mouse.move(...at(from)); await page.mouse.down(); await page.mouse.move(...at(to), { steps: 12 }); await page.mouse.up(); };
