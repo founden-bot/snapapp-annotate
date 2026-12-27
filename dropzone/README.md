@@ -2,7 +2,7 @@
 
 Crop, rotate, annotate and safely redact images before upload in **Dropzone** (v5 and v6) and **`react-dropzone`** (React 18 and 19) using SnapApp Annotate.
 
-Live demo: [snapapp.im/annotate/dropzone](https://snapapp.im/annotate/dropzone)
+[Live demo](https://snapapp.im/annotate/dropzone) · [Commercial License ($199 once)](https://snapapp.im/annotate/dropzone#license) · [Setup guide](https://snapapp.im/blog/dropzone-react-dropzone-image-editor) · [Interactive Playground](https://snapapp.im/annotate#playground)
 
 ## Install
 
@@ -99,4 +99,4 @@ The key goes in this package's own options:
 { editor: { licenseKey: "SA1…" } }
 ```
 
-[Get a license](https://snapapp.im/annotate#license). Questions: hello@snapapp.im
+[Get a license or download the 1-page Security & Procurement Brief PDF](https://snapapp.im/annotate/dropzone#license). Questions: hello@snapapp.im
