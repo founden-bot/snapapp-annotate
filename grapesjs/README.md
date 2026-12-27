@@ -12,7 +12,7 @@ An image editor for the pictures in your [GrapesJS](https://grapesjs.com) page o
 
 It does what [grapesjs-tui-image-editor](https://github.com/GrapesJS/tui-image-editor) did, without TOAST UI Image Editor, whose repository is archived. [How to move over](#coming-from-grapesjs-tui-image-editor)
 
-[Try the editor](https://snapapp.im/annotate/grapesjs) · [License](#license)
+[Try the editor](https://snapapp.im/annotate/grapesjs) · [Open in StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/grapesjs-studio) · [Commercial License ($199 once)](https://snapapp.im/annotate/grapesjs#license) · [Migration guide](https://snapapp.im/blog/grapesjs-tui-image-editor-alternative)
 
 ## Install
 
@@ -114,4 +114,4 @@ The plugin is MIT. The editor in it is [SnapApp Annotate](https://snapapp.im/ann
 imageEditor(editor, { editor: { licenseKey: "SA1…" } });
 ```
 
-[Get a license](https://snapapp.im/annotate#license). Questions: hello@snapapp.im
+[Get a license or download the 1-page Security & Procurement Brief PDF](https://snapapp.im/annotate/grapesjs#license). Questions: hello@snapapp.im
