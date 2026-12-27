@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mark up screenshots in a help desk ticket</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/src/page.css">
+  </head>
+  <body>
+    <main>
+      <h1>Where do I change the region?</h1>
+      <ol id="thread">
+        <li>
+          <b>Maria, customer</b>
+          <p>Our files should stay in the US. This is all I see.</p>
+          <figure><img src="/sample.png" alt="The customer's screenshot"><button type="button" class="mark">Mark up in reply</button></figure>
+        </li>
+      </ol>
+      <form id="reply">
+        <label for="text">Reply</label>
+        <textarea id="text" rows="4" placeholder="Write, or paste a screenshot"></textarea>
+        <div id="pictures" aria-live="polite"></div>
+        <p role="alert" id="problem" hidden></p>
+        <div class="buttons">
+          <button type="button" id="screen">Take a screenshot</button>
+          <label class="file">Add a picture<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label>
+          <button type="submit">Send</button>
+        </div>
+      </form>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

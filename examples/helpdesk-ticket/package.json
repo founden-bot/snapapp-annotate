@@ -1,0 +1,16 @@
+{
+  "name": "snapapp-annotate-example-helpdesk-ticket",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "vite"
+  },
+  "dependencies": {
+    "snapapp-annotate": "^1.4.8"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

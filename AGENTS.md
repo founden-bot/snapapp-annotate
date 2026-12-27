@@ -35,6 +35,6 @@ Rules that matter:
 - A picture from another origin needs CORS headers there; else fetch it on your server and pass the `Blob`.
 - The free edition shows a small SnapApp mark in the editor. Do not hide it with code or CSS; `licenseKey` removes it (https://snapapp.im/annotate#license).
 
-Runnable apps (React upload field, Uppy, CKEditor 5): https://github.com/founden-bot/snapapp-annotate/tree/main/examples. A bug report button with a server handler for Jira, Linear and GitHub: https://github.com/founden-bot/self-hosted-bug-report-widget
+Runnable apps (help desk ticket, React upload field, Uppy, CKEditor 5): https://github.com/founden-bot/snapapp-annotate/tree/main/examples. A bug report button with a server handler for Jira, Linear and GitHub: https://github.com/founden-bot/self-hosted-bug-report-widget
 
 Full documentation: README.md, or https://snapapp.im/annotate/docs

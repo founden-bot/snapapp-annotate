@@ -1,0 +1,19 @@
+body { margin: 0; background: #f6f7f9; color: #16181d; font: 16px/1.55 system-ui, sans-serif }
+main { max-width: 720px; margin: 0 auto; padding: 32px 20px }
+h1 { font-size: 26px; line-height: 1.2 }
+#thread { list-style: none; margin: 0; padding: 0 }
+#thread li, #reply { margin-top: 16px; padding: 18px; border: 1px solid #dfe3e9; border-radius: 14px; background: #fff }
+#thread p { margin: 4px 0 0; white-space: pre-wrap }
+figure { margin: 12px 0 0 }
+figure img { display: block; max-width: 100%; border: 1px solid #dfe3e9; border-radius: 10px }
+label[for] { display: block; font-weight: 600 }
+textarea { box-sizing: border-box; width: 100%; margin-top: 6px; padding: 10px; border: 1px solid #c9cfd8; border-radius: 10px; font: inherit }
+#pictures { display: flex; flex-wrap: wrap; gap: 12px }
+#pictures figure { width: 160px }
+button, .file { padding: 8px 14px; border: 1px solid #c9cfd8; border-radius: 10px; background: #fff; font: inherit; cursor: pointer }
+figure button { margin-top: 8px }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0 }
+.file:focus-within, button:focus-visible { outline: 2px solid #0075de; outline-offset: 2px }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px }
+button[type=submit] { margin-left: auto; border-color: #0075de; background: #0075de; color: #fff }
+[role=alert] { color: #b3261e }

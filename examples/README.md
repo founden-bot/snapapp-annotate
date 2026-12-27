@@ -1,9 +1,10 @@
 # Examples
 
-Eleven small apps you can run as they are. Each web app made with Vite has an upload route built into its `vite.config.js`, so the whole way works without a server of yours.
+Twelve small apps you can run as they are. Each web app made with Vite has an upload route built into its `vite.config.js`, so the whole way works without a server of yours.
 
 | Example | What it shows | Open in the browser |
 | --- | --- | --- |
+| [`helpdesk-ticket`](helpdesk-ticket) | A help desk ticket: paste a screenshot into a reply, take one, or mark up the customer's own picture and cover what is private. No framework | [StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/helpdesk-ticket) |
 | [`react-upload`](react-upload) | A file field whose picture is annotated and redacted before it is uploaded | [StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/react-upload) |
 | [`bug-report-qa`](bug-report-qa) | Self-hosted QA bug report widget with arrows, 1-2-3 steps, solid PII redaction, and Jira/Linear/GitHub Markdown | [StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/bug-report-qa) |
 | [`grapesjs-studio`](grapesjs-studio) | GrapesJS page & newsletter builder with in-canvas image annotation (`grapesjs-image-editor`, replaces archived TOAST UI) | [StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/grapesjs-studio) |
