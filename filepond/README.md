@@ -10,7 +10,7 @@ Lets people edit a picture before they upload it with [FilePond](https://pqina.n
 - **Nothing to change on your server.** It gets one ordinary file, already edited.
 - **Nothing from other servers.** 2 KB for the plugin and 24 KB for the editor, gzipped. 24 languages, touch and keyboard.
 
-[Try it](https://snapapp.im/annotate/filepond) · [License](#license)
+[Try it](https://snapapp.im/annotate/filepond) · [Open in StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/filepond-react) · [Commercial License ($199 once)](https://snapapp.im/annotate/filepond#license) · [Setup guide](https://snapapp.im/blog/filepond-quill-image-editor-annotations)
 
 ## Install
 
