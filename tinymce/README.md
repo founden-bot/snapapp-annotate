@@ -4,7 +4,7 @@ An image editor plugin for [TinyMCE](https://www.tiny.cloud) (v6, v7, and v8) po
 
 TinyMCE removed the open-source `imagetools` plugin in TinyMCE 6 and moved image editing to a commercial subscription. `tinymce-image-editor` brings back client-side image editing directly inside TinyMCE with crop, rotate, flip, arrows, boxes, ellipses, highlights, text, numbered steps, and real redaction that paints over sensitive text.
 
-Live demo: [snapapp.im/annotate/tinymce](https://snapapp.im/annotate/tinymce)
+[Live demo](https://snapapp.im/annotate/tinymce) · [Commercial License ($199 once)](https://snapapp.im/annotate/tinymce#license) · [Migration guide](https://snapapp.im/blog/tinymce-imagetools-alternative) · [Interactive Playground](https://snapapp.im/annotate#playground)
 
 ## Install
 
@@ -92,4 +92,4 @@ The key goes in this package's own options:
 { editor: { licenseKey: "SA1…" } }
 ```
 
-[Get a license](https://snapapp.im/annotate#license). Questions: hello@snapapp.im
+[Get a license or download the 1-page Security & Procurement Brief PDF](https://snapapp.im/annotate/tinymce#license). Questions: hello@snapapp.im
