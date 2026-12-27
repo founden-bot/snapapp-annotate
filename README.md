@@ -8,7 +8,7 @@ A screenshot and image editor for your own web app. Your users mark up a picture
 - **Redaction that cannot be worked back.** A covered card number is not in the finished picture in any form. [How that works](#redaction)
 - **Nothing leaves the browser.** The editor makes no network requests, and runs under the strictest Content-Security-Policy.
 - **For everyone who uses your product.** Mouse, touch, pen and keyboard, light and dark, 24 languages including Arabic and Hebrew.
-- **JavaScript, React, Vue, Angular, Blazor, Laravel Filament, or a web component** for Svelte and plain HTML. TypeScript types included.
+- **JavaScript, React, Vue, Angular, Blazor, Laravel Filament, Django, Rails, or a web component** for Svelte and plain HTML. TypeScript types included.
 
 [Try it](https://snapapp.im/annotate) · [Interactive Playground](https://snapapp.im/annotate#playground) · [Documentation](https://snapapp.im/annotate/docs) · [Commercial License ($199 once)](https://snapapp.im/annotate#license)
 
@@ -181,6 +181,30 @@ ImageAnnotation::make('screenshot')->disk('public')->directory('screenshots')
 ```
 
 [snapapp/filament-image-annotation](https://packagist.org/packages/snapapp/filament-image-annotation) is Filament's own `FileUpload` with a pencil on every picture, for panels, action windows and Livewire forms. No npm and no build step. [Try it](https://snapapp.im/annotate/filament) · [Its README](filament/README.md)
+
+## Django (4.2 to 6.1)
+
+```sh
+pip install django-image-annotation
+```
+
+```python
+formfield_overrides = {models.ImageField: {"widget": AdminImageAnnotation}}
+```
+
+[django-image-annotation](https://pypi.org/project/django-image-annotation/) is Django's own file input with the editor on every picture, for your forms and the admin. No migration, no npm and no build step. [Try it](https://snapapp.im/annotate/django) · [Its README](django/README.md)
+
+## Ruby on Rails (7.0 and newer)
+
+```sh
+bundle add rails_image_annotation
+```
+
+```erb
+<%= form.image_annotation_field :screenshot %>
+```
+
+[rails_image_annotation](https://rubygems.org/gems/rails_image_annotation) is an ordinary file field with the editor on every picture, for Active Storage with Propshaft or Sprockets, direct uploads and Turbo. No Node and no build step. [Try it](https://snapapp.im/annotate/rails) · [Its README](rails/README.md)
 
 ## Svelte, plain HTML
 
