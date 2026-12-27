@@ -1,6 +1,6 @@
 {
   "name": "react-native-image-markup",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Image editor for React Native and Expo: draw arrows, boxes and text on a photo, number steps, crop, rotate and redact. No native code, works in Expo Go, iOS, Android and web.",
   "keywords": [
     "react-native",

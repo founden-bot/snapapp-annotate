@@ -13,7 +13,7 @@ Ten small apps you can run as they are. Each web app has an upload route built i
 | [`uppy-react`](uppy-react) | Uppy's Dashboard with arrows, text, numbered steps and redaction behind its pencil | [StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/uppy-react) |
 | [`ckeditor5-react`](ckeditor5-react) | CKEditor 5 with an Edit image button: crop, annotate and redact without CKBox | [StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/ckeditor5-react) |
 | [`toast-ui-editor-react`](toast-ui-editor-react) | TOAST UI Editor (archived) in React 19 without its React 17 wrapper; a pasted screenshot opens for arrows, steps and redaction before it is uploaded | [StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/toast-ui-editor-react) |
-| [`expo-photos`](expo-photos) | A photo report for iOS, Android and web in Expo: take or choose a photo, mark it up, change the marks later (`react-native-image-markup`). `npx expo start`, then open it in Expo Go | |
+| [`expo-photos`](expo-photos) | A photo report for iOS, Android and web in Expo: take or choose a photo, mark it up, change the marks later (`react-native-image-markup`). `npx expo start`, then open it in Expo Go | [Expo Snack](https://snack.expo.dev/?name=Photo+report&platform=web&supportedPlatforms=ios%2Candroid%2Cweb&dependencies=react-native-image-markup%2Creact-native-webview%2Creact-native-safe-area-context%2Cexpo-image-picker&files=%7B%22App.tsx%22%3A%7B%22type%22%3A%22CODE%22%2C%22url%22%3A%22https%3A%2F%2Fraw.githubusercontent.com%2Ffounden-bot%2Fsnapapp-annotate%2Fmain%2Fexamples%2Fexpo-photos%2FApp.tsx%22%7D%7D) |
 
 ```sh
 git clone https://github.com/founden-bot/snapapp-annotate

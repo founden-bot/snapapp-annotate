@@ -3,13 +3,13 @@
 An image editor for **React Native** and **Expo**. People draw arrows, boxes and text on a photo, number the steps, crop, rotate and cover what is private, and your app gets the finished picture back.
 
 - iOS, Android and web, from one component
-- No native code of its own: works in Expo Go, and no pod or Gradle work beyond `react-native-webview`
+- No native code of its own: works in Expo Go, and no pod or Gradle work beyond `react-native-webview` and `react-native-safe-area-context`
 - Works offline. The editor is inside the package and loads nothing from the network
 - Follows the phone's light and dark mode, in 24 languages
 
 ![The editor on an iPhone: numbered steps, an arrow, words and a covered address on a photo, and the same photo while typing](https://raw.githubusercontent.com/founden-bot/snapapp-annotate/main/react-native/images/iphone-pair.png)
 
-Try it in the browser: [snapapp.im/annotate/react-native](https://snapapp.im/annotate/react-native)
+Try it: [the editor in your browser](https://snapapp.im/annotate/react-native), or [a complete example app in Expo Snack](https://snack.expo.dev/?name=Photo+report&platform=web&supportedPlatforms=ios%2Candroid%2Cweb&dependencies=react-native-image-markup%2Creact-native-webview%2Creact-native-safe-area-context%2Cexpo-image-picker&files=%7B%22App.tsx%22%3A%7B%22type%22%3A%22CODE%22%2C%22url%22%3A%22https%3A%2F%2Fraw.githubusercontent.com%2Ffounden-bot%2Fsnapapp-annotate%2Fmain%2Fexamples%2Fexpo-photos%2FApp.tsx%22%7D%7D), where you can change the code and see it run.
 
 ## Install
 
