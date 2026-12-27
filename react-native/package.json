@@ -48,6 +48,7 @@
   "files": [
     "dist/*.js",
     "dist/*.d.ts",
+    "!dist/page.d.ts",
     "LICENSE.md",
     "README.md",
     "CHANGELOG.md"

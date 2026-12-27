@@ -46,7 +46,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - run: npm install --no-audit --no-fund && npm install --no-audit --no-fund ./package.tgz
         working-directory: react-native/test/phone
-      - run: npx tsc --noEmit --jsx react-jsx --module esnext --moduleResolution bundler --target es2022 --strict --skipLibCheck App.tsx
+      - run: npx tsc --ignoreConfig --noEmit --jsx react-jsx --module esnext --moduleResolution bundler --target es2022 --strict --skipLibCheck App.tsx
         working-directory: react-native/test/phone
       - run: npx expo prebuild --platform android --no-install && cd android && ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q
         working-directory: react-native/test/phone
