@@ -10,7 +10,7 @@ Lets people edit the pictures in a [Quill](https://quilljs.com) text editor. The
 - **Works beside a module that resizes images.** The width in the text stays as it was set.
 - **Nothing from other servers.** 3 KB for the module and 24 KB for the editor, gzipped. 24 languages, touch and keyboard.
 
-[Try it](https://snapapp.im/annotate/quill) · [License](#license)
+[Try it](https://snapapp.im/annotate/quill) · [Open in StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/quill-react) · [Commercial License ($199 once)](https://snapapp.im/annotate/quill#license) · [Setup guide](https://snapapp.im/blog/filepond-quill-image-editor-annotations)
 
 ## Install
 
