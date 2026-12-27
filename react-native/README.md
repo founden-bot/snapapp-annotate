@@ -128,7 +128,7 @@ They go in `useImageMarkup(options)` for every picture, in `markup(image, option
 | `cropRatios` | The shapes offered while cropping. `[]` offers none | `["1:1", "4:3", "16:9"]` |
 | `cropRatio` | The one shape every finished picture gets, such as `"1:1"` | any |
 | `state` | Drawings to open with, from an earlier result | none |
-| `output` | `type`, `quality` (0 to 1), `maxWidth` and `scale` of the finished picture | a JPEG stays a JPEG, everything else becomes a PNG |
+| `output` | `type`, `quality` (0 to 1), `maxWidth` and `maxHeight` of the finished picture | a JPEG stays a JPEG, everything else becomes a PNG |
 | `language`, `strings` | The language of the buttons, or your own words for them | the phone's language |
 | `theme` | `"light"`, `"dark"` or `"auto"` | `"auto"` |
 | `look` | The editor's own colors and corners: `accent`, `accentText`, `background`, `panel`, `text`, `radius`, `font` | |

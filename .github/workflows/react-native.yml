@@ -14,18 +14,27 @@ defaults: { run: { working-directory: react-native } }
 jobs:
   package:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 24 }
       - run: npm install --no-audit --no-fund
       - run: npm run build
-      - run: npx playwright install --with-deps chromium webkit
-      - run: npm test
       - run: npm pack && mv react-native-image-markup-*.tgz package.tgz
       - uses: actions/upload-artifact@v7
         with: { name: package, path: react-native/package.tgz }
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The same version as playwright in package.json, with its browsers already in it.
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm install --no-audit --no-fund && npm install --no-audit --no-fund --no-save playwright@1.66.1
+      - run: npm run build
+      - run: npm test
+        env: { HOME: /root }
   android:
     needs: package
     runs-on: ubuntu-latest
