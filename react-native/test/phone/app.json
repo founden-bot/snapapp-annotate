@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Markup test",
+    "slug": "image-markup-phone-test",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "ios": { "bundleIdentifier": "im.snapapp.markuptest", "infoPlist": { "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true, "NSAllowsArbitraryLoads": true } } },
+    "android": { "package": "im.snapapp.markuptest" },
+    "assetBundlePatterns": ["*.jpg"]
+  }
+}

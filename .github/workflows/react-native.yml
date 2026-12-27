@@ -1,0 +1,93 @@
+name: React Native
+# react-native-image-markup in browser engines, then the packed package in a real Expo app on Android and iPhone.
+on:
+  push:
+    branches: [main]
+    paths: ["react-native/**", ".github/workflows/react-native.yml"]
+  pull_request:
+    paths: ["react-native/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: "react-native-${{ github.ref }}", cancel-in-progress: true }
+defaults: { run: { working-directory: react-native } }
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm test
+      - run: npm pack && mv react-native-image-markup-*.tgz package.tgz
+      - uses: actions/upload-artifact@v7
+        with: { name: package, path: react-native/package.tgz }
+  android:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { api: [34, 36] }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { name: package, path: react-native/test/phone }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: npm install --no-audit --no-fund && npm install --no-audit --no-fund ./package.tgz
+        working-directory: react-native/test/phone
+      - run: npx tsc --noEmit --jsx react-jsx --module esnext --moduleResolution bundler --target es2022 --strict --skipLibCheck App.tsx
+        working-directory: react-native/test/phone
+      - run: npx expo prebuild --platform android --no-install && cd android && ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q
+        working-directory: react-native/test/phone
+      - run: curl -fsSL https://get.maestro.mobile.dev | bash
+      - uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          heap-size: 512M
+          disk-size: 8G
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          working-directory: react-native/test/phone
+          script: ./run.sh android/app/build/outputs/apk/release/app-release.apk
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: "android-${{ matrix.api }}", path: react-native/test/phone/out }
+  iphone:
+    needs: package
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { name: package, path: react-native/test/phone }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm install --no-audit --no-fund && npm install --no-audit --no-fund ./package.tgz
+        working-directory: react-native/test/phone
+      - run: |
+          PHONE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([p['udid'] for k in sorted(d) if 'iOS' in k for p in d[k] if p['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$PHONE"; echo "PHONE=$PHONE" >> $GITHUB_ENV
+      - run: npx expo prebuild --platform ios && cd ios && xcodebuild -workspace *.xcworkspace -scheme Markuptest -configuration Release -sdk iphonesimulator -destination "id=$PHONE" -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
+        working-directory: react-native/test/phone
+      - run: curl -fsSL https://get.maestro.mobile.dev | bash
+      - run: ./run.sh ios/build/Build/Products/Release-iphonesimulator/Markuptest.app
+        working-directory: react-native/test/phone
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: iphone, path: react-native/test/phone/out }

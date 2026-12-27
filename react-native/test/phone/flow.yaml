@@ -1,0 +1,47 @@
+appId: im.snapapp.markuptest
+---
+- launchApp
+- extendedWaitUntil: { visible: "Result: nothing yet", timeout: 60000 }
+# A file on the phone: an arrow and words, with the keyboard open.
+- tapOn: "Open file"
+- extendedWaitUntil: { visible: "Done", timeout: 60000 }
+- waitForAnimationToEnd: { timeout: 4000 }
+- takeScreenshot: out/1-open
+- assertVisible: ".*SnapApp.*"
+- tapOn: "Arrow"
+- swipe: { start: "30%,35%", end: "65%,50%", duration: 500 }
+- takeScreenshot: out/2-arrow
+- tapOn: "Text"
+- tapOn: { point: "35%,58%" }
+- inputText: "Leak here"
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: out/3-typing
+- tapOn: "Done"
+- extendedWaitUntil: { visible: "Result: 1200x1600 jpeg arrow\\+text\\(Leak here\\) upload whole", timeout: 60000 }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: out/4-result
+# The finished picture again, cropped to a square and made small.
+- tapOn: "Open again"
+- extendedWaitUntil: { visible: "Done", timeout: 60000 }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: out/5-crop
+- tapOn: "Done"
+- extendedWaitUntil: { visible: "Result: 512x512 jpeg no marks upload whole", timeout: 60000 }
+# From a web address, and Cancel.
+- tapOn: "Open web"
+- extendedWaitUntil: { visible: "Cancel", timeout: 60000 }
+- waitForAnimationToEnd: { timeout: 3000 }
+- tapOn: "Cancel"
+- extendedWaitUntil: { visible: "Result: cancelled", timeout: 30000 }
+# A photo as large as a phone's camera takes it (12 million pixels).
+- tapOn: "Open big"
+- extendedWaitUntil: { visible: "Done", timeout: 90000 }
+- waitForAnimationToEnd: { timeout: 4000 }
+- tapOn: "Box"
+- swipe: { start: "30%,40%", end: "65%,55%", duration: 500 }
+- takeScreenshot: out/6-big
+- tapOn: "Done"
+- extendedWaitUntil: { visible: "Result: 3024x4032 jpeg box upload whole", timeout: 90000 }
+- tapOn: "Open missing"
+- extendedWaitUntil: { visible: "Result: error: The picture could not be read.*missing.jpg", timeout: 30000 }
+- takeScreenshot: out/7-missing

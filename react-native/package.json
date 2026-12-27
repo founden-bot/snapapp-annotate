@@ -1,0 +1,80 @@
+{
+  "name": "react-native-image-markup",
+  "version": "1.0.0",
+  "description": "Image editor for React Native and Expo: draw arrows, boxes and text on a photo, number steps, crop, rotate and redact. No native code, works in Expo Go, iOS, Android and web.",
+  "keywords": [
+    "react-native",
+    "expo",
+    "ios",
+    "android",
+    "image editor",
+    "photo editor",
+    "react native image editor",
+    "react native photo editor",
+    "expo image editor",
+    "annotate",
+    "image annotation",
+    "markup",
+    "draw on image",
+    "crop",
+    "redact",
+    "screenshot",
+    "webview"
+  ],
+  "homepage": "https://snapapp.im/annotate/react-native",
+  "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/snapapp-annotate.git",
+    "directory": "react-native"
+  },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "author": "SnapApp (https://snapapp.im)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "react-native": "./dist/index.js",
+  "browser": "./dist/index.web.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "react-native": "./dist/index.js",
+      "browser": "./dist/index.web.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "LICENSE.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "snapapp-annotate": "^1.4.2"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-native": ">=0.74.0",
+    "react-native-safe-area-context": ">=4.10.0",
+    "react-native-webview": ">=13.8.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "^5.11.1",
+    "react-native-webview": "^14.0.1",
+    "typescript": "^7.1.2"
+  }
+}
