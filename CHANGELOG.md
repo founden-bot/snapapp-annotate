@@ -1,5 +1,9 @@
 # Changes
 
+## 1.4.9
+
+- One script for ordinary HTML forms, whatever renders them (Spring Boot, ASP.NET MVC, PHP, Go): `dist/field.js` puts the editor on every `<input type="file" data-image-annotation>`, and the form sends the finished picture like any other file. No change to the editor.
+
 ## 1.4.8
 
 - Escape in the editor over a page no longer reaches that page. A window that the editor was opened from, such as a form in a pop-up, used to close with it.

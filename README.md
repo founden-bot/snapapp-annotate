@@ -206,6 +206,29 @@ bundle add rails_image_annotation
 
 [rails_image_annotation](https://rubygems.org/gems/rails_image_annotation) is an ordinary file field with the editor on every picture, for Active Storage with Propshaft or Sprockets, direct uploads and Turbo. No Node and no build step. [Try it](https://snapapp.im/annotate/rails) · [Its README](rails/README.md)
 
+## Any HTML form (Spring Boot, ASP.NET MVC, PHP, Go, htmx)
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/snapapp-annotate@1.4.9/dist/field.js" defer></script>
+
+<form method="post" enctype="multipart/form-data">
+  <input type="file" name="photo" accept="image/*" data-image-annotation>
+</form>
+```
+
+The input stays an ordinary file input: a button beside it opens the chosen picture in the editor, and the form sends the finished picture under the same name. Your server code does not change. Options go in the attribute as JSON:
+
+```html
+<input type="file" name="photo" accept="image/*" data-image-annotation='{
+  "openOnAdd": true,
+  "screenCapture": true,
+  "stored": "/uploads/photo-12.png",
+  "options": { "tools": ["arrow", "box", "text", "redact"] }
+}'>
+```
+
+`openOnAdd` opens each picture as it is chosen, so nothing unmarked is ever uploaded. `screenCapture` adds a button that takes a picture of the screen. `stored` is the picture the record has now. Options for every field on the page, such as your license key, go on the script: `data-options='{"licenseKey":"SA1..."}'`. Fields that arrive later, with htmx or Turbo, are found by themselves. To host the files yourself, copy the package's `dist` folder.
+
 ## Svelte, plain HTML
 
 ```html

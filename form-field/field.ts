@@ -4,13 +4,17 @@
  *   <input type="file" data-image-annotation='{"src":"/static/editor.js","stored":"/media/photo.png","openOnAdd":true,"screenCapture":true,"options":{}}'>
  *
  * The finished picture takes the place of the chosen one in the input itself, so the form sends it like any other file.
- * The editor (`src`) is fetched when somebody opens the first picture.
+ * The editor (`src`) is fetched when somebody opens the first picture. In the npm package it lies beside this script, so
+ * there one script and the bare attribute are enough:
+ *
+ *   <script src="https://cdn.jsdelivr.net/npm/snapapp-annotate@1/dist/field.js" data-options='{"licenseKey":"SA1..."}' defer></script>
+ *   <input type="file" accept="image/*" data-image-annotation>
  */
 import type { AnnotationState, AnnotatorOptions, ImageSource } from "../src/types";
 
 type Editor = typeof import("../src/index");
 interface Settings {
-  /** Where the editor's script is. */
+  /** Where the editor's script is. Without it: index.js beside this script. */
   src: string;
   /** The picture the record has now, which can be marked up as long as no new one is chosen. */
   stored?: string | null;
@@ -50,10 +54,14 @@ const LABELS: Record<string, [string, string]> = {
 };
 const words = (language = "en") => LABELS[language] ?? LABELS[Object.keys(LABELS).find((key) => key.split("-")[0].toLowerCase() === language.split("-")[0].toLowerCase()) ?? "en"];
 
+/** This script's own tag: where it came from, and in `data-options` the options of every field on the page. */
+const own = document.currentScript as HTMLScriptElement | null;
+const beside = own?.src ? new URL("index.js", own.src).href : "", everywhere = JSON.parse(own?.dataset.options || "{}") as AnnotatorOptions;
+
 let editor: Promise<Editor> | undefined;
 const load = (src: string) => (editor ??= import(/* @vite-ignore */ src) as Promise<Editor>).catch((error) => { editor = undefined; throw error; });
 
-const seen = new WeakSet<Element>();
+const seen = new WeakMap<Element, Element>();
 /** The originals, by the file that was made of them, so that an arrow can still be moved. A covered picture is never kept. */
 const kept = new WeakMap<File, { from: File | string; state: AnnotationState }>();
 const editable = (file: File) => /^image\//.test(file.type) && !/svg|gif/.test(file.type);
@@ -78,16 +86,20 @@ async function edit(source: File | string, { src, options = {} }: Settings, scre
 }
 
 function dress(input: HTMLInputElement) {
-  if (seen.has(input)) return;
-  seen.add(input);
-  const settings = JSON.parse(input.dataset.imageAnnotation || "{}") as Settings, [markUp, capture] = words(settings.options?.language);
+  const before = seen.get(input);
+  // A page that updates itself in place (morphing) may have taken our buttons away, since the server knows nothing of them.
+  if (before) { if (!before.isConnected) input.after(before); return; }
+  const given = JSON.parse(input.dataset.imageAnnotation || "{}") as Partial<Settings>;
+  const settings: Settings = { ...given, src: given.src ?? beside, options: { ...everywhere, ...given.options } };
+  const [markUp, capture] = words(settings.options?.language ?? (document.documentElement.lang || "en"));
   // A copied form (Django's "Add another", a page that Turbo kept) brings a copy of this too.
   if (input.nextElementSibling?.matches(".image-annotation")) input.nextElementSibling.remove();
   const bar = document.createElement("span");
   bar.className = "image-annotation";
   bar.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin:8px 0";
   input.after(bar);
-  let addresses: string[] = [], own = false;
+  seen.set(input, bar);
+  let addresses: string[] = [], ours = false;
 
   const button = (text: string, picture: string | null, press: () => Promise<void>) => {
     const made = document.createElement("button");
@@ -110,10 +122,10 @@ function dress(input: HTMLInputElement) {
     for (const file of files) list.items.add(file);
     input.files = list.files;
     // For everything else on the page that follows this input.
-    own = true;
+    ours = true;
     input.dispatchEvent(new Event("input", { bubbles: true }));
     input.dispatchEvent(new Event("change", { bubbles: true }));
-    own = false;
+    ours = false;
   };
 
   const draw = () => {
@@ -142,14 +154,17 @@ function dress(input: HTMLInputElement) {
     }
   };
 
-  input.addEventListener("change", async () => {
-    if (own || !settings.openOnAdd) return draw();
+  // With openOnAdd, whatever else listens to this input hears of a picture only once it is finished.
+  if (settings.openOnAdd) input.addEventListener("input", (event) => { if (!ours) event.stopImmediatePropagation(); }, true);
+  input.addEventListener("change", async (event) => {
+    if (ours || !settings.openOnAdd) return draw();
+    event.stopImmediatePropagation();
     // Out of the form until each is finished, so that nothing unmarked is ever sent.
     const files = [...input.files ?? []], done: File[] = [];
     input.value = "";
     for (const file of files) { const made = editable(file) ? await edit(file, settings) : file; if (made) done.push(made); }
     put(done);
-  });
+  }, true);
   input.form?.addEventListener("reset", () => setTimeout(draw));
   draw();
 }
@@ -159,6 +174,6 @@ const page = window as unknown as { imageAnnotationField?: true };
 if (!page.imageAnnotationField) {
   page.imageAnnotationField = true;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all); else all();
-  // Forms that arrive later: Turbo, htmx, Django's "Add another".
-  new MutationObserver((changes) => { if (changes.some((change) => change.addedNodes.length)) all(); }).observe(document.documentElement, { childList: true, subtree: true });
+  // Forms that arrive later or change in place: Turbo, htmx, Django's "Add another".
+  new MutationObserver((changes) => { if (changes.some((change) => change.addedNodes.length || change.removedNodes.length)) all(); }).observe(document.documentElement, { childList: true, subtree: true });
 }

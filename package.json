@@ -1,6 +1,6 @@
 {
   "name": "snapapp-annotate",
-  "version": "1.4.8",
+  "version": "1.4.9",
   "description": "Screenshot and image annotation for web apps: arrows, boxes, text, numbered steps, crop, rotate, flip, and redaction that cannot be worked back. JavaScript, React, Vue and web component, no dependencies.",
   "keywords": ["screenshot", "annotation", "annotate", "image annotation", "screenshot annotation", "image editor", "markup", "image markup", "redact", "redaction", "blur", "pixelate", "crop", "rotate", "flip", "arrow", "bug report", "feedback widget", "react", "vue", "web component", "canvas", "typescript"],
   "homepage": "https://snapapp.im/annotate",
@@ -20,6 +20,7 @@
     "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
     "./vue": { "types": "./dist/vue.d.ts", "default": "./dist/vue.js" },
     "./element": { "types": "./dist/element.d.ts", "default": "./dist/element.js" },
+    "./field": "./dist/field.js",
     "./package.json": "./package.json"
   },
   "files": ["dist", "LICENSE.md", "README.md", "AGENTS.md", "CHANGELOG.md"],
