@@ -4,7 +4,7 @@ An image editor plugin for [Uppy](https://uppy.io) (v4, v5, and v6) powered by [
 
 Uppy's built-in `@uppy/image-editor` crops and rotates. `uppy-image-editor` adds arrows, boxes, ellipses, freehand drawing, highlights, text, numbered steps, crop, rotate, flip, and real redaction that paints over sensitive details before the file is uploaded.
 
-Live demo: [snapapp.im/annotate/uppy](https://snapapp.im/annotate/uppy)
+[Live demo](https://snapapp.im/annotate/uppy) · [Open in StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/uppy-react) · [Commercial License ($199 once)](https://snapapp.im/annotate/uppy#license) · [Setup guide](https://snapapp.im/blog/uppy-image-editor-annotations)
 
 ## Install
 
@@ -105,4 +105,4 @@ The key goes in this package's own options:
 { editor: { licenseKey: "SA1…" } }
 ```
 
-[Get a license](https://snapapp.im/annotate#license). Questions: hello@snapapp.im
+[Get a license or download the 1-page Security & Procurement Brief PDF](https://snapapp.im/annotate/uppy#license). Questions: hello@snapapp.im
