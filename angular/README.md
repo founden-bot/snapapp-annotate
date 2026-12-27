@@ -10,7 +10,7 @@ An image editor for **Angular**. People draw arrows, boxes and text on a photo o
 - **Ionic and Capacitor** apps use the same package. It works by touch and without a connection.
 - 24 languages, light and dark, and nothing loaded from other servers.
 
-[Try it](https://snapapp.im/annotate) · [License](#license)
+[Try it in your browser](https://snapapp.im/annotate/angular) · [Open in StackBlitz](https://stackblitz.com/github/founden-bot/snapapp-annotate/tree/main/examples/angular-photos) · [License](https://snapapp.im/annotate/angular#license)
 
 ## Install
 
@@ -148,4 +148,4 @@ The component is MIT. The editor in it is [SnapApp Annotate](https://snapapp.im/
 this.markup.open(file, { licenseKey: "SA1…" });
 ```
 
-[Get a license](https://snapapp.im/annotate#license). Questions: hello@snapapp.im
+[Get a license ($199 once, instant offline key & Stripe invoice)](https://snapapp.im/annotate/angular#license). Questions: hello@snapapp.im
