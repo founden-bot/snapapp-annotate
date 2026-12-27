@@ -147,6 +147,49 @@ async function engineRun(name) {
       await page.evaluate(() => editor.clear()); assert.equal(await kinds(), 0);
       await page.keyboard.press(`${command}+z`); assert.equal(await kinds(), 3);
     }],
+    ["the frame around the picture is for the keys, not for a hand", async (page) => {
+      const frame = () => page.evaluate(() => getComputedStyle(editor.stage).outlineStyle);
+      await open(page);
+      await draw(page, [80, 150], [160, 200]);
+      assert.equal(await page.evaluate(() => editor.stage.getRootNode().activeElement === editor.stage), true);
+      assert.equal(await frame(), "none");
+      await page.keyboard.press("Shift+Tab"); await page.keyboard.press("Tab");
+      await page.evaluate(() => editor.focus());
+      assert.equal(await frame(), "solid");
+      await draw(page, [80, 250], [160, 300]);
+      assert.equal(await frame(), "none");
+    }],
+    ["a drawing ends where the finger left, also when the last movements never came", async (page) => {
+      await open(page);
+      await tool(page, "Arrow");
+      const [from, middle, to] = [await at(page, 80, 100), await at(page, 110, 120), await at(page, 260, 240)];
+      await page.evaluate((places) => ["pointerdown", "pointermove", "pointerup"].forEach((type, i) => editor.stage.dispatchEvent(new PointerEvent(type, { pointerId: 5, pointerType: "touch", button: type === "pointermove" ? -1 : 0, buttons: i < 2 ? 1 : 0, clientX: places[i][0], clientY: places[i][1], bubbles: true, cancelable: true }))), [from, middle, to]);
+      const [arrow] = (await state(page)).shapes;
+      assert.deepEqual([arrow.x1, arrow.y1, arrow.x2, arrow.y2].map(Math.round), [80, 100, 260, 240]);
+    }],
+    ["a phone's keyboard leaves the picture its size and the words in sight", async (page) => {
+      for (const zoomed of [false, true]) {
+        await page.evaluate(() => { document.querySelector("#box").style.height = "640px"; });
+        await open(page, { tools: ["text", "arrow", "select"] });
+        if (zoomed) await page.evaluate(() => editor.zoom(1.5));
+        await tool(page, "Text");
+        const view = () => page.evaluate(() => ({ ...editor.view }));
+        const before = await view(), [x, y] = await page.evaluate(() => { const box = editor.stage.getBoundingClientRect(); return [box.left + box.width / 2, box.bottom - 60]; });
+        await page.mouse.click(x, y);
+        await page.evaluate(() => { document.querySelector("#box").style.height = "330px"; });
+        await page.waitForFunction(() => editor.stage.clientHeight < 300);
+        await page.keyboard.type("Leak here");
+        const seen = await page.evaluate(() => { const stage = editor.stage.getBoundingClientRect(), typing = editor.typing.getBoundingClientRect(); return { scale: editor.view.scale, above: typing.top - stage.top, under: stage.bottom - typing.bottom }; });
+        assert.equal(seen.scale, before.scale);
+        assert.ok(seen.above > 0 && seen.under > 0, JSON.stringify(seen));
+        await page.keyboard.press("Escape");
+        await page.evaluate(() => { document.querySelector("#box").style.height = "640px"; });
+        await page.waitForFunction(() => editor.stage.clientHeight > 400);
+        await page.waitForTimeout(60);
+        assert.deepEqual(await view(), before);
+        assert.equal((await state(page)).shapes[0].text, "Leak here");
+      }
+    }],
     ["shapes move and change size by hand", async (page) => {
       await open(page);
       await tool(page, "Box"); await draw(page, [200, 200], [400, 300]);

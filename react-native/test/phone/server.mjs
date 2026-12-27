@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
 
 const file = (name) => fileURLToPath(new URL(name, import.meta.url));
-createServer((request, response) => {
+const server = createServer((request, response) => {
   if (request.method === "POST") {
     const parts = [];
     request.on("data", (part) => parts.push(part));
@@ -20,4 +20,7 @@ createServer((request, response) => {
   if (!name) { response.writeHead(404); return response.end("not here"); }
   response.writeHead(200, { "content-type": "image/jpeg", "content-length": statSync(file(name)).size });
   createReadStream(file(name)).pipe(response);
-}).listen(8099, "0.0.0.0", () => console.log("ready"));
+});
+// Node hangs up after five quiet seconds, and Android does not send an upload again when that happens in its hands.
+server.keepAliveTimeout = 0;
+server.listen(8099, "0.0.0.0", () => console.log("ready"));

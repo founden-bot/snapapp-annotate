@@ -22,6 +22,7 @@ Pick one entry point:
 15. In ProseMirror: `npm install prosemirror-image-editor`. Add `imageEditor({ upload })` to `EditorState.create({ plugins })`, or trigger programmatically with `editImageAt(view, pos)`.
 16. In Slate (`slate` + `slate-react`): `npm install slate-image-editor`. Wrap the editor with `withImageEditor(editor, { upload })` and render image blocks with `<EditableImage />`, or call `useImageEditor({ upload })` in your own image renderer.
 17. In BlockNote (`@blocknote/core` + `@blocknote/react`): `npm install blocknote-image-editor`. Render `<BlockNoteImageEditor editor={editor} />` beside `<BlockNoteView />` (automatically reuses `editor.uploadFile`), or call `attachBlockNoteImageEditor(editor)` in vanilla BlockNote.
+18. In a React Native or Expo app: `npx expo install react-native-image-markup react-native-webview react-native-safe-area-context`, then `const [markup, editor] = useImageMarkup()`, draw `{editor}`, and `const result = await markup(photo.uri)`. `result` is `null` on cancel, else `{ uri, base64, type, width, height, state }`. `<ImageMarkup />` is the same editor inside a screen of your own.
 
 Rules that matter:
 

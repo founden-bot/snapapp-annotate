@@ -66,6 +66,9 @@ export class Annotator {
   /** A crop made by choosing a shape, and the one it was made from: the next shape starts from there, so crops do not shrink. */
   private shaped: { from: Rect | null; to: Rect } | null = null;
   private unit = 1;
+  /** The height of the stage, and where the picture stood before a keyboard took a part of it. */
+  private high = 0;
+  private aside: number | null = null;
   private past: string[] = [];
   private future: string[] = [];
   private settled = "";
@@ -161,6 +164,9 @@ export class Annotator {
     this.stage.addEventListener("pointercancel", this.up);
     this.stage.addEventListener("dblclick", this.twice);
     this.stage.addEventListener("wheel", this.wheel, { passive: false });
+    // Safari draws the keyboard's frame around the picture after a tap as well: it is for people who use the keys.
+    this.root.addEventListener("pointerdown", () => this.root.classList.add("hand"), true);
+    this.root.addEventListener("keydown", () => this.root.classList.remove("hand"), true);
     this.root.addEventListener("keydown", this.keydown);
     this.root.addEventListener("keyup", (event) => { if (event.key === " ") this.space = false; });
     this.typing.addEventListener("input", () => this.typed());
@@ -557,7 +563,23 @@ export class Annotator {
     const { width } = this.root.getBoundingClientRect();
     this.root.classList.toggle("narrow", width < 340 + this.tools.length * 38);
     this.reveal();
-    if (this.fitted) this.fit(); else this.draw();
+    const before = this.view, high = this.stage.clientHeight, lower = high < this.high;
+    this.high = high;
+    if (this.fitted) this.fit();
+    if (this.writing && lower) return this.follow(before);
+    if (!this.writing && this.aside !== null) { if (!this.fitted) this.view.y = this.aside; this.aside = null; }
+    if (!this.fitted) this.draw();
+  }
+  /** A phone's keyboard takes half the room: the picture keeps its size, and the words being typed stay in sight. */
+  private follow(before: { scale: number; x: number; y: number }) {
+    const shape = this.current();
+    if (shape?.kind !== "text") return;
+    const { scale } = before, r = this.shown(), room = 14, top = r.y * scale, bottom = (r.y + r.h) * scale;
+    this.aside ??= before.y;
+    let y = this.high / 2 - (shape.y + textLines(shape).h / 2) * scale;
+    if (bottom - top > this.high - room * 2) y = clamp(y, this.high - room - bottom, room - top);
+    this.view = { ...before, y };
+    this.bound();
   }
   private shown(): Rect { return this.tool === "crop" && this.image ? { x: 0, y: 0, w: this.image.width, h: this.image.height } : this.kept(); }
 
@@ -748,6 +770,8 @@ export class Annotator {
   };
 
   private up = (event: PointerEvent) => {
+    // A busy phone leaves out the last movements: a drawing ends where the finger left the screen.
+    if (event.type === "pointerup" && this.drag && !this.pinch) this.move(event);
     this.pointers.delete(event.pointerId);
     if (this.pinch) { if (!this.pointers.size) this.pinch = null; return; }
     const { drag } = this;

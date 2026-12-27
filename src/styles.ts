@@ -15,6 +15,7 @@ button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;ju
 button:hover{background:var(--soft)}
 button:focus-visible,.stage:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .stage:focus-visible{outline-offset:-3px}
+.hand .stage:focus-visible{outline:none}
 button[aria-pressed=true],button[aria-checked=true].style{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}
 button:disabled{opacity:.35;cursor:default;background:none}
 button.word{padding:0 14px}

@@ -1,5 +1,17 @@
 # Changes
 
+## 1.4.5
+
+- What is drawn with a finger ends where the finger left the screen. On a busy phone the browser leaves out the last movements, and an arrow could stop short.
+
+## 1.4.4
+
+- When a phone's keyboard opens and takes a part of the editor, the picture keeps its size and moves so that the words being typed stay in sight. It used to shrink to the room that was left.
+
+## 1.4.3
+
+- Safari no longer draws the keyboard's focus frame around the picture after a click or a tap. People who use the keys still see it.
+
 ## 1.4.2
 
 - Dragging Redact along a line of text covers the whole line. A cover drawn thinner than a line of text only struck the words through, and they could still be read. Its handles can still make a cover smaller.

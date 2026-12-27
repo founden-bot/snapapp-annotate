@@ -2,7 +2,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, type ReactElement } from "react";
 import { annotate, createAnnotator, type AnnotateResult, type Annotator, type AnnotatorOptions } from "snapapp-annotate";
 import type { ImageMarkupHandle, ImageMarkupProps, Look, MarkupOptions, MarkupResult, OpenMarkup } from "./types";
-import { kindOf, TOOLS } from "./wire";
+import { kindOf, SIZE, TOOLS } from "./wire";
 
 export type * from "./types";
 
@@ -34,7 +34,7 @@ async function toResult({ blob, width, height, state }: AnnotateResult): Promise
 const looks = (look: Look = {}): Record<string, string> => Object.fromEntries(Object.entries({ accent: look.accent, "accent-text": look.accentText, background: look.background, panel: look.panel, text: look.text, radius: look.radius, font: look.font }).filter(([, value]) => value).map(([name, value]) => [`--annotate-${name}`, value as string]));
 const optionsOf = (options: MarkupOptions, blob: Blob): AnnotatorOptions => {
   const { tools, tool, colors, color, size, redactStyle, cropRatios, cropRatio, state, language, strings, theme, cancelButton, doneButton, licenseKey, output } = options;
-  return { tools: tools ?? TOOLS, tool, colors, color, size, redactStyle, cropRatios, cropRatio, state, language, strings, theme, cancelButton, doneButton, licenseKey, output: { type: blob.type === "image/jpeg" ? "image/jpeg" : "image/png", quality: 0.92, ...output } };
+  return { tools: tools ?? TOOLS, tool, colors, color, size: size ?? SIZE, redactStyle, cropRatios, cropRatio, state, language, strings, theme, cancelButton, doneButton, licenseKey, output: { type: blob.type === "image/jpeg" ? "image/jpeg" : "image/png", quality: 0.92, ...output } };
 };
 
 export const ImageMarkup = forwardRef<ImageMarkupHandle, ImageMarkupProps>(function ImageMarkup(props, ref) {

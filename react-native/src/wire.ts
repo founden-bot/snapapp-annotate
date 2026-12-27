@@ -5,6 +5,9 @@ import type { MarkupOptions } from "./types";
 /** All the tools, the most used first: a phone shows about eight of them, the rest are a swipe away. */
 export const TOOLS: Tool[] = ["select", "arrow", "text", "box", "step", "redact", "crop", "pen", "highlight", "ellipse", "line", "spotlight"];
 
+/** Lines and letters one size larger than on a computer: a photo is about as wide as a thumb is long. */
+export const SIZE = 3;
+
 /** A multiple of 4, so every part can be decoded by itself. */
 export const PART = 512 * 1024;
 

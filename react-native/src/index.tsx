@@ -10,7 +10,7 @@ import { fileOf } from "./file";
 import PAGE from "./page-html";
 import { readPicture } from "./read";
 import type { AnnotationState, ImageMarkupHandle, ImageMarkupProps, MarkupOptions, MarkupResult, OpenMarkup } from "./types";
-import { kindOf, split, TOOLS, type ToApp, type ToPage } from "./wire";
+import { kindOf, SIZE, split, TOOLS, type ToApp, type ToPage } from "./wire";
 
 export type * from "./types";
 
@@ -39,7 +39,7 @@ export const ImageMarkup = forwardRef<ImageMarkupHandle, ImageMarkupProps>(funct
     const has = picture.current;
     if (!has || !ready.current || has.id !== id.current) return;
     const { tools, tool, colors, color, size, redactStyle, cropRatios, cropRatio, state, language, strings, cancelButton, doneButton, licenseKey, output, look } = now.current, all = split(has.base64);
-    const options: MarkupOptions = { tools: tools ?? TOOLS, tool, colors, color, size, redactStyle, cropRatios, cropRatio, state: drawn.current ?? state, language, strings, cancelButton, doneButton, licenseKey, output, look, theme };
+    const options: MarkupOptions = { tools: tools ?? TOOLS, tool, colors, color, size: size ?? SIZE, redactStyle, cropRatios, cropRatio, state: drawn.current ?? state, language, strings, cancelButton, doneButton, licenseKey, output, look, theme };
     send({ t: "open", id: has.id, type: kindOf(has.base64), parts: all.length, options });
     all.forEach((data, at) => send({ t: "part", id: has.id, at, data }));
   }, [send, theme]);
@@ -123,7 +123,7 @@ export const ImageMarkup = forwardRef<ImageMarkupHandle, ImageMarkupProps>(funct
 function Screen({ panel, children }: { panel: string; children: ReactElement }) {
   const { top, bottom, left, right } = useSafeAreaInsets();
   return <View style={[styles.fill, { backgroundColor: panel, paddingTop: top, paddingBottom: bottom, paddingLeft: left, paddingRight: right }]}>
-    <KeyboardAvoidingView style={styles.fill} behavior="padding" keyboardVerticalOffset={top}>{children}</KeyboardAvoidingView>
+    <KeyboardAvoidingView style={styles.fill} behavior="padding">{children}</KeyboardAvoidingView>
   </View>;
 }
 

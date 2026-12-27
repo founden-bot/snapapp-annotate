@@ -7,6 +7,8 @@ An image editor for **React Native** and **Expo**. People draw arrows, boxes and
 - Works offline. The editor is inside the package and loads nothing from the network
 - Follows the phone's light and dark mode, in 24 languages
 
+![The editor on an iPhone: numbered steps, an arrow, words and a covered address on a photo, and the same photo while typing](https://raw.githubusercontent.com/founden-bot/snapapp-annotate/main/react-native/images/iphone-pair.png)
+
 Try it in the browser: [snapapp.im/annotate/react-native](https://snapapp.im/annotate/react-native)
 
 ## Install
@@ -126,7 +128,7 @@ They go in `useImageMarkup(options)` for every picture, in `markup(image, option
 | `tools` | The tools to offer, in this order: `select`, `arrow`, `text`, `box`, `step`, `redact`, `crop`, `pen`, `highlight`, `ellipse`, `line`, `spotlight` | all of them |
 | `tool` | The tool that is ready at the start | the first drawing tool |
 | `colors`, `color` | The colors to offer, and the one that is ready | eight colors, red |
-| `size` | Line and letter size at the start, 1 to 4 | `2` |
+| `size` | Line and letter size at the start, 1 to 4 | `3` |
 | `redactStyle` | `"solid"`, `"mosaic"` or `"blur"`. All three are equally safe: the pixels underneath are gone | `"solid"` |
 | `cropRatios` | The shapes offered while cropping. `[]` offers none | `["1:1", "4:3", "16:9"]` |
 | `cropRatio` | The one shape every finished picture gets, such as `"1:1"` | any |
