@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SnapApp.Blazor</RootNamespace>
+    <AssemblyName>Blazor.ImageEditor</AssemblyName>
+    <IsTrimmable>true</IsTrimmable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PackageId>Blazor.ImageEditor</PackageId>
+    <Version>1.0.0</Version>
+    <Title>Blazor Image Editor and Annotation Component</Title>
+    <Authors>SnapApp</Authors>
+    <Company>O-mega Enterprise, Inc.</Company>
+    <Copyright>Copyright (c) 2026 O-mega Enterprise, Inc.</Copyright>
+    <Description>Image editor and annotation component for Blazor: arrows, boxes, text, numbered steps, crop, rotate, and redaction that cannot be worked back. Works in Blazor Server, WebAssembly and Blazor Web Apps on .NET 8, 9, 10 and later, by mouse, pen and touch. One component, one service, no other dependency.</Description>
+    <PackageTags>blazor image-editor image-annotation annotation screenshot markup crop redact redaction arrow signature photo component razor webassembly blazor-server blazor-component</PackageTags>
+    <PackageProjectUrl>https://snapapp.im/annotate/blazor</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/founden-bot/snapapp-annotate</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReleaseNotes>https://github.com/founden-bot/snapapp-annotate/blob/main/blazor/CHANGELOG.md</PackageReleaseNotes>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <DebugType>embedded</DebugType>
+    <StaticWebAssetBasePath>_content/Blazor.ImageEditor</StaticWebAssetBasePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="8.0.0" />
+    <None Include="../README.md;../LICENSE.md;../icon.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

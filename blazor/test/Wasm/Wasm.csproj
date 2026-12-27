@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+  <PropertyGroup><InvariantGlobalization>true</InvariantGlobalization></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="$(Aspnet)" />
+    <ProjectReference Include="../Press/Press.csproj" />
+  </ItemGroup>
+</Project>

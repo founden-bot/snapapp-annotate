@@ -187,6 +187,7 @@ export class Annotator {
     logo.append(shape);
     link.prepend(logo);
     link.href = HOME;
+    link.title = "SnapApp Annotate - remove this mark with a one-time license";
     link.target = "_blank";
     link.rel = "noopener";
     link.addEventListener("pointerdown", (event) => event.stopPropagation());

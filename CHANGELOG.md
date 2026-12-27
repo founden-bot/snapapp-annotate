@@ -1,5 +1,9 @@
 # Changes
 
+## 1.4.6
+
+- Added a clear tooltip on the free-edition editor mark pointing to the one-time commercial license page, plus links to the Interactive 6-Stack Playground and 1-page Security & Procurement Brief PDF.
+
 ## 1.4.5
 
 - What is drawn with a finger ends where the finger left the screen. On a busy phone the browser leaves out the last movements, and an arrow could stop short.

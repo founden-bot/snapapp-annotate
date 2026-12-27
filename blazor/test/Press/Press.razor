@@ -1,0 +1,74 @@
+@using System.Text.Json
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+@using SnapApp.Blazor
+@inject ImageEditorService Editor
+@inject NavigationManager Nav
+
+<h1>Press</h1>
+<InputFile accept="image/*" OnChange="Chosen" />
+<button id="pick" @onclick="Pick">Pick</button>
+<button id="screen" @onclick="Screen">Screen</button>
+<button id="upload" @onclick="Upload">Upload</button>
+<button id="broken" @onclick="Broken">Broken</button>
+<button id="page" @onclick="() => _shown = !_shown">Page</button>
+<button id="undo" @onclick="() => _editor!.UndoAsync().AsTask()">Undo</button>
+<button id="redo" @onclick="() => _editor!.RedoAsync().AsTask()">Redo</button>
+<button id="save" @onclick="() => _editor!.SaveAsync().AsTask()">Save</button>
+<button id="tools" @onclick="Tools">Tools</button>
+<button id="other" @onclick="Other">Other</button>
+<p id="said">@_said</p>
+<p id="drawn">@_drawn</p>
+<p id="note">@_note</p>
+@if (_result is not null) { <img id="result" src="@_result" alt="" /> }
+@if (_shown)
+{
+    <ImageEditor @ref="_editor" id="here" Src="@_src" Options="_options" Saved="Keep" Cancelled="@(() => _said = "cancelled")" Changed="Drew" Failed="@(m => _said = "failed: " + m)" style="height: 600px" />
+}
+
+@code {
+    private string _said = "ready", _drawn = "", _note = "", _src = "photo.png";
+    private string? _result;
+    private bool _shown;
+    private int _tries;
+    private ImageEditor? _editor;
+    private ImageEditorOptions _options = new();
+    private string? Key => Nav.Uri.Contains("?key=") ? Nav.Uri.Split("?key=")[1] : null;
+
+    protected override void OnInitialized() => _options = new() { LicenseKey = Key };
+
+    private static int Shapes(string state) => JsonDocument.Parse(state).RootElement.GetProperty("shapes").GetArrayLength();
+    private void Show(EditedImage? made)
+    {
+        _said = made is null ? "nothing" : $"{made.Width}x{made.Height} {Shapes(made.State)} {made.ContentType} {(made.Bytes.Length > 2_000_000 ? "large" : "small")}";
+        _result = made?.ToDataUrl();
+    }
+
+    private async Task Chosen(InputFileChangeEventArgs e) => Show(await Editor.OpenAsync(await ImageSource.FromFileAsync(e.File), new() { LicenseKey = Key }));
+    private async Task Pick() => Show(await Editor.PickAsync(new() { Format = ImageFormat.Jpeg, Quality = 0.8, MaxWidth = 400 }));
+    private async Task Screen() => Show(await Editor.CaptureScreenAsync());
+    private async Task Upload()
+    {
+        var made = await Editor.OpenAsync("photo.png", onSave: async image =>
+        {
+            await Task.Delay(50);
+            _note = $"try {++_tries}";
+            StateHasChanged();
+            if (_tries == 1) throw new InvalidOperationException("The server said no.");
+        });
+        _said = made is null ? "nothing" : "uploaded";
+    }
+    private async Task Broken()
+    {
+        try { await Editor.OpenAsync("missing.png"); _said = "opened"; }
+        catch (ImageEditorException error) { _said = "could not open: " + error.Message; }
+    }
+    private async Task Keep(EditedImage made)
+    {
+        await Task.Yield();
+        _said = $"saved {made.Width}x{made.Height} {Shapes(made.State)}";
+    }
+    private void Drew(string state) => _drawn = Shapes(state).ToString();
+    private void Tools() { _options = new() { Tools = [ImageTool.Arrow, ImageTool.Box], LicenseKey = Key }; _note = "tools"; }
+    private void Other() { _src = "other.png"; _note = "other"; }
+}
