@@ -10,9 +10,9 @@ A screenshot and image editor for your own web app. Your users mark up a picture
 - **For everyone who uses your product.** Mouse, touch, pen and keyboard, light and dark, 24 languages including Arabic and Hebrew.
 - **JavaScript, React, Vue, Angular, or a web component** for Svelte and plain HTML. TypeScript types included.
 
-[Try it](https://snapapp.im/annotate) · [Documentation](https://snapapp.im/annotate/docs) · [License](https://snapapp.im/annotate#license)
+[Try it](https://snapapp.im/annotate) · [Interactive Playground](https://snapapp.im/annotate#playground) · [Documentation](https://snapapp.im/annotate/docs) · [Commercial License ($199 once)](https://snapapp.im/annotate#license)
 
-Free in any product, commercial ones too, with a small SnapApp mark in the corner of the editor (never on the finished picture). A license removes the mark: from $199, paid once.
+Free in any product, commercial ones too, with a small SnapApp mark in the corner of the editor (never on the finished picture). A one-time commercial license removes the mark across unlimited developers and users ($199 One product, $499 All your products, $1,490 Tools for developers / OEM) with an instant Stripe VAT/EIN invoice and a downloadable 1-page Security & Procurement Brief PDF on the license page.
 
 ## Install
 
@@ -309,13 +309,5 @@ annotate(picture, { licenseKey: "SA1…" });
 ```
 
 The key is checked in the browser, against a public key inside the package. Nothing is sent anywhere, so it is fine that the key is visible in your JavaScript.
-
-## Design-tool plugins, QA workflow & desktop apps powered by `snapapp-annotate`
-
-- **Webflow Designer Extension ([SnapApp Markup for Webflow](https://snapapp.im/webflow)):** Annotate and irreversibly Safe-Redact screenshots directly inside Webflow Designer with alt text intact (5 images/month free, zero watermarks, 100% local).
-- **Framer Plugin ([SnapApp Markup for Framer](https://snapapp.im/framer)):** Annotate and irreversibly Safe-Redact screenshots directly on your Framer canvas (5 images/month free, zero watermarks, 100% local).
-- **Adobe Express & Canva:** [SnapApp Markup for Adobe Express](https://snapapp.im/adobe-express) and [SnapApp Markup for Canva](https://snapapp.im/canva).
-- **PR & Bug-Report Screenshot Workflow:** [Zero-install local QA & GitHub/Linear/Jira annotator](https://snapapp.im/pr-bug-screenshots) + [interactive 8-program blur & mosaic recovery test](https://snapapp.im/tools/blur-test).
-- **SnapApp Pro & Team Lifetime (Direct Stripe, zero renewals):** [Solo Pro plans](https://snapapp.im/pricing) ($1.99/mo, $9.99/yr, or $19.99 Lifetime once) and [Team & Agency Lifetime Packs](https://snapapp.im/teams) ($149 for 5 Macs, $249 for 10 Macs, $299 Unlimited Agency).
 
 The full text is in LICENSE.md. Questions: hello@snapapp.im
