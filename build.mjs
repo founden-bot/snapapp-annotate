@@ -1,6 +1,6 @@
 // Builds dist/: four ES modules that share their code, one script for a <script> tag, and the types.
 import { execFileSync } from "node:child_process";
-import { rmSync, statSync, readFileSync } from "node:fs";
+import { readdirSync, rmSync, statSync, readFileSync, writeFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { build } from "esbuild";
 
@@ -11,4 +11,6 @@ const common = { bundle: true, minify: true, target: ["es2020", "safari15", "chr
 await build({ ...common, entryPoints: ["src/index.ts", "src/element.ts", "src/react.tsx", "src/vue.ts"], outdir: "dist", format: "esm", splitting: true, chunkNames: "shared-[hash]", external: ["react", "react/jsx-runtime", "vue"], jsx: "automatic" });
 await build({ ...common, entryPoints: ["src/global.ts"], outfile: "dist/snapapp-annotate.global.js", format: "iife", globalName: "SnapAppAnnotate" });
 execFileSync("npx", ["tsc", "-p", "tsconfig.build.json"], { stdio: "inherit" });
+// TypeScript with "moduleResolution": "node16" or "nodenext" finds a neighbouring file only by its whole name.
+for (const file of readdirSync("dist").filter((name) => name.endsWith(".d.ts"))) writeFileSync(`dist/${file}`, readFileSync(`dist/${file}`, "utf8").replace(/((?:from|import)\s*\(?\s*["'])(\.\.?\/[^"']+?)(["'])/g, (all, before, path, after) => /\.js$/.test(path) ? all : `${before}${path}.js${after}`));
 for (const file of ["index.js", "react.js", "vue.js", "element.js", "snapapp-annotate.global.js"]) console.log(file, `${(gzipSync(readFileSync(`dist/${file}`)).length / 1024).toFixed(1)} KB gzipped`, statSync(`dist/${file}`).size);

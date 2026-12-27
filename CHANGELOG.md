@@ -1,5 +1,9 @@
 # Changes
 
+## 1.4.7
+
+- The types load in projects with `"moduleResolution": "node16"` or `"nodenext"`. No change to the editor.
+
 ## 1.4.6
 
 - Added a clear tooltip on the free-edition editor mark pointing to the one-time commercial license page, plus links to the Interactive 6-Stack Playground and 1-page Security & Procurement Brief PDF.
