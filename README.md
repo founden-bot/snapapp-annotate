@@ -386,3 +386,10 @@ annotate(picture, { licenseKey: "SA1…" });
 The key is checked in the browser, against a public key inside the package. Nothing is sent anywhere, so it is fine that the key is visible in your JavaScript.
 
 The full text is in LICENSE.md. Questions: hello@snapapp.im
+
+## Partner, Framework Author & Creator Program (30% Commission)
+
+Maintaining a React, Vue, Svelte, Laravel Filament, Rails, Django, Blazor, or design-system starter kit, agency boilerplate, or developer newsletter?
+
+- **Self-serve 30% Partner Commission:** Earn **30%** on every referred website license (60-day cookie, instant email-verified link, $25 min payout): **$59.70** per One Product license ($199), **$149.70** per Studio license ($499), and **$447** per Tools for Developers license ($1,490), plus 30% on SnapApp Pro & Mac Team packs. Generate your trackable `/r/<code>` link at [snapapp.im/creators](https://snapapp.im/creators?utm_source=github&utm_medium=readme&utm_campaign=snapapp-annotate-partner).
+- **Agency & SaaS Bundles:** Need a dedicated perk code for your community, accelerator, or UI kit customers? Contact `hello@snapapp.im`.
