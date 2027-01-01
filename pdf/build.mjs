@@ -1,11 +1,19 @@
-// Builds dist/: ESM entry points (index, react, element), an IIFE global bundle, and TypeScript declarations.
+// Builds dist/: ESM entry points (index, react, element, field), IIFE bundles, and TypeScript declarations.
 import { execFileSync } from "node:child_process";
-import { readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { createRequire } from "node:module";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
+const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
-const { build } = require("../node_modules/esbuild");
+const esbuildPath = [
+  path.resolve(here, "../../../../engine/node_modules/esbuild"),
+  path.resolve(here, "../node_modules/esbuild"),
+].find((p) => existsSync(p));
+if (!esbuildPath) throw new Error("esbuild not found");
+const { build } = require(esbuildPath);
 
 rmSync("dist", { recursive: true, force: true });
 const { version } = JSON.parse(readFileSync("package.json", "utf8"));
@@ -22,7 +30,7 @@ const common = {
 await build({
   ...common,
   banner: { js: bannerText },
-  entryPoints: ["src/index.ts", "src/element.ts"],
+  entryPoints: ["src/index.ts", "src/element.ts", "src/field.ts"],
   outdir: "dist",
   format: "esm",
   splitting: true,
@@ -55,7 +63,22 @@ await build({
   external: ["pdfjs-dist"],
 });
 
-execFileSync("../node_modules/.bin/tsc", ["-p", "tsconfig.json"], { stdio: "inherit" });
+await build({
+  ...common,
+  banner: { js: bannerText },
+  entryPoints: ["src/field.ts"],
+  outfile: "dist/field.min.js",
+  format: "iife",
+  globalName: "PdfRedactionField",
+  external: ["pdfjs-dist"],
+});
+
+const tscBin = [
+  path.resolve(here, "../node_modules/.bin/tsc"),
+  path.resolve(here, "../../node_modules/.bin/tsc"),
+].find((p) => existsSync(p));
+if (!tscBin) throw new Error("tsc not found");
+execFileSync(tscBin, ["-p", "tsconfig.json"], { stdio: "inherit" });
 
 for (const file of readdirSync("dist").filter((name) => name.endsWith(".d.ts"))) {
   const full = `dist/${file}`;
@@ -66,7 +89,7 @@ for (const file of readdirSync("dist").filter((name) => name.endsWith(".d.ts")))
   writeFileSync(full, updated);
 }
 
-for (const file of ["index.js", "react.js", "element.js", "pdf-redaction-editor.global.js"]) {
+for (const file of ["index.js", "react.js", "element.js", "field.js", "field.min.js", "pdf-redaction-editor.global.js"]) {
   const buf = readFileSync(`dist/${file}`);
   console.log(file, `${(gzipSync(buf).length / 1024).toFixed(1)} KB gzipped`, statSync(`dist/${file}`).size, "bytes");
 }
