@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SnapApp PDF Redaction Editor for Streamlit</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      #shell {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(15, 23, 42, 0.14);
+        background: #ffffff;
+      }
+      #shell.dark {
+        background: #0f172a;
+        border-color: rgba(255, 255, 255, 0.14);
+      }
+      #editor {
+        width: 100%;
+        height: 100%;
+      }
+      #editor .pre-root {
+        height: 100%;
+        border: 0;
+        border-radius: 0;
+      }
+      #empty {
+        display: none;
+        width: 100%;
+        height: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 24px;
+        text-align: center;
+        color: #334155;
+      }
+      #shell.dark #empty { color: #cbd5e1; }
+      #empty p { margin: 0; font-size: 14px; max-width: 380px; line-height: 1.5; }
+      #pick-btn {
+        appearance: none;
+        border: 1px solid rgba(15, 23, 42, 0.16);
+        background: #0f172a;
+        color: #ffffff;
+        border-radius: 8px;
+        padding: 10px 18px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      #shell.dark #pick-btn {
+        background: #f8fafc;
+        color: #0f172a;
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+      #error-box {
+        display: none;
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.96);
+        color: #991b1b;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px;
+        font-size: 14px;
+        z-index: 30;
+      }
+      #toast {
+        position: absolute;
+        left: 50%;
+        bottom: 14px;
+        transform: translateX(-50%) translateY(12px);
+        background: #0f172a;
+        color: #ffffff;
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 160ms ease, transform 160ms ease;
+        z-index: 25;
+      }
+      #shell.dark #toast {
+        background: #f8fafc;
+        color: #0f172a;
+      }
+      #toast.show {
+        opacity: 0.95;
+        transform: translateX(-50%) translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="shell">
+      <div id="editor"></div>
+      <div id="empty">
+        <p>Drop or choose a PDF to auto-detect PII and permanently flatten redactions locally in your browser.</p>
+        <button id="pick-btn" type="button">Choose PDF</button>
+        <input id="file-input" type="file" accept="application/pdf,.pdf" hidden />
+      </div>
+      <div id="error-box" role="alert"></div>
+      <div id="toast" role="status" aria-live="polite">Saved</div>
+    </div>
+    <script src="./pdf-redaction-editor.global.js"></script>
+    <script>
+      (function () {
+        const DEFAULT_PDFJS_CDN = "https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.149/build/pdf.min.mjs";
+        const DEFAULT_WORKER_CDN = "https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.149/build/pdf.worker.min.mjs";
+
+        const shell = document.getElementById("shell");
+        const editorHost = document.getElementById("editor");
+        const emptyBox = document.getElementById("empty");
+        const errorBox = document.getElementById("error-box");
+        const pickBtn = document.getElementById("pick-btn");
+        const fileInput = document.getElementById("file-input");
+        const toast = document.getElementById("toast");
+
+        let instance = null;
+        let lastMountKey = "";
+        let lastHeight = 0;
+        let currentArgs = null;
+        let currentStTheme = null;
+        let localPickedFile = null;
+        let toastTimer = null;
+        const pdfjsCache = new Map();
+
+        function send(type, extra) {
+          window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type: type }, extra || {}), "*");
+        }
+
+        function setHeight(px) {
+          const h = Math.max(420, Math.round(px || 680));
+          shell.style.height = h + "px";
+          if (h !== lastHeight) {
+            lastHeight = h;
+            send("streamlit:setFrameHeight", { height: h });
+          }
+        }
+
+        function flashToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add("show");
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toast.classList.remove("show");
+          }, 2200);
+        }
+
+        function showError(msg) {
+          errorBox.textContent = msg;
+          errorBox.style.display = "flex";
+        }
+
+        function hideError() {
+          errorBox.style.display = "none";
+          errorBox.textContent = "";
+        }
+
+        function resolveTheme(mode, stTheme) {
+          if (mode === "dark" || mode === "light") return mode;
+          if (stTheme && stTheme.base === "dark") return "dark";
+          if (stTheme && stTheme.base === "light") return "light";
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+
+        function base64DataUrlToUint8Array(dataUrl) {
+          const comma = dataUrl.indexOf(",");
+          const b64 = comma >= 0 ? dataUrl.slice(comma + 1) : dataUrl;
+          const bin = atob(b64);
+          const out = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+          return out;
+        }
+
+        function bytesToPdfDataUrl(bytes) {
+          const chunks = [];
+          const step = 0x8000;
+          for (let i = 0; i < bytes.length; i += step) {
+            chunks.push(String.fromCharCode.apply(null, bytes.subarray(i, i + step)));
+          }
+          return "data:application/pdf;base64," + btoa(chunks.join(""));
+        }
+
+        function loadPdfJs(src) {
+          const url = src || DEFAULT_PDFJS_CDN;
+          let cached = pdfjsCache.get(url);
+          if (!cached) {
+            cached = import(url);
+            pdfjsCache.set(url, cached);
+          }
+          return cached;
+        }
+
+        async function mount(args, stTheme) {
+          currentArgs = args || {};
+          currentStTheme = stTheme || null;
+          hideError();
+
+          const height = Number(currentArgs.height || 680);
+          setHeight(height);
+
+          const resolvedTheme = resolveTheme(currentArgs.theme || "auto", stTheme);
+          shell.classList.toggle("dark", resolvedTheme === "dark");
+
+          const src = currentArgs.pdf || localPickedFile;
+          if (!src) {
+            if (instance) {
+              instance.destroy();
+              instance = null;
+              lastMountKey = "";
+            }
+            editorHost.style.display = "none";
+            emptyBox.style.display = "flex";
+            return;
+          }
+
+          editorHost.style.display = "block";
+          emptyBox.style.display = "none";
+
+          const opts = Object.assign({}, currentArgs.options || {});
+          const pdfjsSrc = currentArgs.pdfjsSrc || DEFAULT_PDFJS_CDN;
+          const workerSrc = opts.workerSrc || DEFAULT_WORKER_CDN;
+
+          const mountKey = JSON.stringify({
+            pdfKey: currentArgs.pdfKey || (localPickedFile ? "local:" + localPickedFile.name + ":" + localPickedFile.size : ""),
+            pdfjsSrc: pdfjsSrc,
+            workerSrc: workerSrc,
+            resolvedTheme: resolvedTheme,
+            opts: opts,
+          });
+          if (mountKey === lastMountKey && instance) return;
+          lastMountKey = mountKey;
+
+          if (instance) {
+            instance.destroy();
+            instance = null;
+          }
+
+          try {
+            const pdfjs = await loadPdfJs(pdfjsSrc);
+            const source = typeof src === "string" && src.startsWith("data:")
+              ? base64DataUrlToUint8Array(src)
+              : src;
+
+            const editorOpts = Object.assign({}, opts, {
+              pdfjs: pdfjs,
+              workerSrc: workerSrc,
+              fileName: opts.fileName || (localPickedFile && localPickedFile.name) || "redacted.pdf",
+              onSave: function (result) {
+                const dataUrl = bytesToPdfDataUrl(result.bytes);
+                const saveId = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+                send("streamlit:setComponentValue", {
+                  value: {
+                    action: "save",
+                    saveId: saveId,
+                    dataUrl: dataUrl,
+                    fileName: result.file ? result.file.name : (opts.fileName || "redacted.pdf"),
+                    pageCount: result.pageCount,
+                    redactionCount: result.redactionCount,
+                    annotationCount: result.annotationCount,
+                    dpi: result.dpi,
+                    verification: result.verification,
+                  },
+                  dataType: "json",
+                });
+                flashToast(result.verification && result.verification.clean
+                  ? "Verified 0 leaks & sent to Streamlit"
+                  : "Redacted PDF sent to Streamlit");
+              },
+              onCancel: function () {
+                send("streamlit:setComponentValue", {
+                  value: { action: "cancel", saveId: Date.now().toString(36) },
+                  dataType: "json",
+                });
+              },
+              onError: function (err) {
+                showError(err && err.message ? err.message : "Could not load PDF.");
+              },
+            });
+
+            instance = window.PdfRedactionEditor.createPdfRedactor(editorHost, source, editorOpts);
+          } catch (err) {
+            lastMountKey = "";
+            showError(err && err.message ? err.message : "Could not initialize PDF redaction editor.");
+          }
+        }
+
+        function handleFile(file) {
+          if (!file) return;
+          if (file.type && file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) return;
+          localPickedFile = file;
+          lastMountKey = "";
+          void mount(currentArgs || {}, currentStTheme);
+        }
+
+        pickBtn.addEventListener("click", function () { fileInput.click(); });
+        fileInput.addEventListener("change", function () {
+          if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]);
+        });
+        shell.addEventListener("dragover", function (ev) { ev.preventDefault(); });
+        shell.addEventListener("drop", function (ev) {
+          ev.preventDefault();
+          if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]) {
+            handleFile(ev.dataTransfer.files[0]);
+          }
+        });
+
+        window.addEventListener("message", function (event) {
+          const data = event.data;
+          if (!data || data.type !== "streamlit:render") return;
+          void mount(data.args, data.theme);
+        });
+
+        send("streamlit:componentReady", { apiVersion: 1 });
+        setHeight(680);
+      })();
+    </script>
+  </body>
+</html>
