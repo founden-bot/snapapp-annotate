@@ -12,10 +12,10 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = ">= 3.0"
   spec.metadata = {
     "homepage_uri" => spec.homepage,
-    "documentation_uri" => "https://github.com/founden-bot/rails_pdf_redaction#readme",
-    "source_code_uri" => "https://github.com/founden-bot/rails_pdf_redaction",
-    "bug_tracker_uri" => "https://github.com/founden-bot/rails_pdf_redaction/issues",
-    "changelog_uri" => "https://github.com/founden-bot/rails_pdf_redaction/blob/main/CHANGELOG.md",
+    "documentation_uri" => "https://github.com/founden-bot/snapapp-annotate/tree/main/rails-pdf#readme",
+    "source_code_uri" => "https://github.com/founden-bot/snapapp-annotate/tree/main/rails-pdf",
+    "bug_tracker_uri" => "https://github.com/founden-bot/snapapp-annotate/issues",
+    "changelog_uri" => "https://github.com/founden-bot/snapapp-annotate/blob/main/rails-pdf/CHANGELOG.md",
     "rubygems_mfa_required" => "false"
   }
   spec.files = Dir["lib/**/*.rb", "app/assets/**/*.js", "README.md", "CHANGELOG.md", "LICENSE.md"]
