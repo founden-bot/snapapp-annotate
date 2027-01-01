@@ -1,6 +1,6 @@
 {
   "name": "pdf-redaction-editor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Permanent, leak-proof client-side PDF redaction and annotation editor for web apps. Auto-detect and black out PII (emails, SSNs, Luhn cards, phones, IBANs), flatten pages to clean PDFs with zero surviving text or metadata, and verify 0 leaks in the browser.",
   "keywords": [
     "pdf",
@@ -34,6 +34,8 @@
   "type": "module",
   "sideEffects": [
     "./dist/element.js",
+    "./dist/field.js",
+    "./dist/field.min.js",
     "./dist/pdf-redaction-editor.global.js"
   ],
   "main": "./dist/index.js",
@@ -54,6 +56,11 @@
       "types": "./dist/element.d.ts",
       "default": "./dist/element.js"
     },
+    "./field": {
+      "types": "./dist/field.d.ts",
+      "default": "./dist/field.js"
+    },
+    "./dist/field.min.js": "./dist/field.min.js",
     "./package.json": "./package.json"
   },
   "files": [
