@@ -1,0 +1,78 @@
+{
+  "name": "dropzone-pdf-redaction",
+  "version": "1.0.0",
+  "description": "Dropzone (v5/v6) and react-dropzone plugin for permanent client-side PDF redaction and automatic PII detection before upload. Flattens pages locally with zero surviving text streams or metadata.",
+  "keywords": [
+    "dropzone",
+    "react-dropzone",
+    "dropzone-plugin",
+    "dropzone pdf",
+    "react-dropzone pdf",
+    "pdf redaction",
+    "redact pdf",
+    "pii redaction",
+    "pdf editor",
+    "gdpr",
+    "hipaa",
+    "pdf-redaction-editor",
+    "snapapp"
+  ],
+  "homepage": "https://snapapp.im/annotate/dropzone-pdf",
+  "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/snapapp-annotate.git",
+    "directory": "dropzone-pdf"
+  },
+  "license": "MIT",
+  "author": "SnapApp (https://snapapp.im)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "pdf-redaction-editor": "^1.0.0"
+  },
+  "peerDependencies": {
+    "dropzone": ">=5.0.0 <7.0.0",
+    "pdfjs-dist": ">=4.0.0 <7.0.0",
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "dropzone": { "optional": true },
+    "pdfjs-dist": { "optional": true },
+    "react": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "dropzone": "^6.3.5",
+    "esbuild": "^0.28.2",
+    "pdfjs-dist": "^5.4.149",
+    "playwright": "^1.66.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.8.0"
+  }
+}
