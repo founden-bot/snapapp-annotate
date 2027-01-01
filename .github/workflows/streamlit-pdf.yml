@@ -1,0 +1,33 @@
+name: Publish streamlit-pdf-redaction to PyPI
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    defaults:
+      run:
+        working-directory: streamlit-pdf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build and test dependencies
+        run: python -m pip install --upgrade pip build pytest streamlit twine
+      - name: Run unit tests
+        run: |
+          pip install -e . --no-deps
+          pytest -v tests/test_component.py
+      - name: Build sdist and wheel
+        run: |
+          python -m build
+          twine check dist/*
+      - name: Publish to PyPI via Trusted Publisher (OIDC)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: streamlit-pdf/dist/
