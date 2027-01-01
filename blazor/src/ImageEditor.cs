@@ -69,7 +69,9 @@ public sealed class ImageEditor : ComponentBase, IAsyncDisposable
             if (!ReferenceEquals(Options, _options))
             {
                 (_src, _data, _options) = (Src, Data, Options);
-                await _editor.InvokeVoidAsync("options", (Options ?? new()).ToJson(), picture, Src, Data);
+                var options = Options ?? new();
+                _calls!.Value.MaxResultBytes = options.MaxResultBytes;
+                await _editor.InvokeVoidAsync("options", options.ToJson(), picture, Src, Data);
             }
             else if (picture)
             {

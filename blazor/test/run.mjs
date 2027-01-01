@@ -27,8 +27,11 @@ if (kind === "server") {
     r.setHeader("content-type", types[path.extname(f)] ?? "application/octet-stream"); r.end(fs.readFileSync(f));
   }).listen(+port, "127.0.0.1"); await new Promise((yes) => app.once("listening", yes));
 }
-const browser = await playwright[engine].launch({ ...(engine === "chromium" ? { args: ["--auto-accept-this-tab-capture"], ...(process.env.CHROME ? { channel: "chrome" } : {}) } : {}) });
+const browser = await playwright[engine].launch({ ...(engine === "chromium" ? { args: ["--mute-audio", "--auto-accept-this-tab-capture"], ...(process.env.CHROME ? { channel: "chrome" } : {}) } : {}) });
 const page = await browser.newPage({ viewport: { width: 1100, height: 1000 } }), errors = []; page.setDefaultTimeout(8000);
+let sent = 0;
+page.on("websocket", socket => socket.on("framesent", ({ payload }) => { sent += Buffer.byteLength(payload); }));
+page.on("request", req => { if (req.method() === "POST") sent += req.postDataBuffer()?.length ?? 0; });
 page.on("pageerror", (e) => errors.push(String(e))); // Chrome complains about the "unload" that Blazor's own script used until .NET 10.
 page.on("console", (m) => { if (m.type() === "error" && !/unload is not allowed/.test(m.text())) errors.push(m.text()); });
 const test = async (name, run) => { try { await run(); console.log("  ok  ", name); } catch (e) { console.log("  FAIL", name, "\n", String(e.message ?? e).slice(0, 400), errors.map((x) => x.slice(0, 300)), said.slice(-6).join("").slice(0, 900)); process.exitCode = 1; } };
@@ -40,12 +43,97 @@ const only = (part) => assert.deepEqual(errors.splice(0).filter((e) => !e.includ
 const start = async (query = "") => { errors.splice(0); await page.goto(`http://127.0.0.1:${port}/${query}`, { timeout: 60000 }); await page.waitForSelector("#upload", { timeout: 60000 }); await page.waitForTimeout(kind === "server" ? 1200 : 300); };
 await start();
 
+const input = page.locator("#attachment");
+const transfer = (how, count = 1) => input.evaluate(async (button, [how, count]) => {
+  const canvas = document.createElement("canvas");
+  canvas.width = 600; canvas.height = 400;
+  const c = canvas.getContext("2d");
+  c.fillStyle = "#fff"; c.fillRect(0, 0, 600, 400);
+  c.fillStyle = "#f00"; c.fillRect(200, 150, 200, 100);
+  const blob = await new Promise(resolve => canvas.toBlob(resolve));
+  const data = new DataTransfer();
+  for (let i = 0; i < count; ++i) data.items.add(new File([blob], i + ".png", { type: blob.type }));
+  button.focus();
+  const init = { bubbles: true, cancelable: true };
+  if (how === "drop") {
+    button.dispatchEvent(new DragEvent("dragover", { ...init, dataTransfer: data }));
+    return button.dispatchEvent(new DragEvent("drop", { ...init, dataTransfer: data }));
+  }
+  const paste = new ClipboardEvent("paste", { ...init, clipboardData: data });
+  if (!paste.clipboardData?.files.length) Object.defineProperty(paste, "clipboardData", { value: data });
+  return button.dispatchEvent(paste);
+}, [how, count]);
+
+await test("choosing a 4 MB image then cancelling transmits no file or form", async () => {
+  await page.waitForSelector("#attachment:enabled");
+  await page.fill("#message", "Describe the error");
+  const before = sent;
+  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), input.click()]);
+  await chooser.setFiles(file("large")); await opened();
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await says("attached", "cancelled"); await says("count", "0");
+  if (kind === "server" && engine === "chromium") console.log("  before Done (cancelled), outgoing bytes:", sent - before);
+  assert.ok(sent - before < 32000, "only small events should reach the server");
+  assert.equal(await page.inputValue("#message"), "Describe the error");
+  await says("submitted", "False");
+});
+await test("pasted screenshot reaches C# only on Done, with the original pixels gone", async () => {
+  assert.equal(await transfer("paste"), false); await opened();
+  const box = await dialog.getByRole("application").boundingBox();
+  const x = box.x + box.width / 2, y = box.y + box.height / 2;
+  await page.mouse.move(x - 115, y - 70);
+  await page.mouse.down(); await page.mouse.move(x + 115, y + 70, { steps: 8 }); await page.mouse.up();
+  await says("count", "0");
+  await done(dialog); await says("count", "1"); await says("said", "600x400 1 image/png small");
+  const red = await page.locator("#result").evaluate(async image => {
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+    const c = canvas.getContext("2d"); c.drawImage(image, 0, 0);
+    const pixels = c.getImageData(0, 0, 600, 400).data;
+    let red = 0;
+    for (let i = 0; i < pixels.length; i += 4) if (pixels[i] > 220 && pixels[i + 1] < 30 && pixels[i + 2] < 30) red++;
+    return red;
+  });
+  assert.equal(red, 0);
+});
+await test("drop honours new options, rejects a batch and does not submit its form", async () => {
+  await transfer("drop", 2);
+  await page.getByText("Choose one picture at a time.").waitFor();
+  await page.click("#resize"); await page.waitForSelector("#resize:disabled");
+  assert.equal(await transfer("drop"), false); await opened(); await done(dialog);
+  await says("count", "2"); await says("said", "250x167 0 image/png small"); await says("submitted", "False");
+  assert.equal(await page.getByText("Choose one picture at a time.").count(), 0);
+});
+await test("a disabled, reset or removed input never attaches a stale edit", async () => {
+  await page.click("#disable"); await page.waitForSelector("#attachment:disabled");
+  await transfer("paste"); assert.equal(await dialog.count(), 0);
+  await page.click("#disable"); await page.waitForSelector("#attachment:enabled");
+  await transfer("paste"); await opened(); await page.evaluate(() => document.getElementById("disable").click());
+  await dialog.waitFor({ state: "detached" });
+  await page.click("#disable"); await page.waitForSelector("#attachment:enabled");
+  await transfer("paste"); await opened(); await page.evaluate(() => document.getElementById("ticket").reset());
+  await dialog.waitFor({ state: "detached" });
+  await transfer("drop"); await opened(); await page.evaluate(() => document.getElementById("toggle").click());
+  await dialog.waitFor({ state: "detached" });
+  await page.waitForSelector("#attachment", { state: "detached" }); await page.click("#toggle"); await page.waitForSelector("#attachment:enabled");
+  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), input.click()]);
+  await chooser.setFiles(file("photo")); await opened(); await done(dialog); await says("count", "3");
+  await says("said", "250x188 0 image/png small");
+  assert.deepEqual(errors, []);
+});
+await start();
+
 await test("the service opens a chosen file and answers with the finished picture", async () => {
   await page.setInputFiles("input[type=file]", file("photo")); await opened(); await drag(dialog, [0.35, 0.4], [0.6, 0.6]); await done(dialog);
   await says("said", "800x600 1 image/png small"); await page.waitForFunction(() => document.querySelector("#result")?.naturalWidth === 800);
 });
 await test("a picture of 4 MB goes both ways", async () => {
-  await page.setInputFiles("input[type=file]", file("large")); await opened(); await drag(dialog, [0.35, 0.4], [0.6, 0.6]); await done(dialog); await says("said", "1400x1000 1 image/png large");
+  const before = sent;
+  await page.setInputFiles("input[type=file]", file("large")); await opened();
+  if (kind === "server" && engine === "chromium") console.log("  InputFile baseline before Done, outgoing bytes:", sent - before);
+  if (kind === "server" && engine === "chromium") assert.ok(sent - before > 2_000_000, "the monitor must detect an original read by InputFile");
+  await drag(dialog, [0.35, 0.4], [0.6, 0.6]); await done(dialog); await says("said", "1400x1000 1 image/png large");
 });
 await test("PickAsync lets the user choose, and writes the file that was asked for", async () => {
   const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.click("#pick")]); await chooser.setFiles(file("photo")); await opened(); await done(dialog); await says("said", "400x300 0 image/jpeg small");
@@ -81,7 +169,10 @@ await test("Cancel in the page, and the editor leaves with the page", async () =
 await test("a license takes the mark away in both, a forged one in neither", async () => {
   const forged = `SA1.${Buffer.from(JSON.stringify({ id: "x", plan: "studio", at: "2026-12-24" })).toString("base64url")}.${Buffer.alloc(64, 7).toString("base64url")}`;
   for (const [key, marks] of [[forged, 1], ...(process.env.LICENSE_KEY ? [[process.env.LICENSE_KEY, 0]] : [])]) {
-    await start(`?key=${key}`); await page.click("#page"); await here.locator("canvas").first().waitFor(); await page.waitForTimeout(500); assert.equal(await here.locator("a.mark").count(), marks); await page.click("#page");
+    await start(`?key=${key}`); await page.waitForSelector("#attachment:enabled");
+    await transfer("paste"); await opened(); assert.equal(await dialog.locator("a.mark").count(), marks);
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await page.click("#page"); await here.locator("canvas").first().waitFor(); await page.waitForTimeout(500); assert.equal(await here.locator("a.mark").count(), marks); await page.click("#page");
     await page.setInputFiles("input[type=file]", file("photo")); await opened(); assert.equal(await dialog.locator("a.mark").count(), marks);
   }
 });

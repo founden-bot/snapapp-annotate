@@ -6,6 +6,20 @@
 @inject NavigationManager Nav
 
 <h1>Press</h1>
+<form id="ticket" @onsubmit:preventDefault @onsubmit="() => _submitted = true">
+    <input id="message" />
+    @if (_showInput)
+    {
+        <ImageEditorInput id="attachment" Options="_inputOptions" Saved="Attach" Disabled="_disabled"
+                          Cancelled="@(() => _attachment = "cancelled")">Attach screenshot</ImageEditorInput>
+    }
+    <button id="toggle" type="button" @onclick="() => _showInput = !_showInput">Toggle input</button>
+    <button id="disable" type="button" @onclick="() => _disabled = !_disabled">Disable</button>
+    <button id="resize" type="button" disabled="@(_inputOptions.MaxWidth is not null)" @onclick="Resize">Resize</button>
+</form>
+<output id="attached">@_attachment</output>
+<output id="count">@_count</output>
+<output id="submitted">@_submitted.ToString()</output>
 <InputFile accept="image/*" OnChange="Chosen" />
 <button id="pick" @onclick="Pick">Pick</button>
 <button id="screen" @onclick="Screen">Screen</button>
@@ -35,7 +49,22 @@
     private ImageEditorOptions _options = new();
     private string? Key => Nav.Uri.Contains("?key=") ? Nav.Uri.Split("?key=")[1] : null;
 
-    protected override void OnInitialized() => _options = new() { LicenseKey = Key };
+    private bool _showInput = true, _disabled, _submitted;
+    private int _count;
+    private string _attachment = "";
+    private ImageEditorOptions _inputOptions = new();
+    protected override void OnInitialized()
+    {
+        _options = new() { LicenseKey = Key };
+        _inputOptions = new() { Tool = ImageTool.Redact, RedactStyle = RedactStyle.Solid, LicenseKey = Key };
+    }
+    private void Attach(EditedImage image)
+    {
+        _attachment = "attached";
+        _count++;
+        Show(image);
+    }
+    private void Resize() => _inputOptions = new() { MaxWidth = 250, LicenseKey = Key };
 
     private static int Shapes(string state) => JsonDocument.Parse(state).RootElement.GetProperty("shapes").GetArrayLength();
     private void Show(EditedImage? made)

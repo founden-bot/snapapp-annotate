@@ -163,12 +163,17 @@ async pick(file: File) {
 dotnet add package Blazor.ImageEditor
 ```
 
-```csharp
-var result = await Editor.OpenAsync(await ImageSource.FromFileAsync(e.File)); // null when the user cancels
-if (result is not null) await blobs.UploadAsync("photo.png", result.OpenRead());
+```razor
+@using SnapApp.Blazor
+<ImageEditorInput Saved="Attach" />
+
+@code {
+    private EditedImage? _attachment;
+    private void Attach(EditedImage image) => _attachment = image;
+}
 ```
 
-[Blazor.ImageEditor](https://www.nuget.org/packages/Blazor.ImageEditor) is a package of its own for Blazor Server, WebAssembly and Blazor Web Apps, with a service and an `<ImageEditor>` component. No script tag and no npm. [Try it](https://snapapp.im/annotate/blazor) · [Its README](blazor/README.md)
+[Blazor.ImageEditor](https://www.nuget.org/packages/Blazor.ImageEditor) lets someone paste, drop or choose a screenshot and cover private details before upload. Even on Blazor Server only the finished picture and drawing state go to C# on Done. Also includes the inline `<ImageEditor>` and `ImageEditorService`. [Try the screenshot input](https://snapapp.im/annotate/blazor?utm_source=github&utm_medium=readme#editor-demo) · [Blazor examples](blazor/README.md)
 
 ## Laravel Filament (3, 4 and 5)
 

@@ -1,16 +1,16 @@
 # Blazor.ImageEditor
 
-An image editor for **Blazor**. People draw arrows, boxes and text on a photo or screenshot, number the steps, crop, rotate and cover what is private, and your C# gets the finished picture as bytes.
+Let people paste, drop or choose a screenshot in a Blazor support form and cover private details **before upload**. Even on Blazor Server, the original stays in the browser. People can also crop, rotate, draw arrows, add text and number steps.
 
 ![The editor open on a screenshot: an arrow, numbered steps and a covered card number](https://raw.githubusercontent.com/founden-bot/snapapp-annotate/main/docs/editor.png)
 
 - **Blazor Server, WebAssembly and Blazor Web Apps**, on .NET 8, 9 and 10. A WebAssembly app can be trimmed.
 - **Large pictures work on Blazor Server.** They come as a stream, so you do not have to raise SignalR's 32 KB message limit.
-- **Covered is covered.** Blur, mosaic and solid covers are painted new and hold nothing of what was under them.
-- **No script tag, no stylesheet.** 25 KB of script, loaded when the editor first opens, and nothing from other servers.
+- **Redaction.** A solid cover replaces the pixels underneath in the exported picture.
+- **No script tag or stylesheet to add.** The package serves the editor from your app.
 - Mouse, pen and touch. 24 languages, light and dark.
 
-[Try the editor in your browser](https://snapapp.im/annotate) · [License](https://snapapp.im/annotate#license)
+[Try the editor in your browser](https://snapapp.im/annotate/blazor?utm_source=nuget&utm_medium=package#editor-demo) · [License](https://snapapp.im/annotate/blazor?utm_source=nuget&utm_medium=package#license)
 
 ## Install
 
@@ -18,36 +18,61 @@ An image editor for **Blazor**. People draw arrows, boxes and text on a photo or
 dotnet add package Blazor.ImageEditor
 ```
 
-```csharp
-// Program.cs. In a Blazor Web App with WebAssembly components, add it to the client project too.
-using SnapApp.Blazor;
+Use an interactive page (Interactive Server, WebAssembly or Auto). The screenshot input and inline editor need no service registration.
 
-builder.Services.AddImageEditor();
-```
+## Attach a screenshot to a ticket
 
-The page has to be interactive (`@rendermode InteractiveServer`, `InteractiveWebAssembly` or `InteractiveAuto` in a Blazor Web App).
-
-## Open it on a picture
+Add this to a Razor component. The Redact tool opens first. Drag over the details you want to cover, then press Done.
 
 ```razor
 @using SnapApp.Blazor
-@using Microsoft.AspNetCore.Components.Forms
-@inject ImageEditorService Editor
 
-<InputFile accept="image/*" OnChange="Edit" />
-@if (_photo is not null)
+<ImageEditorInput Saved="Attach" Options="_options">
+    Choose or drop a screenshot, or focus here and paste
+</ImageEditorInput>
+@if (_attachment is not null)
 {
-    <img src="@_photo" alt="Your photo" />
+    <img src="@_attachment.ToDataUrl()" alt="Screenshot for this ticket" />
 }
 
 @code {
-    private string? _photo;
-
-    private async Task Edit(InputFileChangeEventArgs e)
+    private EditedImage? _attachment;
+    private readonly ImageEditorOptions _options = new()
     {
-        var image = await ImageSource.FromFileAsync(e.File);
-        var result = await Editor.OpenAsync(image); // null when the user cancels
-        if (result is not null) _photo = result.ToDataUrl();
+        Tool = ImageTool.Redact,
+        RedactStyle = RedactStyle.Solid
+    };
+
+    private void Attach(EditedImage image) => _attachment = image;
+}
+```
+
+- **Choose, drop or paste one image.** Tab to the button before pasting. Pasting in a text box still works as usual.
+- **Done** calls `Saved` with the rendered file and drawing state. Blazor Server receives those two streams only then. WebAssembly runs C# in the browser. Keep `image.Bytes` and `image.ContentType` for the ticket. Validate the file and enforce limits on your server as you would for any upload.
+- **Cancel** sends no image. A previous attachment stays in place. Optional callbacks are `Cancelled` and `Failed` (an error message). Without a failure handler the message appears beside the button.
+- **Disable** with `Disabled="true"`. Disabling the input, resetting the form or removing the input closes a pending edit. The button never submits the form.
+- **Existing InputFile code** that calls `ImageSource.FromFileAsync(e.File)` reads the original into .NET. On Blazor Server that transfers the original before editing. Replace that input with `ImageEditorInput` for local review.
+
+## Open an existing picture with the service
+
+```csharp
+// Program.cs in each project using the service
+using SnapApp.Blazor;
+builder.Services.AddImageEditor();
+```
+
+```razor
+@using SnapApp.Blazor
+@inject ImageEditorService Editor
+
+<button type="button" @onclick="Edit">Edit photo</button>
+
+@code {
+    private EditedImage? _photo;
+    private async Task Edit()
+    {
+        var result = await Editor.OpenAsync("/photos/roof-12.jpg");
+        if (result is not null) _photo = result;
     }
 }
 ```
@@ -70,7 +95,7 @@ A picture that cannot be opened is told to the user too, and `OpenAsync` throws 
 
 ## Put the editor in your page
 
-Give it a height; the editor fills it.
+Give it a height and the editor fills it.
 
 ```razor
 <ImageEditor Src="/photos/roof-12.jpg" Options="_options" Saved="Keep" Cancelled="Close" style="height: 600px" />
@@ -131,7 +156,8 @@ The component is MIT. The editor in it is [SnapApp Annotate](https://snapapp.im/
 | Tools for developers | A component, template or kit that other developers build with | $1,490 once |
 
 ```csharp
-await Editor.OpenAsync(image, new() { LicenseKey = "SA1…" });
+// Pass this to ImageEditorInput or ImageEditor with Options="_options".
+private readonly ImageEditorOptions _options = new() { LicenseKey = "SA1…" };
 ```
 
-[Get a license](https://snapapp.im/annotate#license): $199 once, the key arrives at once and works offline, and Stripe sends the invoice. Questions: hello@snapapp.im
+[Get a license](https://snapapp.im/annotate/blazor?utm_source=nuget&utm_medium=package#license): $199 once, the key arrives at once and works offline, and Stripe sends the invoice.

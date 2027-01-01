@@ -8,18 +8,25 @@ namespace SnapApp.Blazor;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public sealed class EditorCalls
 {
-    private readonly long _most;
+    internal long MaxResultBytes { get; set; }
     private readonly Func<EditedImage, Task> _save;
     private readonly Func<Task>? _cancel;
     private readonly Func<string, Task>? _change, _fail;
 
     internal EditorCalls(long most, Func<EditedImage, Task> save, Func<Task>? cancel = null, Func<string, Task>? change = null, Func<string, Task>? fail = null)
-        => (_most, _save, _cancel, _change, _fail) = (most, save, cancel, change, fail);
+        => (MaxResultBytes, _save, _cancel, _change, _fail) = (most, save, cancel, change, fail);
 
     /// <summary>Done was pressed. The picture and the drawings come as streams, since Blazor Server takes no large message.</summary>
     [JSInvokable]
     public async Task Save(IJSStreamReference picture, IJSStreamReference state, string type, int width, int height)
-        => await _save(new EditedImage(await Read(picture, _most), type, width, height, Encoding.UTF8.GetString(await Read(state, _most))));
+    {
+        await using (picture)
+        await using (state)
+        {
+            var limit = MaxResultBytes;
+            await _save(new EditedImage(await Read(picture, limit), type, width, height, Encoding.UTF8.GetString(await Read(state, limit))));
+        }
+    }
 
     /// <summary>Cancel was pressed.</summary>
     [JSInvokable]
@@ -27,7 +34,11 @@ public sealed class EditorCalls
 
     /// <summary>Something was drawn.</summary>
     [JSInvokable]
-    public async Task Change(IJSStreamReference state) => await (_change?.Invoke(Encoding.UTF8.GetString(await Read(state, _most))) ?? Task.CompletedTask);
+    public async Task Change(IJSStreamReference state)
+    {
+        await using (state)
+            await (_change?.Invoke(Encoding.UTF8.GetString(await Read(state, MaxResultBytes))) ?? Task.CompletedTask);
+    }
 
     /// <summary>Something went wrong.</summary>
     [JSInvokable]
@@ -35,12 +46,9 @@ public sealed class EditorCalls
 
     private static async Task<byte[]> Read(IJSStreamReference from, long most)
     {
-        await using (from)
-        {
-            await using var stream = await from.OpenReadStreamAsync(most);
-            using var to = new MemoryStream();
-            await stream.CopyToAsync(to);
-            return to.ToArray();
-        }
+        await using var stream = await from.OpenReadStreamAsync(most);
+        using var to = new MemoryStream();
+        await stream.CopyToAsync(to);
+        return to.ToArray();
     }
 }

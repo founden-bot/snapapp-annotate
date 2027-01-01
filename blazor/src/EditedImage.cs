@@ -27,7 +27,7 @@ public sealed class ImageSource
     /// <summary>The bytes of a picture file.</summary>
     public static implicit operator ImageSource(byte[] bytes) => new() { Bytes = bytes };
 
-    /// <summary>The file a user chose with <c>InputFile</c>.</summary>
+    /// <summary>Reads the original file into .NET. On Blazor Server, use <see cref="ImageEditorInput"/> to let the user edit before uploading.</summary>
     public static async Task<ImageSource> FromFileAsync(IBrowserFile file, long maxAllowedSize = 50 * 1024 * 1024, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(file);

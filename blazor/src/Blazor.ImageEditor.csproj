@@ -9,13 +9,13 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <PackageId>Blazor.ImageEditor</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Title>Blazor Image Editor and Annotation Component</Title>
     <Authors>SnapApp</Authors>
     <Company>O-mega Enterprise, Inc.</Company>
     <Copyright>Copyright (c) 2026 O-mega Enterprise, Inc.</Copyright>
-    <Description>Image editor and annotation component for Blazor: arrows, boxes, text, numbered steps, crop, rotate, and redaction that cannot be worked back. Works in Blazor Server, WebAssembly and Blazor Web Apps on .NET 8, 9, 10 and later, by mouse, pen and touch. One component, one service, no other dependency.</Description>
-    <PackageTags>blazor image-editor image-annotation annotation screenshot markup crop redact redaction arrow signature photo component razor webassembly blazor-server blazor-component</PackageTags>
+    <Description>Blazor image editor with a screenshot input. Paste, drop or choose a picture and redact private details before upload. Draw arrows, boxes, text and numbered steps, crop and rotate. Blazor Server, WebAssembly and Blazor Web Apps on .NET 8, 9 and 10. Includes an inline editor and a service for existing images.</Description>
+    <PackageTags>blazor image-editor image-annotation annotation screenshot clipboard paste drag-and-drop upload markup crop redact redaction arrow photo component razor webassembly blazor-server blazor-component</PackageTags>
     <PackageProjectUrl>https://snapapp.im/annotate/blazor</PackageProjectUrl>
     <RepositoryUrl>https://github.com/founden-bot/snapapp-annotate</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
