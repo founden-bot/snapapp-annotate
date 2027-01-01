@@ -14,6 +14,15 @@ A screenshot and image editor for your own web app. Your users mark up a picture
 
 Free in any product, commercial ones too, with a small SnapApp mark in the corner of the editor (never on the finished picture). A one-time commercial license removes the mark across unlimited developers and users ($199 One product, $499 All your products, $1,490 Tools for developers / OEM) with an instant Stripe VAT/EIN invoice and a downloadable 1-page Security & Procurement Brief PDF on the license page.
 
+## Permanent Client-Side PDF Redaction (`pdf-redaction-editor`)
+
+Need permanent, zero-upload **PDF redaction** in your web app or directly in the browser (destroying `/FlateDecode` text streams, fonts, annotations, and `/Author` / XMP metadata instead of drawing leaky black boxes)?
+
+- **JavaScript / TypeScript / React / Plain HTML (`v1.3.0`):** `npm install pdf-redaction-editor` ([docs & live demo](https://snapapp.im/annotate/pdf?utm_source=github&utm_medium=readme&utm_campaign=annotate_pdf))
+- **Upload & Framework Wrappers (7 packages, 100% local):** `uppy-pdf-redaction`, `filepond-pdf-redaction`, `dropzone-pdf-redaction` (npm), `django-pdf-redaction`, `streamlit-pdf-redaction` (PyPI), and `rails_pdf_redaction` (RubyGems).
+- **Auto-Detected PII (US, EU & Japan):** US SSN, EIN, ABA bank routing/account, HIPAA MRN, Medicare MBI, plus checksum-validated German Steuer-ID, French NIR, Spanish DNI/NIE, Italian Codice Fiscale, and Japanese My Number.
+- **Standalone Offline Browser Redactor (for tax, legal, HR & HIPAA teams):** [snapapp.im/tools/redact-pdf](https://snapapp.im/tools/redact-pdf?utm_source=github&utm_medium=readme&utm_campaign=annotate_pdf) · [Compare vs Adobe Acrobat Pro ($239.88/yr)](https://snapapp.im/redact-pdf-offline?utm_source=github&utm_medium=readme&utm_campaign=annotate_pdf) · [Byte-level leak benchmark](https://github.com/founden-bot/snapapp/tree/main/benchmarks/offline-pdf-redaction-2027)
+
 ## Install
 
 ```sh
