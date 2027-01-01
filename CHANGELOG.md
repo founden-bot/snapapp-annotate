@@ -1,5 +1,9 @@
 # Changes
 
+## ASP.NET Core Tag Helper 1.0.0 (1 January 2027)
+
+- Review a screenshot before it reaches an MVC controller or Razor Page. The form sends the rendered PNG to its existing `IFormFile` property. [Examples](aspnet/README.md)
+
 ## 1.5.0 (1 January 2027)
 
 - Load `dist/field.js` and add `data-annotate-attachments` to an existing Trix or Lexxy editor to review pasted, dropped or selected screenshots before upload. Done inserts the rendered image through the usual upload handler. Cancel sends nothing. Supports PNG, JPEG and WebP.

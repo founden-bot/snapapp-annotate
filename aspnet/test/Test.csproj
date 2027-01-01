@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework Condition="'$(Net)' == ''">net11.0</TargetFramework>
+    <TargetFramework Condition="'$(Net)' != ''">$(Net)</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SnapApp.AspNetCore.ImageEditor" Version="1.0.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+@model Report
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Send a ticket</title></head>
+<body>
+<form asp-action="Index" method="post" enctype="multipart/form-data">
+    <label asp-for="Note"></label>
+    <input asp-for="Note">
+    <label asp-for="Screenshot"></label>
+    <snapapp-image asp-for="Screenshot" license-key="@Config["SnapApp:LicenseKey"]" />
+    <button type="reset">Reset</button>
+    <button type="submit">Send report</button>
+</form>
+</body>
+</html>

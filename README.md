@@ -8,7 +8,7 @@ A screenshot and image editor for your own web app. Your users mark up a picture
 - **Redaction that cannot be worked back.** A covered card number is not in the finished picture in any form. [How that works](#redaction)
 - **Nothing leaves the browser.** The editor makes no network requests, and runs under the strictest Content-Security-Policy.
 - **For everyone who uses your product.** Mouse, touch, pen and keyboard, light and dark, 24 languages including Arabic and Hebrew.
-- **JavaScript, React, Vue, Angular, Blazor, Laravel Filament, Django, Rails, or a web component** for Svelte and plain HTML. TypeScript types included.
+- **JavaScript, React, Vue, Angular, Blazor, ASP.NET Core MVC and Razor Pages, Laravel Filament, Django, Rails, or a web component** for Svelte and plain HTML. TypeScript types included.
 
 [Try it](https://snapapp.im/annotate) · [Interactive Playground](https://snapapp.im/annotate#playground) · [Documentation](https://snapapp.im/annotate/docs) · [Commercial License ($199 once)](https://snapapp.im/annotate#license)
 
@@ -174,6 +174,23 @@ dotnet add package Blazor.ImageEditor
 ```
 
 [Blazor.ImageEditor](https://www.nuget.org/packages/Blazor.ImageEditor) lets someone paste, drop or choose a screenshot and cover private details before upload. Even on Blazor Server only the finished picture and drawing state go to C# on Done. Also includes the inline `<ImageEditor>` and `ImageEditorService`. [Try the screenshot input](https://snapapp.im/annotate/blazor?utm_source=github&utm_medium=readme#editor-demo) · [Blazor examples](blazor/README.md)
+
+## ASP.NET Core MVC and Razor Pages (.NET 10+)
+
+```sh
+dotnet add package SnapApp.AspNetCore.ImageEditor
+```
+
+Add `@addTagHelper *, SnapApp.AspNetCore.ImageEditor` in `_ViewImports.cshtml`. For an `IFormFile? Screenshot` property, use this in your view.
+
+```cshtml
+<form method="post" enctype="multipart/form-data">
+    <snapapp-image asp-for="Screenshot" />
+    <button type="submit">Send report</button>
+</form>
+```
+
+Done prepares a flattened PNG locally. Only the form submit sends it. Cancel leaves any previous attachment in place. [Try a screenshot](https://snapapp.im/annotate/aspnet-core?utm_source=github&utm_medium=readme#editor-demo) · [Runnable forms](aspnet/test) · [Installation](aspnet/README.md) · [Remove the editor mark](https://snapapp.im/annotate/aspnet-core?utm_source=github&utm_medium=readme#license)
 
 ## Laravel Filament (3, 4 and 5)
 

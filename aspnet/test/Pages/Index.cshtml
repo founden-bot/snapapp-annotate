@@ -1,0 +1,17 @@
+@page
+@model ReportModel
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Attach a screenshot</title></head>
+<body>
+<form method="post" enctype="multipart/form-data">
+    <label asp-for="Ticket.Note"></label>
+    <input asp-for="Ticket.Note">
+    <label asp-for="Ticket.Screenshot"></label>
+    <snapapp-image asp-for="Ticket.Screenshot" license-key="@Config["SnapApp:LicenseKey"]" />
+    <snapapp-image asp-for="Extra" choose-text="Choose another screenshot" button-class="secondary" />
+    <button type="reset">Reset</button>
+    <button type="submit">Send report</button>
+</form>
+</body>
+</html>
