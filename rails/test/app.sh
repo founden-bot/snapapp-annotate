@@ -19,10 +19,5 @@ cp -R "$here/test/app/." .
 case "$v" in 7.*) ruby -pi -e 'puts $_; $_ = "  config.active_job.queue_adapter = :inline\n" if $_.start_with?("Rails.application.configure do"); $_ = "" unless $_.include?("queue_adapter = :inline")' config/environments/development.rb ;; esac
 bin/rails active_storage:install
 bin/rails action_text:install:migrations
-if [ "${TEST_EDITOR:-}" = trix ]; then
-  npm install --no-audit --no-fund --no-save trix
-  cp node_modules/trix/dist/trix.umd.min.js public/trix.js
-  cp "$(bundle show actiontext)/app/assets/javascripts/actiontext.js" public/actiontext.js
-fi
 bin/rails generate migration CreateTickets title:string
 bin/rails db:migrate

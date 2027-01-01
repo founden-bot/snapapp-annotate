@@ -1,9 +1,10 @@
 <% if defined?(Lexxy) %>
+  <%= stylesheet_link_tag "lexxy" %>
   <script type="importmap">{"imports":{"@rails/activestorage":"<%= asset_path("activestorage.esm.js") %>"}}</script>
   <%= javascript_include_tag "lexxy", type: "module" %>
 <% else %>
-  <script src="/trix.js" defer></script>
-  <script src="/actiontext.js" defer></script>
+  <%= stylesheet_link_tag "trix" %>
+  <%= javascript_include_tag "trix", "actiontext", defer: true %>
 <% end %>
 <%= form_with model: @ticket, url: tickets_path do |form| %>
   <%= form.annotated_rich_text_area :body, data: { kind: "ticket" }, tools: %w[arrow text redact] %>
