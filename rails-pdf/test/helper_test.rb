@@ -45,7 +45,7 @@ class RailsPdfRedactionTest < Minitest::Test
   end
 
   def test_version
-    assert_equal "1.0.0", RailsPdfRedaction::VERSION
+    assert_equal "1.0.1", RailsPdfRedaction::VERSION
   end
 
   def test_env_license_key_fallback
