@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2027-01-01)
+
+- Updated RubyGems metadata URIs (`source_code_uri`, `documentation_uri`, `bug_tracker_uri`, `changelog_uri`) to point directly to `https://github.com/founden-bot/snapapp-annotate/tree/main/rails-pdf`.
+
 ## 1.0.0 (2027-01-01)
 
 - Initial release of `rails_pdf_redaction`.
