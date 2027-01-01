@@ -81,6 +81,20 @@ const result = await redactPdfPages(
 );
 ```
 
+## Plain HTML form (zero build step)
+
+Drop one `<script>` tag on any HTML, PHP, Laravel, HTMX, or FastAPI form and add `data-pdf-redaction` to your file input:
+
+```html
+<form method="post" enctype="multipart/form-data">
+  <input type="file" name="statement" accept="application/pdf" data-pdf-redaction />
+  <button type="submit">Upload clean PDF</button>
+</form>
+<script src="https://cdn.jsdelivr.net/npm/pdf-redaction-editor@1/dist/field.min.js" defer></script>
+```
+
+Choosing a PDF opens the local redaction editor and replaces `input.files` with the verified, flattened clean PDF before submit. Pressing Cancel never attaches the unredacted file.
+
 ## Verify any PDF for redaction leaks
 
 ```ts
