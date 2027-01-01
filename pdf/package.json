@@ -1,0 +1,85 @@
+{
+  "name": "pdf-redaction-editor",
+  "version": "1.0.0",
+  "description": "Permanent, leak-proof client-side PDF redaction and annotation editor for web apps. Auto-detect and black out PII (emails, SSNs, Luhn cards, phones, IBANs), flatten pages to clean PDFs with zero surviving text or metadata, and verify 0 leaks in the browser.",
+  "keywords": [
+    "pdf",
+    "pdf redaction",
+    "redact pdf",
+    "pdf editor",
+    "pdf annotation",
+    "pdf redact",
+    "client-side pdf",
+    "permanent redaction",
+    "pii redaction",
+    "hipaa",
+    "gdpr",
+    "pdfjs",
+    "react",
+    "typescript",
+    "browser",
+    "privacy",
+    "zero upload",
+    "snapapp"
+  ],
+  "homepage": "https://snapapp.im/annotate/pdf",
+  "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/snapapp-annotate.git",
+    "directory": "pdf"
+  },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "author": "SnapApp (https://snapapp.im)",
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.js",
+    "./dist/pdf-redaction-editor.global.js"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/pdf-redaction-editor.global.js",
+  "jsdelivr": "./dist/pdf-redaction-editor.global.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "peerDependencies": {
+    "pdfjs-dist": ">=4",
+    "react": ">=17",
+    "react-dom": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "pdfjs-dist": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  }
+}
