@@ -38,7 +38,11 @@ try {
         el.dispatchEvent(new DragEvent(name, { bubbles: true, cancelable: true, dataTransfer: data, clientX: box.x + 5, clientY: box.y + 5 }));
       }
     } else {
-      el.dispatchEvent(new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: data }));
+      const paste = new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: data });
+      // Firefox may give a constructed paste event an empty clipboard even when supplied with files.
+      if (!paste.clipboardData?.files.length) Object.defineProperty(paste, "clipboardData", { value: data });
+      if (!paste.clipboardData.files.length) throw new Error("Missing test clipboard file");
+      el.dispatchEvent(paste);
     }
     return blob.size;
   }, drop);
