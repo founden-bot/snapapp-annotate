@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "streamlit-pdf-redaction"
+version = "1.0.0"
+description = "Permanent client-side PDF redaction and automatic PII detection component for Streamlit. Flattens pages locally with zero surviving text streams or metadata and verifies 0 leaks."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "LicenseRef-SnapApp-Annotate"
+license-files = ["LICENSE.md"]
+authors = [
+  { name = "SnapApp", email = "hello@snapapp.im" },
+]
+keywords = [
+  "streamlit",
+  "streamlit-component",
+  "pdf",
+  "pdf-redaction",
+  "redact",
+  "redaction",
+  "pii",
+  "gdpr",
+  "hipaa",
+  "document-redaction",
+  "pdf-editor",
+  "privacy",
+  "snapapp",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Legal Industry",
+  "Intended Audience :: Healthcare Industry",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Software Development :: User Interfaces",
+  "Topic :: Text Processing :: General",
+]
+dependencies = [
+  "streamlit>=1.20.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.urls]
+Homepage = "https://snapapp.im/annotate/streamlit-pdf"
+Documentation = "https://snapapp.im/annotate/streamlit-pdf"
+Repository = "https://github.com/founden-bot/snapapp-annotate/tree/main/streamlit-pdf"
+Issues = "https://github.com/founden-bot/snapapp-annotate/issues"
+Pricing = "https://snapapp.im/annotate/streamlit-pdf#license"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+streamlit_pdf_redaction = [
+  "py.typed",
+  "frontend/*.html",
+  "frontend/*.js",
+]
