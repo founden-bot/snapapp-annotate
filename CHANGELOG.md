@@ -1,5 +1,9 @@
 # Changes
 
+## 1.5.0 (1 January 2027)
+
+- Load `dist/field.js` and add `data-annotate-attachments` to an existing Trix or Lexxy editor to review pasted, dropped or selected screenshots before upload. Done inserts the rendered image through the usual upload handler. Cancel sends nothing. Supports PNG, JPEG and WebP.
+
 ## 1.4.9
 
 - One script for ordinary HTML forms, whatever renders them (Spring Boot, ASP.NET MVC, PHP, Go): `dist/field.js` puts the editor on every `<input type="file" data-image-annotation>`, and the form sends the finished picture like any other file. No change to the editor.

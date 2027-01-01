@@ -11,6 +11,7 @@
  *   <input type="file" accept="image/*" data-image-annotation>
  */
 import type { AnnotationState, AnnotatorOptions, ImageSource } from "../src/types";
+import { installAttachments } from "./attachments";
 
 type Editor = typeof import("../src/index");
 interface Settings {
@@ -68,7 +69,7 @@ const editable = (file: File) => /^image\//.test(file.type) && !/svg|gif/.test(f
 const END: Record<string, string> = { "image/jpeg": "jpg", "image/webp": "webp", "image/png": "png" };
 
 /** The new file, or null when it was canceled or the picture would not open. The editor has said why. */
-async function edit(source: File | string, { src, options = {} }: Settings, screen?: ImageSource): Promise<File | null> {
+async function edit(source: File | string, { src, options = {} }: Settings, screen?: ImageSource, attachment = false): Promise<File | null> {
   // `screen` is a picture of the screen, which is no file yet: `source` is then only the name it gets.
   const again = source instanceof File ? kept.get(source) : undefined, from = again?.from ?? source;
   const name = from instanceof File ? from.name : decodeURIComponent(new URL(from, location.href).pathname.split("/").pop() || "image.png");
@@ -77,20 +78,25 @@ async function edit(source: File | string, { src, options = {} }: Settings, scre
     const made = await (await load(src)).annotate(screen ?? from, { ...options, output: { type, ...options.output }, state: again?.state ?? null });
     if (!made) return null;
     const file = new File([made.blob], `${name.replace(/\.\w+$/, "") || "image"}.${made.blob.type === type && /\.jpeg$/i.test(name) ? "jpeg" : END[made.blob.type] ?? "png"}`, { type: made.blob.type });
-    if (!screen && !made.state.shapes.some((shape) => shape.kind === "redact")) kept.set(file, { from, state: made.state });
+    if (!attachment && !screen && !made.state.shapes.some((shape) => shape.kind === "redact")) kept.set(file, { from, state: made.state });
     return file;
   } catch (error) {
+    if (attachment) throw error;
     console.error(error);
     return null;
   }
+}
+
+function settingsFor(value?: string): Settings {
+  const given = JSON.parse(value || "{}") as Partial<Settings>;
+  return { ...given, src: given.src ?? beside, options: { ...everywhere, ...given.options } };
 }
 
 function dress(input: HTMLInputElement) {
   const before = seen.get(input);
   // A page that updates itself in place (morphing) may have taken our buttons away, since the server knows nothing of them.
   if (before) { if (!before.isConnected) input.after(before); return; }
-  const given = JSON.parse(input.dataset.imageAnnotation || "{}") as Partial<Settings>;
-  const settings: Settings = { ...given, src: given.src ?? beside, options: { ...everywhere, ...given.options } };
+  const settings = settingsFor(input.dataset.imageAnnotation);
   const [markUp, capture] = words(settings.options?.language ?? (document.documentElement.lang || "en"));
   // A copied form (Django's "Add another", a page that Turbo kept) brings a copy of this too.
   if (input.nextElementSibling?.matches(".image-annotation")) input.nextElementSibling.remove();
@@ -169,10 +175,14 @@ function dress(input: HTMLInputElement) {
   draw();
 }
 
-const all = () => document.querySelectorAll<HTMLInputElement>("input[type=file][data-image-annotation]").forEach(dress);
+const all = () => {
+  document.querySelectorAll<HTMLInputElement>("input[type=file][data-image-annotation]").forEach(dress);
+  document.querySelectorAll("[inert][data-annotation-pending]").forEach((wrapper) => wrapper.removeAttribute("inert"));
+};
 const page = window as unknown as { imageAnnotationField?: true };
 if (!page.imageAnnotationField) {
   page.imageAnnotationField = true;
+  installAttachments((file, settings) => edit(file, settingsFor(settings), undefined, true));
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all); else all();
   // Forms that arrive later or change in place: Turbo, htmx, Django's "Add another".
   new MutationObserver((changes) => { if (changes.some((change) => change.addedNodes.length || change.removedNodes.length)) all(); }).observe(document.documentElement, { childList: true, subtree: true });

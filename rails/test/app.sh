@@ -12,10 +12,17 @@ grep -vE '"(debug|web-console|brakeman|rubocop-rails-omakase|bundler-audit|kamal
 printf 'gem "simple_form"\ngem "rails_image_annotation", path: "%s"\n' "$here" >> Gemfile
 # concurrent-ruby 1.3.5 broke Rails 7.0, which no longer gets fixes.
 [ "$v" = 7.0 ] && echo 'gem "concurrent-ruby", "< 1.3.5"' >> Gemfile
+if [ "${TEST_EDITOR:-}" = lexxy ]; then echo 'gem "lexxy"' >> Gemfile; fi
 bundle install --quiet
 cp -R "$here/test/app/." .
 # Rails before 8 lets two jobs that write to SQLite at the same time fail (SQLite3::BusyException), Active Storage's own among them: one after another here.
 case "$v" in 7.*) ruby -pi -e 'puts $_; $_ = "  config.active_job.queue_adapter = :inline\n" if $_.start_with?("Rails.application.configure do"); $_ = "" unless $_.include?("queue_adapter = :inline")' config/environments/development.rb ;; esac
 bin/rails active_storage:install
+bin/rails action_text:install:migrations
+if [ "${TEST_EDITOR:-}" = trix ]; then
+  npm install --no-audit --no-fund --no-save trix
+  cp node_modules/trix/dist/trix.umd.min.js public/trix.js
+  cp "$(bundle show actiontext)/app/assets/javascripts/actiontext.js" public/actiontext.js
+fi
 bin/rails generate migration CreateTickets title:string
 bin/rails db:migrate

@@ -201,15 +201,27 @@ bundle add rails_image_annotation
 ```
 
 ```erb
+<%= form.annotated_rich_text_area :body %>
 <%= form.image_annotation_field :screenshot %>
 ```
 
-[rails_image_annotation](https://rubygems.org/gems/rails_image_annotation) is an ordinary file field with the editor on every picture, for Active Storage with Propshaft or Sprockets, direct uploads and Turbo. No Node and no build step. [Try it](https://snapapp.im/annotate/rails) · [Its README](rails/README.md)
+[rails_image_annotation](https://rubygems.org/gems/rails_image_annotation) adds local image editing to Action Text (Trix or Lexxy) and file fields. Use either helper on your existing form. No Node and no build step. [Try it](https://snapapp.im/annotate/rails) · [Its README](rails/README.md)
+
+## Trix and Lexxy attachments
+
+Add `data-annotate-attachments` to an existing editor and load the field script once. For example, in a page that already loads Trix and handles uploads:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/snapapp-annotate@1.5.0/dist/field.js" defer></script>
+<trix-editor data-annotate-attachments></trix-editor>
+```
+
+For Lexxy, put the same attribute on `<lexxy-editor>`. Pasted, dropped and selected PNG, JPEG and WebP files open in the editor before the usual upload. Done inserts the rendered file. Cancel adds nothing. Other file types, existing images and remote URLs keep their normal behavior. Keep the editor inert until the field script has loaded if review is essential. The [Rails helper](https://snapapp.im/annotate/rails?utm_source=npm&utm_medium=readme&utm_campaign=action-text) handles this automatically.
 
 ## Any HTML form (Spring Boot, ASP.NET MVC, PHP, Go, htmx)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/snapapp-annotate@1.4.9/dist/field.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/snapapp-annotate@1.5.0/dist/field.js" defer></script>
 
 <form method="post" enctype="multipart/form-data">
   <input type="file" name="photo" accept="image/*" data-image-annotation>

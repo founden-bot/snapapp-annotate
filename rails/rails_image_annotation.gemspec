@@ -5,8 +5,8 @@ Gem::Specification.new do |spec|
   spec.version = RailsImageAnnotation::VERSION
   spec.authors = ["SnapApp"]
   spec.email = ["hello@snapapp.im"]
-  spec.summary = "Image annotation for Rails forms and Active Storage: arrows, boxes, text, numbered steps, crop and redaction on uploaded images."
-  spec.description = "A form field for Rails whose pictures can be marked up. People draw arrows, boxes, text and numbered steps on an uploaded photo or screenshot, crop it, and cover what is private. Active Storage stores the finished picture. Works with form_with, Simple Form, Active Admin, direct uploads, Turbo, Propshaft and Sprockets, without Node or a build step."
+  spec.summary = "Annotate and redact images in Rails forms and Action Text (Trix or Lexxy) before upload."
+  spec.description = "Paste a screenshot into Action Text, mark it up and cover sensitive details before Active Storage receives the finished image. Supports Trix and Lexxy, file fields, Simple Form, Active Admin, direct uploads, Turbo, Propshaft and Sprockets. Includes arrows, text, numbered steps, crop and redaction. No Node or build step required."
   spec.homepage = "https://snapapp.im/annotate/rails"
   spec.licenses = ["Nonstandard"]
   spec.required_ruby_version = ">= 3.0"

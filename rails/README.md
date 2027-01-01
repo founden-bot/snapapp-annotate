@@ -1,16 +1,16 @@
 # Image annotation for Rails
 
-A form field for Rails whose pictures can be marked up. People draw arrows, boxes and text on an uploaded photo or screenshot, number the steps, crop it and cover what is private. Active Storage stores the finished picture.
+Paste a screenshot into a support ticket, cover a customer name and point to the error. The editor runs in the browser. Active Storage receives just the finished image. Works with Rails Action Text (Trix or Lexxy) and regular file fields.
 
-![A finished picture with an arrow and a covered row](https://raw.githubusercontent.com/founden-bot/rails_image_annotation/main/art/editor.png)
+![The editor open over a Rails form, with a card number covered and an error marked](https://raw.githubusercontent.com/founden-bot/rails_image_annotation/main/art/editor.png)
 
-- **It is an ordinary file field.** Your models, controllers and strong parameters stay as they are. No migration, no Node, nothing from other servers.
+- **Use your existing Rails form.** Your models, controllers and strong parameters stay as they are. No migration, no Node, nothing from other servers.
 - **Covered is covered.** Blur, mosaic and solid covers are painted new and hold nothing of what was under them.
-- **Light.** 3 KB on pages with the field, and 25 KB when somebody opens a picture.
+- **Light.** About 4 KB on pages with the field, and 25 KB when somebody opens a picture.
 - Works with `form_with`, Simple Form, Active Admin, direct uploads and Turbo, on Propshaft and Sprockets.
 - 24 languages, mouse, pen and touch. Rails 7.0 and newer.
 
-[Try the editor in your browser](https://snapapp.im/annotate/rails?utm_source=rubygems&utm_medium=readme)
+[Try the editor in your browser](https://snapapp.im/annotate/rails?utm_source=rubygems&utm_medium=readme&utm_campaign=action-text)
 
 ## Install
 
@@ -18,7 +18,26 @@ A form field for Rails whose pictures can be marked up. People draw arrows, boxe
 bundle add rails_image_annotation
 ```
 
-## Use it
+## Action Text with Trix or Lexxy
+
+In a form that already uses `form.rich_text_area :body` and a model with `has_rich_text :body`, change that field to:
+
+```erb
+<%= form.annotated_rich_text_area :body %>
+```
+
+Paste a PNG, JPEG or WebP screenshot into the message. **Done** inserts the edited file through your existing editor and starts its normal upload. **Cancel** discards the new image. The same applies to files added with the toolbar or dropped into the editor. Other fields, text, GIFs, SVGs, files already on the server and links to remote pictures keep their usual behavior.
+
+Keep your current Action Text JavaScript and Active Storage setup. The helper uses whichever editor your Rails rich text helper renders. It listens for `trix-file-accept` and `lexxy:file-accept` on that field. Existing file restrictions apply again to the edited result. The editor loads from your own assets when needed. For a shorter toolbar, try:
+
+```erb
+<%= form.annotated_rich_text_area :body, tools: %w[arrow text redact],
+      annotation: { redactStyle: "solid" }, placeholder: "Describe the problem" %>
+```
+
+Use a solid cover for private details. People decide which details to cover. Keep validating uploads on the server.
+
+## Regular file fields
 
 ```erb
 <%= form_with model: @ticket do |form| %>
@@ -45,7 +64,7 @@ It takes the place of `file_field` in a form you already have, and brings its ow
       direct_upload: true %>
 ```
 
-The tools are `select`, `arrow`, `line`, `box`, `ellipse`, `pen`, `highlight`, `text`, `step`, `redact`, `spotlight` and `crop`. Every other option of the editor goes in `annotation`: `color`, `colors`, `size`, `redactStyle` (`solid`, `mosaic` or `blur`), `cropRatio`, `cropRatios`, `output`, `theme` and `strings`. [What each one does](https://snapapp.im/annotate/docs?utm_source=rubygems&utm_medium=readme). For every field at once, use `RailsImageAnnotation.options = { ... }` in an initializer.
+The tools are `select`, `arrow`, `line`, `box`, `ellipse`, `pen`, `highlight`, `text`, `step`, `redact`, `spotlight` and `crop`. Every other option of the editor goes in `annotation`: `color`, `colors`, `size`, `redactStyle` (`solid`, `mosaic` or `blur`), `cropRatio`, `cropRatios`, `output`, `theme` and `strings`. [What each one does](https://snapapp.im/annotate/docs?utm_source=rubygems&utm_medium=readme&utm_campaign=action-text). For every field at once, use `RailsImageAnnotation.options = { ... }` in an initializer.
 
 ### Simple Form, Active Admin and other form builders
 
@@ -78,8 +97,8 @@ The field is MIT. The editor in it is [SnapApp Annotate](https://snapapp.im/anno
 SNAPAPP_ANNOTATE_KEY=SA1...
 ```
 
-[Get a license](https://snapapp.im/annotate/rails?utm_source=rubygems&utm_medium=readme#license): the key arrives at once and works offline, and Stripe sends the invoice. Questions: hello@snapapp.im
+[Get a license](https://snapapp.im/annotate/rails?utm_source=rubygems&utm_medium=readme&utm_campaign=action-text#license): the key arrives at once and works offline, and Stripe sends the invoice. Questions: hello@snapapp.im
 
 ## Tests
 
-Every version is pressed through in a real Rails app with Active Storage, in Chrome, Firefox and Safari's engine ([the tests](https://github.com/founden-bot/rails_image_annotation/tree/main/test)). The two scripts in `app/assets` are built from [snapapp-annotate](https://github.com/founden-bot/snapapp-annotate/tree/main/form-field).
+The browser tests use a Rails app with Active Storage. They check that Cancel sends no file and read back the pixels of the stored attachment after Done ([the tests](https://github.com/founden-bot/rails_image_annotation/tree/main/test)). The two scripts in `app/assets` are built from [snapapp-annotate](https://github.com/founden-bot/snapapp-annotate/tree/main/form-field).

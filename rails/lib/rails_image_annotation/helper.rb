@@ -11,11 +11,17 @@ module RailsImageAnnotation
     # screen_capture  a button that takes a picture of a browser tab, a window or the screen
     # annotation      every other option of the editor: color, colors, size, redactStyle, cropRatio, cropRatios, output, theme, strings
     def image_annotation_attributes(stored = nil, tools: nil, open_on_add: false, screen_capture: false, annotation: {})
-      options = { language: I18n.locale.to_s, licenseKey: RailsImageAnnotation.license_key, tools: tools, **RailsImageAnnotation.options, **annotation }.compact
-      { accept: "image/*", data: { image_annotation: { src: asset_path("rails_image_annotation/editor.js"), stored: image_annotation_address(stored), openOnAdd: open_on_add, screenCapture: screen_capture, options: options } } }
+      settings = image_annotation_settings(tools, annotation)
+      { accept: "image/*", data: { image_annotation: settings.merge(stored: image_annotation_address(stored), openOnAdd: open_on_add, screenCapture: screen_capture) } }
     end
 
-    # The script of the field, 4 KB. `form.image_annotation_field` brings it by itself.
+    # Editor settings shared by file fields and rich text attachments.
+    def image_annotation_settings(tools, annotation)
+      options = { language: I18n.locale.to_s, licenseKey: RailsImageAnnotation.license_key, tools: tools, **RailsImageAnnotation.options, **annotation }.compact
+      { src: asset_path("rails_image_annotation/editor.js"), options: options }
+    end
+
+    # Both form helpers include this script automatically.
     def image_annotation_script = javascript_include_tag("rails_image_annotation/field", defer: true)
 
     private
@@ -31,6 +37,14 @@ module RailsImageAnnotation
   end
 
   module FormBuilder
+    # Keep the composer and its toolbar inert until the file-accept handlers are in place.
+    def annotated_rich_text_area(method, tools: nil, annotation: {}, **options, &block)
+      settings = @template.image_annotation_settings(tools, annotation)
+      data = (options[:data] || {}).merge(annotate_attachments: settings)
+      field = rich_text_area(method, **options, data: data, &block)
+      @template.content_tag(:div, field, inert: true, data: { annotation_pending: true }) + @template.image_annotation_script
+    end
+
     # form.image_annotation_field :photo
     # form.image_annotation_field :photo, open_on_add: true, tools: %w[arrow text redact], direct_upload: true
     def image_annotation_field(method, tools: nil, open_on_add: false, screen_capture: false, annotation: {}, **options)

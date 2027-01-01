@@ -1,0 +1,20 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/founden-bot/rails_image_annotation",
+  "public_key": "pk_JTpSG3EQjogOPmWAnXvkr",
+  "projectTitle": "Image Annotation for Rails",
+  "description": "Annotate screenshots in Rails Action Text (Trix or Lexxy) and file fields before uploading to Active Storage. Rails 7.0 and newer, Propshaft or Sprockets.",
+  "excludeFolders": [
+    "test",
+    "art",
+    "app/assets"
+  ],
+  "rules": [
+    "For an existing Action Text field backed by has_rich_text :body, use form.annotated_rich_text_area :body with Trix or Lexxy. New PNG, JPEG and WebP files open for review before upload. Cancel drops the file.",
+    "Use form.image_annotation_field :screenshot where form.file_field stood. The model, controller and strong parameters stay the same.",
+    "The field brings its own script tag. With Simple Form or Active Admin, pass input_html: image_annotation_attributes(record.screenshot) and put image_annotation_script once on the page.",
+    "open_on_add: true opens each picture as it is chosen, so only the finished picture is uploaded.",
+    "Active Storage deletes a replaced picture in a background job, so a job queue must be running.",
+    "Free in commercial products too, with a small SnapApp mark in the editor (never on the saved picture). To remove the mark, set SNAPAPP_ANNOTATE_KEY: one payment, from $199, at https://snapapp.im/annotate/rails#license"
+  ]
+}
