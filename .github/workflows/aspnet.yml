@@ -5,10 +5,10 @@ on:
     paths: ["aspnet/**", "blazor/js/input.ts", "src/**", ".github/workflows/aspnet.yml"]
   pull_request:
     paths: ["aspnet/**", "blazor/js/input.ts", "src/**"]
-  workflow_dispatch:
+  workflow_dispatch: # Installs the released package from NuGet.org instead of packing this source.
 permissions:
   contents: read
-concurrency: { group: "aspnet-${{ github.ref }}", cancel-in-progress: true }
+concurrency: { group: "aspnet-${{ github.event_name }}-${{ github.ref }}", cancel-in-progress: true }
 defaults: { run: { working-directory: aspnet } }
 jobs:
   forms:
@@ -34,8 +34,10 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: lts/* }
       - run: npm install --no-audit --no-fund
-      - run: npm run build
-      - run: dotnet pack src -o out -c Release
+      - if: github.event_name != 'workflow_dispatch'
+        run: npm run build && dotnet pack src -o out -c Release
+      - if: github.event_name == 'workflow_dispatch'
+        run: mkdir -p out
       - run: dotnet publish test -o out/site -c Release
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: npm test -- ${{ matrix.engine }}
