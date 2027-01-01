@@ -1,0 +1,68 @@
+{
+  "name": "uppy-pdf-redaction",
+  "version": "1.0.0",
+  "description": "Uppy plugin for permanent client-side PDF redaction and automatic PII detection before upload. Flattens pages locally with zero surviving text streams or metadata and verifies 0 leaks.",
+  "keywords": [
+    "uppy",
+    "uppy-plugin",
+    "uppy pdf",
+    "pdf redaction",
+    "redact pdf",
+    "pii redaction",
+    "pdf editor",
+    "gdpr",
+    "hipaa",
+    "pdf-redaction-editor",
+    "snapapp"
+  ],
+  "homepage": "https://snapapp.im/annotate/uppy-pdf",
+  "bugs": "https://github.com/founden-bot/snapapp-annotate/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/snapapp-annotate.git",
+    "directory": "uppy-pdf"
+  },
+  "license": "MIT",
+  "author": "SnapApp (https://snapapp.im)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "pdf-redaction-editor": "^1.0.0"
+  },
+  "peerDependencies": {
+    "@uppy/core": ">=4.0.0 <7.0.0",
+    "pdfjs-dist": ">=4.0.0 <7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "pdfjs-dist": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@uppy/core": "^6.5.0",
+    "@uppy/dashboard": "^6.0.5",
+    "esbuild": "^0.28.2",
+    "pdfjs-dist": "^5.4.149",
+    "playwright": "^1.66.1",
+    "typescript": "^5.8.0"
+  }
+}
