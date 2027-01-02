@@ -436,3 +436,12 @@ Maintaining a React, Vue, Svelte, Laravel Filament, Rails, Django, Blazor, or de
 
 - **Self-serve 30% Partner Commission:** Earn **30%** on every referred website license (60-day cookie, instant email-verified link, $25 min payout): **$59.70** per One Product license ($199), **$149.70** per Studio license ($499), and **$447** per Tools for Developers license ($1,490), plus 30% on SnapApp Pro & Mac Team packs. Generate your trackable `/r/<code>` link at [snapapp.im/creators](https://snapapp.im/creators?utm_source=github&utm_medium=readme&utm_campaign=snapapp-annotate-partner).
 - **Agency & SaaS Bundles:** Need a dedicated perk code for your community, accelerator, or UI kit customers? Contact `hello@snapapp.im`.
+
+
+## Native macOS App & Workflow Integrations (SnapApp v0.3.54)
+
+Looking for the same irreversible solid redaction natively on macOS 14+ (5.9 MB Apple-notarized Swift, zero cloud uploads)? [Download SnapApp v0.3.54 for Mac](https://snapapp.im/download) (`brew tap founden-bot/tap && brew install --cask snapapp`): uses on-device Apple Vision OCR to auto-detect Stripe, AWS, GitHub, Slack, and Google API keys, JWTs, emails, and SSNs for 1-click solid blackout.
+
+- **Interactive Visual Proof (Exposed vs. Blur vs. Solid Redact):** https://founden-bot.github.io/mac-screenshot-benchmarks-2027/macos-workflow-redaction-demo-2027.html
+- **Double-Click Launcher Integrations (Keyboard Maestro, Alfred 5, PopClip, BetterTouchTool, Raycast):** https://github.com/founden-bot/snapapp/tree/main/integrations/macos-workflows
+- **Pro Lifetime ($12.99 once through Jan 15, 2027 with `SNAPAPP2027`):** https://snapapp.im/pro | **Team Packs ($51.35 / 5 Macs):** https://snapapp.im/teams
